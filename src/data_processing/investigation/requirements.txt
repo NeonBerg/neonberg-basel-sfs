@@ -1,0 +1,9 @@
+# Dataset investigation (Phase 1) — pinned versions used on 2026-12-04, Python 3.12.16
+pypdfium2==5.15.2
+pdfplumber==0.11.11
+pdfminer.six==20260107
+openpyxl==3.1.5
+python-docx==1.2.0
+python-pptx==1.0.2
+pillow==13.0.0
+langdetect==1.0.9
