@@ -144,8 +144,8 @@ def verify_shard(shard: Path, dataset: Path | None = None, check_hash: bool = Fa
         if md is None:
             errors["MARKDOWN_MISSING"].append(did)
             continue
-        if c["content_type"] == "product_variant":
-            continue                                           # imported structured record; validated in its own record
+        if c["content_type"] in ("product_variant", "validated_fact"):
+            continue                                           # structured / manually validated record; own validation
         if c.get("table_format") in ("record", "conditions"):
             for ln in c["text"].splitlines():
                 ln = ln.strip()

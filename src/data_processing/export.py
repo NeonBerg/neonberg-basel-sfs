@@ -102,7 +102,7 @@ def _products(chunks: list[dict], tables: dict) -> list[dict]:
 
 def export(shards: list[Path], out: Path) -> dict:
     counter = Counter()
-    KINDS = RECORD_FILES + ["variants"]
+    KINDS = RECORD_FILES + ["variants", "validations"]
     recs = {k: [] for k in KINDS}
     seen_docs = set()
     md_src = {}

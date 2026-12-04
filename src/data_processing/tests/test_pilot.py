@@ -258,5 +258,52 @@ class PilotTests(unittest.TestCase):
         self.assertIn("TABLE_VERIFIED_WITHOUT_EVIDENCE", rep["error_counts"])
 
 
+class ValidatedFactTests(unittest.TestCase):
+    """Manual-validation import: decisions, source checks, token limit, overlay (synthetic records only)."""
+
+    def test_import_validated_facts(self):
+        from data_processing.import_validated_facts import build
+        man = {"d_synth": {"doc_id": "d_synth", "doc_title": "Synthetic sheet", "doc_type": "product_sheet", "pages": 2,
+                           "file_path": "synthetic/sheet.pdf", "file_paths": ["synthetic/sheet.pdf"]}}
+        pages = {("d_synth", 1): {"language": "de"}}
+        chunks = {"d_synth:p0001:c001": {"chunk_id": "d_synth:p0001:c001"}}
+        tables = {"t_synth": {"table_id": "t_synth"}}
+        big = "| A | B |\n|---|---|\n" + "\n".join(f"| QX-{i} | {i},5 mm |" for i in range(400))
+        items = [
+            {"id": "A1", "kind": "line", "doc_id": "d_synth", "page": 1, "decision": "approve", "text": "Length  4,8 mm",
+             "chunk_id": "d_synth:p0001:c001", "ocr": False},
+            {"id": "B2", "kind": "mark", "doc_id": "d_synth", "page": 1, "decision": "correct", "row_label": "QX-6,1",
+             "column_label": "Steel", "meaning": "suitable", "table_id": "t_synth", "r": 3, "c": 2, "bbox": [1, 2, 3, 4]},
+            {"id": "B3", "kind": "mark", "doc_id": "d_synth", "page": 1, "decision": "approve", "row_label": "", "column_label": "x"},
+            {"id": "C4", "kind": "table", "doc_id": "d_synth", "page": 1, "decision": "correct", "table_id": "t_synth", "text": big},
+            {"id": "M1", "kind": "added", "doc_id": "d_synth", "page": 9, "decision": "approve", "text": "out of range"},
+            {"id": "A5", "kind": "line", "doc_id": "d_synth", "page": 1, "decision": "reject", "text": "x"},
+        ]
+        ch, ov, st = build(items, man, pages, chunks, tables, "2026-12-04T00:00:00Z")
+        self.assertEqual(st["accepted_line"], 1)
+        self.assertEqual(st["accepted_mark"], 1)
+        self.assertEqual(st["rejected_mark_without_labels"], 1)
+        self.assertEqual(st["rejected_unknown_source"], 1)
+        self.assertEqual(st["skipped_reject"], 1)
+        self.assertEqual(ch[0]["text"], "Length 4,8 mm")
+        self.assertTrue(all(list(c)[:11] == NITISH_KEYS for c in ch))
+        self.assertTrue(all(c["verification_status"] == "verified" and c["content_type"] == "validated_fact" for c in ch))
+        self.assertTrue(all(c["tokens"] <= 768 for c in ch))
+        mark = next(c for c in ch if c["verification"]["source_method"] == "pixel_ink_mark")
+        self.assertEqual(mark["provenance"], "derived")
+        self.assertIn("QX-6,1 - Steel: suitable", mark["text"])
+        groups = [c for c in ch if c["verification"]["source_method"] == "manual_table_correction"]
+        self.assertGreater(len(groups), 1)
+        self.assertTrue(all(g["text"].startswith("| A | B |") for g in groups))      # header repeated per group
+        rows = sum(len(g["text"].splitlines()) - 2 for g in groups)
+        self.assertEqual(rows, 400)                                                   # no row lost
+        self.assertEqual({(o["target_type"], o["status"]) for o in ov},
+                         {("chunk", "verified_manual"), ("table", "superseded_by_manual_correction")})
+        sup = next(o for o in ov if o["target_type"] == "table")
+        self.assertEqual(sup["replacement_chunk_ids"], [g["chunk_id"] for g in groups])   # correction never promotes original
+        self.assertFalse(any(o["status"] == "verified_manual" and o["target_type"] == "table" for o in ov))
+        self.assertEqual(len({c["chunk_id"] for c in ch}), len(ch))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

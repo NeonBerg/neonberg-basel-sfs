@@ -3,11 +3,12 @@
   "record_counts": {
     "manifest": 652,
     "pages": 8331,
-    "chunks": 32933,
+    "chunks": 32937,
     "tables": 5521,
     "images": 2793,
     "issues": 10583,
     "variants": 374,
+    "validations": 1,
     "products": 1357
   },
   "markdown_files": 652,
@@ -45,9 +46,9 @@
     },
     {
       "file": "chunks.part-004.jsonl",
-      "records": 3601,
-      "bytes": 15805651,
-      "sha256": "fd33917a64d2c87937113ded59358719783bfd83ef2f972cee37ac2f52836ace"
+      "records": 3605,
+      "bytes": 15816610,
+      "sha256": "e080eb036f653dff86f098df4610a20abc1fd8709c9d64a9a58db709b40d1b79"
     },
     {
       "file": "tables.part-001.jsonl",
@@ -86,6 +87,12 @@
       "sha256": "bd5fbf60eb30dd90c38feb4cfd10204344f0742b7786200c6ecae2155a353835"
     },
     {
+      "file": "validations.jsonl",
+      "records": 1,
+      "bytes": 338,
+      "sha256": "e665fa231bfad9f1e0ba12c01f0108f38b6287c83153da80ecf2e6a2b039c7cc"
+    },
+    {
       "file": "products.jsonl",
       "records": 1357,
       "bytes": 886909,
@@ -94,7 +101,7 @@
   ],
   "status_counts": {
     "chunks_unverified": 11172,
-    "chunks_verified": 21761,
+    "chunks_verified": 21765,
     "pages_blank": 6,
     "pages_failed": 103,
     "pages_ok": 7305,
