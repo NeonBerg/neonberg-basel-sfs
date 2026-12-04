@@ -1,0 +1,70 @@
+{
+  "failures": 0,
+  "train": {
+    "items": 441,
+    "by_template": {
+      "clarify_length": 18,
+      "clarify_membrane": 12,
+      "length_range": 18,
+      "material": 37,
+      "material_group": 12,
+      "material_number": 79,
+      "no_answer_ean": 14,
+      "no_answer_price": 13,
+      "no_answer_stock": 13,
+      "packing_unit": 34,
+      "pull_through_value": 78,
+      "refusal_out_of_scope": 6,
+      "refusal_wind_load": 12,
+      "reverse_lookup": 32,
+      "translation": 30,
+      "trap_nonexistent_length": 23,
+      "trap_untested_thickness": 10
+    },
+    "by_language": {
+      "DE": 146,
+      "FR": 97,
+      "EN": 107,
+      "IT": 91
+    },
+    "by_expected_result": {
+      "Clarifying question": 33,
+      "Answer": 302,
+      "No answer": 106
+    }
+  },
+  "test": {
+    "items": 143,
+    "by_template": {
+      "clarify_length": 6,
+      "clarify_membrane": 4,
+      "length_range": 6,
+      "material": 13,
+      "material_group": 4,
+      "material_number": 31,
+      "no_answer_ean": 3,
+      "no_answer_price": 4,
+      "no_answer_stock": 3,
+      "packing_unit": 6,
+      "pull_through_value": 19,
+      "refusal_out_of_scope": 3,
+      "refusal_wind_load": 4,
+      "reverse_lookup": 13,
+      "translation": 15,
+      "trap_nonexistent_length": 7,
+      "trap_untested_thickness": 2
+    },
+    "by_language": {
+      "IT": 33,
+      "FR": 32,
+      "EN": 34,
+      "DE": 44
+    },
+    "by_expected_result": {
+      "Clarifying question": 10,
+      "Answer": 98,
+      "No answer": 35
+    }
+  },
+  "groups_in_both_splits": 0
+}
