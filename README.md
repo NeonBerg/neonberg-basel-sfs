@@ -74,7 +74,7 @@ The SQLite file contains extracted SFS content. Keep it in the private data fold
 
 ### Use the Markdown and JSONL dataset in a pipeline
 
-The private export starts at `../sfs-private/pipeline/INDEX.md`. It contains one Markdown card per source file, grouped by category and linked to the original. Keep the original dataset directory alongside the working copy so those links resolve.
+This branch contains the [approved Markdown and JSONL snapshot](sfs-corpus/INDEX.md). It includes one Markdown card per source file, grouped by category. To follow links to original files locally, place the authorized `SFS_HackApertus_Basel_2026` dataset directory next to the repository. The build commands below produce a separate local export.
 
 The [corpus validation summary](docs/corpus-validation-summary.json) records coverage and validation totals for the prepared dataset.
 

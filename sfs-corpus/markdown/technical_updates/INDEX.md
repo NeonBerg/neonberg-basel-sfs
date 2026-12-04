@@ -1,0 +1,218 @@
+# Technical Updates
+
+[All categories](../../INDEX.md)
+
+- [FR Info\_2015\_001\_FR Info\_2015\_08\_06](fr-info-2015-001-fr-info-2015-08-06-7f32e0d5f5ccae418060e0f0.md) — indexed
+- [FR Info\_2015\_002\_Brochure wind uplift calculation service\_2015\_08\_12](fr-info-2015-002-brochure-wind-uplift-calculation-service-2015-08--128d529808b977096273b161.md) — indexed
+- [FR\_Brochure\_wind load calculations\_en\_CH\_Hgg\_1\_01](fr-brochure-wind-load-calculations-en-ch-hgg-1-01-6b15f66fa467469b26cc14c8.md) — indexed
+- [FR\_Broschuere\_Windlastberechnung\_dt\_CH\_Hgg\_1\_01](fr-broschuere-windlastberechnung-dt-ch-hgg-1-01-16cd7f62cc59e171512fb12f.md) — indexed
+- [FR Info\_2015\_003\_Changes in Roof Calculator database\_2015\_09\_01](fr-info-2015-003-changes-in-roof-calculator-database-2015-09-01-f0c3cc32b585a14db3b6e871.md) — indexed
+- [Membranes\_Cover width isoweld, fastener distance](membranes-cover-width-isoweld-fastener-distance-81462718604cf488112045a8.md) — ocr_only
+- [Chapter\_5\_FR\_France\_22\_10\_2013](chapter-5-fr-france-22-10-2013-fe0531ab375a4e6434c8e257.md) — indexed
+- [FR Info\_2015\_004\_Phase out of SOL-F\_2015\_11\_17](fr-info-2015-004-phase-out-of-sol-f-2015-11-17-0286c30fcd6af48eea186f06.md) — indexed
+- [FR Info\_2015\_005\_Peel Rivet setting tool\_2015\_11\_18](fr-info-2015-005-peel-rivet-setting-tool-2015-11-18-cc61bc9c2b7185bf55d44455.md) — indexed
+- [FR Info\_2015\_006\_Accreditation for wind uplift tests](fr-info-2015-006-accreditation-for-wind-uplift-tests-e55d6ab58df9fe7e86438d5d.md) — indexed
+- [STS-0545-de](sts-0545-de-2754d0f33870fabb48bb15af.md) — indexed
+- [STS-0545-en](sts-0545-en-c97ec3d8d09d890a4a4534b7.md) — indexed
+- [FR Info\_2016\_002\_isoweld update\_2016\_02\_17](fr-info-2016-002-isoweld-update-2016-02-17-e7c7fc9bc70b360fbeaff434.md) — indexed
+- [Flyer IF240-B und IT260-B](flyer-if240-b-und-it260-b-9da8cca058adb0d481757aa2.md) — indexed
+- [Instructions for conversion IF240 to IF240-B](instructions-for-conversion-if240-to-if240-b-0ba6cb2a54f8781c27d72bf9.md) — indexed
+- [Instructions for conversion IT260 to IF260-B](instructions-for-conversion-it260-to-if260-b-6b1c67cfd20643834a79a7e6.md) — indexed
+- [Operating instructions IF240-B](operating-instructions-if240-b-ca0d2112c2a3ed2c78276875.md) — indexed
+- [Operating instructions IT260-B](operating-instructions-it260-b-6b05590ee9d0cfe709b0899d.md) — indexed
+- [FR Info\_2016\_003\_IF240-B and IT260-B battery setting tools](fr-info-2016-003-if240-b-and-it260-b-battery-setting-tools-25584dc466121876ebb31b69.md) — indexed
+- [Brochure\_Wind uplift facility\_en\_CH\_2.02\_2016-03-23](brochure-wind-uplift-facility-en-ch-2-02-2016-03-23-ccd9407cdaff19202b879160.md) — indexed
+- [Brochure\_Wind zulift facility\_de\_CH\_2.02\_2016-03-10](brochure-wind-zulift-facility-de-ch-2-02-2016-03-10-0161ee6af085c343298f4e00.md) — indexed
+- [FR Info\_2016\_005\_Revised brochures for wind uplift facility](fr-info-2016-005-revised-brochures-for-wind-uplift-facility-13d6c60f0d118e82e251e2f0.md) — indexed
+- [FR Info\_2016\_006\_Renaming isotak260 into IT260\_2016\_04\_06](fr-info-2016-006-renaming-isotak260-into-it260-2016-04-06-c3377632356a46ba2a8eb6ce.md) — indexed
+- [2016\_04\_07\_wind uplift facility\_customer presentation](2016-04-07-wind-uplift-facility-customer-presentation-eca4c4501cd89cf1a9cb0c08.md) — indexed
+- [FR Info\_2016\_007\_Presentation wind uplift facility\_2016\_04\_11](fr-info-2016-007-presentation-wind-uplift-facility-2016-04-11-19960c991112db21eca7e8d2.md) — indexed
+- [FR Info\_2016\_008\_Process for wind uplift test\_2016\_05\_25](fr-info-2016-008-process-for-wind-uplift-test-2016-05-25-ffd475e8a62e5354ec79b662.md) — indexed
+- [Process for FR wind uplift test](process-for-fr-wind-uplift-test-cb0ba6b55694c816f3520035.md) — indexed
+- [Request wind uplift test\_valid](request-wind-uplift-test-valid-1f2fb527ae69c54bed4d439a.md) — indexed
+- [FR Info\_2016\_009\_isoweld directly on metal substrates\_2016\_05\_25](fr-info-2016-009-isoweld-directly-on-metal-substrates-2016-05-25-ff83ef613f894a5b606844c3.md) — indexed
+- [FR Info\_2016\_010\_local isoweld repair\_2016\_06\_08](fr-info-2016-010-local-isoweld-repair-2016-06-08-538e7f570dac5a9df9a471a9.md) — indexed
+- [FR Info\_2016\_011\_Data pool wind uplift tests\_2016\_06\_10](fr-info-2016-011-data-pool-wind-uplift-tests-2016-06-10-03a9c3afcb2db131f51fdf87.md) — indexed
+- [2016\_06\_29\_Existing pull-through values\_Sources](2016-06-29-existing-pull-through-values-sources-98b16126dff0968f13354cb2.md) — ocr_only
+- [2016\_06\_29\_New pull-through values](2016-06-29-new-pull-through-values-dd0985a6e1d043dcb8967de4.md) — ocr_only
+- [FR Info\_2016\_012\_Regulations and update design values\_2016\_06\_29](fr-info-2016-012-regulations-and-update-design-values-2016-06-29-63577457ab2b3ee209cc625c.md) — indexed
+- [Update\_Regulations for pull-through values](update-regulations-for-pull-through-values-7cd81865335851b0be96d903.md) — indexed
+- [FR Info\_2016\_013\_European isoweld FM approval\_2016\_08\_03](fr-info-2016-013-european-isoweld-fm-approval-2016-08-03-4e961bf6afad1f6af728d359.md) — indexed
+- [FR Info\_2016\_014\_Product pruning R45x195 sleeve\_2016\_08\_22](fr-info-2016-014-product-pruning-r45x195-sleeve-2016-08-22-3236cf1aab6a0818c2f8f894.md) — indexed
+- [FR Info\_2016\_015\_Responsibility for wind uplift tests\_2016\_08\_22](fr-info-2016-015-responsibility-for-wind-uplift-tests-2016-08-22-9a6752ccbed81181e745354b.md) — indexed
+- [FR Info\_2016\_016\_CAD drawings available\_2016\_09\_16](fr-info-2016-016-cad-drawings-available-2016-09-16-a021ce9047d019a431b9b205.md) — indexed
+- [FR Info\_2016\_017\_New name for SPIKE twister\_2016\_09\_14](fr-info-2016-017-new-name-for-spike-twister-2016-09-14-d72c4362d63c648478983dfb.md) — indexed
+- [BA\_IP50-B\_2016-10\_sre\_low](ba-ip50-b-2016-10-sre-low-55450a73f0021087f58f5ea8.md) — indexed
+- [FEIN ABOP13-2 technical data](fein-abop13-2-technical-data-9a32b9a040ccf040873e383a.md) — indexed
+- [FEIN instructions](fein-instructions-b5bdf9ae645257f3b87a432f.md) — indexed
+- [FR Info\_2016\_018\_IP50-B Peel Rivet setting tool\_2016\_09\_23](fr-info-2016-018-ip50-b-peel-rivet-setting-tool-2016-09-23-d3e755a6004234cd2fd22ce4.md) — indexed
+- [FR Info\_2016\_019\_isotak pruning\_2016\_09\_27](fr-info-2016-019-isotak-pruning-2016-09-27-4fb9c963d5edee0ed865a5ad.md) — indexed
+- [isotak pruning, material list](isotak-pruning-material-list-c0be4582b859e4c7c8f29f01.md) — ocr_only
+- [2016\_10\_04 Searching for Assemblies at FM RoofNav](2016-10-04-searching-for-assemblies-at-fm-roofnav-64bb6ea47a29583dd1c07e3c.md) — indexed
+- [FM Training](fm-training-4dc2fd3bb71d46eae8517999.md) — indexed
+- [FM quickstart guide](fm-quickstart-guide-162a2f0b57a8f6c2c7a5a4a3.md) — indexed
+- [FR Info\_2016\_020\_FM Training\_2016\_10\_11](fr-info-2016-020-fm-training-2016-10-11-636725fae07b19a361b0d576.md) — indexed
+- [FR Catalogue, page 4.17](fr-catalogue-page-4-17-532b83ca9d5a163982f2fba4.md) — indexed
+- [FR Info\_2016\_021\_SDS drill bits 4C\_2016\_11\_16](fr-info-2016-021-sds-drill-bits-4c-2016-11-16-aadba017f9f138d453c0b1b2.md) — indexed
+- [SDS drill bits 4C](sds-drill-bits-4c-355fe25c11777653f1f4e00a.md) — indexed
+- [FR Info\_2016\_022\_Roof Calculator User Manual\_2016\_11\_17](fr-info-2016-022-roof-calculator-user-manual-2016-11-17-7b88169d94f421ef5cb44c7a.md) — indexed
+- [RoofCalc\_UserManual\_Calculator\_2016](roofcalc-usermanual-calculator-2016-a5e12bbefe2c671e6ab32d8c.md) — indexed
+- [RoofCalc\_UserManual\_Database\_2016](roofcalc-usermanual-database-2016-73f6aec7f3e21e25ef3ec2c5.md) — indexed
+- [RoofCalc\_UserManual\_General\_2016](roofcalc-usermanual-general-2016-bf2b693678bb31763eee8118.md) — indexed
+- [RoofCalc\_UserManual\_RoofEditor\_2016](roofcalc-usermanual-roofeditor-2016-b3f656c4f41d9fd6f6725a66.md) — indexed
+- [FR Info\_2017\_001\_Flat Roof Catalogue version 02\_2017\_2017\_02\_14](fr-info-2017-001-flat-roof-catalogue-version-02-2017-2017-02-14-2c86dc25ac9264a2f34dde1f.md) — indexed
+- [00\_Inhaltsverzeichnis\_FR\_EN\_Int\_03\_02\_2017](00-inhaltsverzeichnis-fr-en-int-03-02-2017-0e69d9c851809c6a8d28937b.md) — indexed
+- [00\_Sonderseite\_Deckel\_FR\_03.02.2017](00-sonderseite-deckel-fr-03-02-2017-0720ce362bdd520716b38787.md) — indexed
+- [01\_Chapter\_01\_Application\_Index\_FR\_Int\_03\_02\_2017](01-chapter-01-application-index-fr-int-03-02-2017-995ec8436d960304efddc43e.md) — indexed
+- [02\_Chapter\_02\_Product\_Index\_FR\_Int\_03.02.2017](02-chapter-02-product-index-fr-int-03-02-2017-97947e8f871c38aee11810ab.md) — indexed
+- [03\_Chapter\_03\_FR\_Int\_03.02.2017](03-chapter-03-fr-int-03-02-2017-7a36825fd6231686d3e9165d.md) — indexed
+- [04\_Chapter\_04\_FR\_Int\_03.02.2017\_new](04-chapter-04-fr-int-03-02-2017-new-93a9146691db5f50fb8a5396.md) — indexed
+- [05\_Chapter\_05\_FR\_Int\_03.02.2017](05-chapter-05-fr-int-03-02-2017-a23f62f01a48c981fd0c6da0.md) — indexed
+- [06\_Chapter\_06\_FR\_Int\_03.02.2017](06-chapter-06-fr-int-03-02-2017-f5f7a60acdbf09b698e35f70.md) — indexed
+- [07\_Chapter\_07\_FR\_Int\_03.02.2017](07-chapter-07-fr-int-03-02-2017-8d2506e756a60878ed303dd5.md) — indexed
+- [08\_Chapter\_08\_FR\_Int\_03.02.2017](08-chapter-08-fr-int-03-02-2017-790d60133aa7bc3f680e4eb1.md) — indexed
+- [09\_Chapter\_09\_FR\_Int\_03.02.2017](09-chapter-09-fr-int-03-02-2017-a7e8671b2fc817a66d6a4a1a.md) — indexed
+- [10\_Chapter\_10\_FR\_Int\_03.02.2017](10-chapter-10-fr-int-03-02-2017-c264ed7dddffffd49c37c80e.md) — indexed
+- [11\_Chapter\_11\_Business\_Solutions\_FR\_Int\_03.02.2017](11-chapter-11-business-solutions-fr-int-03-02-2017-cab9729048bcc40c9d9dc7bb.md) — indexed
+- [12\_Chapter\_12\_Attachment\_FR\_Int\_03.02.2017](12-chapter-12-attachment-fr-int-03-02-2017-eb5e589342a25245c4bf4ce7.md) — indexed
+- [Flat\_Roof\_Katalog\_EN\_Int\_2017\_def](flat-roof-katalog-en-int-2017-def-d7378f9e5164e19c922f179d.md) — indexed
+- [03\_Chapter\_03\_FR\_Int\_03.02.2017](03-chapter-03-fr-int-03-02-2017-f1df1f3ba999c5ca951299c0.md) — duplicate
+- [2017\_04 MI\_IR2-4,8 New generation](2017-04-mi-ir2-4-8-new-generation-c5563970b33f5bf7bdebe7e7.md) — indexed
+- [2017\_04 PI\_IR2-4,8 New generation](2017-04-pi-ir2-4-8-new-generation-1c03d0d1afb2020708a0f6f3.md) — indexed
+- [Flyer IR2-4,8\_DE\_CH](flyer-ir2-4-8-de-ch-6f8b0204eb6ca14c74931f28.md) — indexed
+- [Flyer IR2-4,8\_EN\_CH](flyer-ir2-4-8-en-ch-03a272345e21935b8c4acf51.md) — indexed
+- [IR2 New generation](ir2-new-generation-7cf2ff1df07d8515db2cf3c6.md) — indexed
+- [FR Info\_2017\_003\_New generation IR2-4,8; IR2-C-4,8 and BS-4,8](fr-info-2017-003-new-generation-ir2-4-8-ir2-c-4-8-and-bs-4-8-416cb05b70365a2bcb876518.md) — indexed
+- [Evaluation-Report\_ETA\_Flachdachbefestiger\_20170628](evaluation-report-eta-flachdachbefestiger-20170628-bf05d6b96569b9081af4b156.md) — indexed
+- [K16-6071\_SFS-Flachdachbefestiger\_Gutachten\_Rev-1\_unterschrieben](k16-6071-sfs-flachdachbefestiger-gutachten-rev-1-unterschrieben-573aecdbb2d427b1724b7619.md) — indexed
+- [FR Info\_2017\_004\_Basic documents for ETA 2017](fr-info-2017-004-basic-documents-for-eta-2017-6dd7941e442d39433f147b8a.md) — indexed
+- [FR-Info\_2017\_005\_EPDM Solution for isoweld](fr-info-2017-005-epdm-solution-for-isoweld-9e1f8516f11f98f3e101bb06.md) — indexed
+- [FR Info\_2017\_006\_Wind\_Uplift\_Facility\_Live\_Webcast\_2017\_06\_19](fr-info-2017-006-wind-uplift-facility-live-webcast-2017-06-19-926a913b2e3f54ece13f9a6b.md) — indexed
+- [FR Info\_2017\_007\_Update of IF240 basic tool](fr-info-2017-007-update-of-if240-basic-tool-021147175b6e14ca6fa4c545.md) — indexed
+- [SL 486534 - IF240-BASIC](sl-486534---if240-basic-0aa1c3e157b0dc62abfc617c.md) — indexed
+- [FR Info\_2017\_008\_Pruning FR hand setting tools](fr-info-2017-008-pruning-fr-hand-setting-tools-6dfc0d5680f4bc7f3b6f1066.md) — indexed
+- [FR-Info\_2017-009\_FI-C-10,0 isoweld Calibration Template](fr-info-2017-009-fi-c-10-0-isoweld-calibration-template-b0c016bdce3ba2a358c7d1a6.md) — indexed
+- [FR Info\_2017\_010\_isoweld Operating Instructions](fr-info-2017-010-isoweld-operating-instructions-f47bf2540113ac04b8e03cb3.md) — indexed
+- [FR Info\_2017\_011\_New code for sleeves R48 and RP48](fr-info-2017-011-new-code-for-sleeves-r48-and-rp48-c6716eeba9bbecde059c1064.md) — indexed
+- [Old codes R48xL-3N and RP48xL-3N](old-codes-r48xl-3n-and-rp48xl-3n-65b3142fe0fbf2a9c0ba6662.md) — ocr_only
+- [FR Info\_2017\_012\_Product pruning DT-S-6,3](fr-info-2017-012-product-pruning-dt-s-6-3-165491aa898292bcbdc9b64d.md) — indexed
+- [ETA-080262\_dt\_low](eta-080262-dt-low-05eda796b9f1115b053a541f.md) — indexed
+- [ETA-080262\_en\_low](eta-080262-en-low-886f30545ef7cb1f15ca04ea.md) — indexed
+- [FR Info\_2017\_013\_Updated ETA-08\_0262](fr-info-2017-013-updated-eta-08-0262-e500a844203868f26e47b27e.md) — indexed
+- [FR Info\_2017\_01\_Technical data sheets](fr-info-2017-01-technical-data-sheets-2cd0e427b773e3fa196d5032.md) — indexed
+- [SFS\_Pullout values ETA 2017](sfs-pullout-values-eta-2017-36261dc7d1f10e9c73d114e8.md) — indexed
+- [SFS\_Pullover values ETA 2017](sfs-pullover-values-eta-2017-8d9b9b21576d8c731b381d4d.md) — indexed
+- [FR Info\_2017-015\_isoweld3000m](fr-info-2017-015-isoweld3000m-365394ffa458c30c09bccaf2.md) — indexed
+- [FR-Info\_2018-001\_isoweld\_EPDM\_Update](fr-info-2018-001-isoweld-epdm-update-5a3a89765e195d80aa80ce21.md) — indexed
+- [FR-Info\_2018-002\_Pull-out Tester](fr-info-2018-002-pull-out-tester-cc37783d23278d8ebd1c7fa8.md) — indexed
+- [Hydrajaws-0095\_Long Stroke Tester Leaflet](hydrajaws-0095-long-stroke-tester-leaflet-2c5d650fb163357931af2b72.md) — indexed
+- [Model 0095 long Stroke Tester Digital](model-0095-long-stroke-tester-digital-d0c4f5804bc455ef2dfe424a.md) — indexed
+- [FR-Info\_2018\_003\_isoweld\_Small\_Scale\_Pull-through\_Tests](fr-info-2018-003-isoweld-small-scale-pull-through-tests-165b288f09c14be3e19bc8e5.md) — indexed
+- [FR Info\_2018\_005\_New R45 sleeve version](fr-info-2018-005-new-r45-sleeve-version-6bf64eaeefd8106bce3fe1d8.md) — indexed
+- [PMI\_New isotak R45 sleeve version](pmi-new-isotak-r45-sleeve-version-e0915c71a08d8feadee8ff10.md) — indexed
+- [FR Info\_2018\_006\_New RP45 sleeve version](fr-info-2018-006-new-rp45-sleeve-version-4312d9ffe0114d784ee35e76.md) — indexed
+- [Instruction Adapter ring 45 mm](instruction-adapter-ring-45-mm-ee8ebf8dbe65e3e219b9c8f5.md) — indexed
+- [Instructions Conversion kit 50 mm](instructions-conversion-kit-50-mm-69499747de6f6efe76521f33.md) — indexed
+- [PMI\_New isotak RP45 sleeve version](pmi-new-isotak-rp45-sleeve-version-32402fcfe2eef6bdc0dfad61.md) — indexed
+- [FR-Info\_2018-007\_New FI-P-16,0 isoweld Plate Design](fr-info-2018-007-new-fi-p-16-0-isoweld-plate-design-5fa730ba955e312407fafe69.md) — indexed
+- [FM\_Certificate\_of\_Compliance\_Sarnafast\_Tube\_SFT-50](fm-certificate-of-compliance-sarnafast-tube-sft-50-a2531336e66897f40749cede.md) — indexed
+- [FR Info\_2018\_008\_FM approval for Sika SBF\_SFT-50](fr-info-2018-008-fm-approval-for-sika-sbf-sft-50-23ba7187302b9f5c851bd040.md) — indexed
+- [FR Info\_2018\_009 New generation IR2-S-4,8 and BS-S-4,8](fr-info-2018-009-new-generation-ir2-s-4-8-and-bs-s-4-8-612ad181fcee0ea594cabecc.md) — indexed
+- [FR Info\_2018\_010 Packing information R45 sleeves](fr-info-2018-010-packing-information-r45-sleeves-c7378ffe32f7d59986aac148.md) — indexed
+- [R45 packing information](r45-packing-information-25ee3675ffdd7c336f39ea46.md) — indexed
+- [FR Info\_2018\_011 Replacement IW-T-5,0 with IWF-5,2](fr-info-2018-011-replacement-iw-t-5-0-with-iwf-5-2-88c59c7f5e07d330541f01db.md) — indexed
+- [IW-T-5,0\_IWF-5,2](iw-t-5-0-iwf-5-2-4b2a9bf7c03748995b98bca1.md) — indexed
+- [FR Info\_2018\_012 ZVK\_ZAK drills 14mm](fr-info-2018-012-zvk-zak-drills-14mm-fad5bbd4e086095befcb865d.md) — indexed
+- [FR Info 2019\_001 New packaging of belted fasteners](fr-info-2019-001-new-packaging-of-belted-fasteners-590fe3f44f854f077bccf788.md) — indexed
+- [FR-Info\_2019-002\_isoweld\_FI-P\_Best-Before\_Date](fr-info-2019-002-isoweld-fi-p-best-before-date-3bfb48ea6f813f3e19d7af51.md) — indexed
+- [Guide - Search FI-P Shelf Life](guide---search-fi-p-shelf-life-fcc31526505d4c80564421e8.md) — indexed
+- [Plates](plates-7b2aa7877a5824423a32109d.md) — indexed
+- [Combination table RG45\_LBS(-S)-T25-8,0](combination-table-rg45-lbs--s--t25-8-0-ffdac17468a3a3adfa1034a6.md) — indexed
+- [FR Info\_2019\_003 RG45 sleeve range](fr-info-2019-003-rg45-sleeve-range-cd23811f3ee22ddfc732efd4.md) — indexed
+- [RG45 materials](rg45-materials-b0ad4a19563c29feb0521cd5.md) — indexed
+- [2019\_01\_10\_isoweld3000](2019-01-10-isoweld3000-6875b1a0fd5a536e4a43ef0e.md) — indexed
+- [2019\_01\_15\_isoweld3000m](2019-01-15-isoweld3000m-4210b1885916767e32b637dd.md) — indexed
+- [2019\_02\_05\_isoweld Spare Parts List](2019-02-05-isoweld-spare-parts-list-fe0d6e4d3e61099be17bf55b.md) — indexed
+- [2019\_11\_05\_isoweld\_Error\_Report\_Form](2019-11-05-isoweld-error-report-form-2887e90a2bef30ebeaead48c.md) — indexed
+- [FR Info\_2019\_004 isoweld Generator Replacement Concept](fr-info-2019-004-isoweld-generator-replacement-concept-adc0ff9780dbd64d62b2fab2.md) — indexed
+- [2019\_005 New glued adapter for IF240-B\_IT260-B](2019-005-new-glued-adapter-for-if240-b-it260-b-19af06f1d7648d01c0c89723.md) — indexed
+- [IF240\_B\_Anleitung-umruesten-2019\_rul](if240-b-anleitung-umruesten-2019-rul-3dee6a41fffdd613d7821201.md) — indexed
+- [IT260\_B\_Anleitung-umruesten-2019\_rul](it260-b-anleitung-umruesten-2019-rul-10b3e7c87d8730953a3d400e.md) — indexed
+- [Instructions glueing](instructions-glueing-418029f578c303a8b4f8a395.md) — indexed
+- [2019\_006\_Next Generation PA Sleeves](2019-006-next-generation-pa-sleeves-bc75d4fe8dfc9048b9589f7f.md) — indexed
+- [2019\_06\_18\_All PA Sleeves](2019-06-18-all-pa-sleeves-21d20b1791ec481a13422137.md) — indexed
+- [Draft\_Product Sheet\_FI-R-20](draft-product-sheet-fi-r-20-32712573c639b5d7e99a743e.md) — indexed
+- [2019\_007 ZH-Rings](2019-007-zh-rings-0091e889af3941b031550ded.md) — indexed
+- [2019\_008 Drilling through sleeves](2019-008-drilling-through-sleeves-6c46d2feb740bf80cb777f68.md) — indexed
+- [2020\_001 Launch package Leak Detection](2020-001-launch-package-leak-detection-8f1a957555aaa9bab046b667.md) — indexed
+- [FM\_3060559\_test\_results with design values](fm-3060559-test-results-with-design-values-c5d96fbd229fcee85bf0bf72.md) — indexed
+- [FR\_Info\_2020\_002 FM Approval for RP48\_R48](fr-info-2020-002-fm-approval-for-rp48-r48-889ff42422445c4f4a271cdd.md) — indexed
+- [FR\_Info\_2020\_003 IF240-B and IT260-B](fr-info-2020-003-if240-b-and-it260-b-ffcc0617609cdc30fc5474b2.md) — indexed
+- [Drawing\_TDA-S-6,5x60-R5\_1575074](drawing-tda-s-6-5x60-r5-1575074-21f53a11687e9b5f7dba7d91.md) — ocr_only
+- [ETA-10\_0198 DE 2019](eta-10-0198-de-2019-300ecdce80564156ae8a403b.md) — indexed
+- [ETA-10\_0198 EN 2019](eta-10-0198-en-2019-3cf2614c25d9aaba1107f9b1.md) — indexed
+- [FR\_Info\_2020\_004 Fastener for highly corrosive environments](fr-info-2020-004-fastener-for-highly-corrosive-environments-cc25a518f9f5ddc923141639.md) — indexed
+- [Product Sheet TDA-S-6,5\_A2\_DE\_05.07.2019](product-sheet-tda-s-6-5-a2-de-05-07-2019-d2fdf1048a4dd0339bd6facc.md) — indexed
+- [Product Sheet TDA-S-6,5\_A2\_EN\_20.05.2019](product-sheet-tda-s-6-5-a2-en-20-05-2019-229048f86d16ad91634c273f.md) — indexed
+- [Swimming Pool Applications](swimming-pool-applications-54383b9bfc5121e6186a41e1.md) — indexed
+- [FR\_Info\_2020\_005 New FR Product Sheets](fr-info-2020-005-new-fr-product-sheets-2981ddf1958c72e814b5215b.md) — indexed
+- [ETA 08 0262 Deutsch](eta-08-0262-deutsch-013c0cad81cc16ab194d23be.md) — indexed
+- [ETA 08 0262 English](eta-08-0262-english-d8f255bc795e476c5a3dd184.md) — indexed
+- [K19-6029\_Expertise\_Rev1](k19-6029-expertise-rev1-60059fb6b8ceea7dc3fc4e79.md) — indexed
+- [FR Info 001\_2021 New ETA-08 0262 Flat Roof fasteners](fr-info-001-2021-new-eta-08-0262-flat-roof-fasteners-638071de61a9f9997ee67c2a.md) — indexed
+- [FR Info 001\_2021 New ETA-08 0262 Flat Roof fasteners](fr-info-001-2021-new-eta-08-0262-flat-roof-fasteners-b069da9831202094834f58b3.md) — indexed
+- [FR Info\_02-2021\_TIA Fastening System Tools](fr-info-02-2021-tia-fastening-system-tools-b40776c6fb5cdd1debc349e8.md) — indexed
+- [FR Info\_02-2021\_TIA Fastening System Tools](fr-info-02-2021-tia-fastening-system-tools-3240327722af8011c99a1e26.md) — indexed
+- [PDS ELSA Lobe Knob with M6 insert](pds-elsa-lobe-knob-with-m6-insert-c3050405ef7d7667232336c3.md) — indexed
+- [2021\_09\_06 PL FR summary\_warranties](2021-09-06-pl-fr-summary-warranties-813645717e555b263857a3ae.md) — indexed
+- [FR\_Info 003\_2021 Revised warranty documents](fr-info-003-2021-revised-warranty-documents-11345cb51e1f82c806bf02fd.md) — indexed
+- [FR\_Info 003\_2021 Revised warranty documents](fr-info-003-2021-revised-warranty-documents-28653fa8b0335c80078aa32d.md) — indexed
+- [FR-Info\_004-2021\_Depth Locator ZA1-4-DL](fr-info-004-2021-depth-locator-za1-4-dl-978513377995e9e20a693947.md) — indexed
+- [FR-Info\_004-2021\_Depth Locator ZA1-4-DL](fr-info-004-2021-depth-locator-za1-4-dl-c2cea424d2bcf71408b92361.md) — indexed
+- [FR\_Info 005\_2021 New Product Sheet Tools and Accessories](fr-info-005-2021-new-product-sheet-tools-and-accessories-3d150d073c5377a437987aae.md) — indexed
+- [FR\_Info 005\_2021 New Product Sheet Tools and Accessories](fr-info-005-2021-new-product-sheet-tools-and-accessories-5907b7f4a75bd133b7707b9d.md) — indexed
+- [Tools and Accessories\_Product Sheet\_EN\_V1.01](tools-and-accessories-product-sheet-en-v1-01-ded7ac39331acecea44745c1.md) — indexed
+- [FR\_Info 006\_2021 User Training Roof Calculator](fr-info-006-2021-user-training-roof-calculator-26b346af06e120dfe0d68e75.md) — indexed
+- [FR\_Info 007\_2021 Training FM Calculations with Roof Calculator](fr-info-007-2021-training-fm-calculations-with-roof-calculator-83d231d8b01fdcb89e27fb26.md) — indexed
+- [Presentation\_Training FM Calculations with Roof Calculator](presentation-training-fm-calculations-with-roof-calculator-16b834a58dae431ed50adb21.md) — indexed
+- [3019319coc060725\_RP48](3019319coc060725-rp48-e696c1bfe52a93d264f599db.md) — indexed
+- [3019615coc050330\_BS-4,8\_RP75\_TPP](3019615coc050330-bs-4-8-rp75-tpp-9c17c6331c4e7011b4e1481d.md) — indexed
+- [3024098coc060313\_isofast\_IR2](3024098coc060313-isofast-ir2-07e432eec1db2794cfd591a9.md) — indexed
+- [3050150coc isoweld\_TI-T25](3050150coc-isoweld-ti-t25-70f0263f74065157b2ecf254.md) — indexed
+- [3050259coc\_BS-6,1](3050259coc-bs-6-1-8be4ea2bd7ecc9ec810134d8.md) — indexed
+- [3050304coc R75\_TPS](3050304coc-r75-tps-68969d299215244c824d8d48.md) — indexed
+- [3052877coc\_IRD-82x40\_Dekfast#14](3052877coc-ird-82x40-dekfast-14-2677e2863e9157138e49264b.md) — indexed
+- [3052878 coc isoweld](3052878-coc-isoweld-331335ed49e0cab3f3f3b826.md) — indexed
+- [455498coc200311\_R48](455498coc200311-r48-77a359005cc590f9fa3ef646.md) — indexed
+- [FR\_Info 008\_2021 CoC documents for FM approved products](fr-info-008-2021-coc-documents-for-fm-approved-products-2c2c33a8d79197f57a95d503.md) — indexed
+- [FR\_Info 009\_2021 DoPs 2021](fr-info-009-2021-dops-2021-4443bf3855be48394d8cd292.md) — indexed
+- [FR\_Info 001\_2022 FR Images](fr-info-001-2022-fr-images-4b3e8f0c443740fad058fe07.md) — indexed
+- [FR\_Info 2022\_002 Product Pruning IG-6,0](fr-info-2022-002-product-pruning-ig-6-0-cd176279a7e919f37b734ceb.md) — indexed
+- [Example letter\_sleeves on torched applications](example-letter-sleeves-on-torched-applications-9e02049a1641857571e39c8d.md) — indexed
+- [FR\_Info 2022\_003 isotak sleeves on torched applications](fr-info-2022-003-isotak-sleeves-on-torched-applications-e5835b6d0632f0e320b3e4f5.md) — indexed
+- [Picture documentation sleeves in torched applications](picture-documentation-sleeves-in-torched-applications-97eaba682d2367d02628618b.md) — indexed
+- [Wind-uplift test Constructech](wind-uplift-test-constructech-b0bfbcb488f9b0ea2a4cd73d.md) — indexed
+- [Wind-uplift test SFS](wind-uplift-test-sfs-044407d39246c90d23814d45.md) — indexed
+- [manual\_teknik\_bituver\_it](manual-teknik-bituver-it-d879874103709c8d3d4e473b.md) — indexed
+- [CEN\_TS 17659](cen-ts-17659-2b7b5fee7bc54d1eb306d970.md) — indexed
+- [FR\_Info 2022\_004 CEN\_TS 17659](fr-info-2022-004-cen-ts-17659-cc7ccb76495465022727e3d0.md) — indexed
+- [Standard values for Ym in Roof Calculator per country](standard-values-for-ym-in-roof-calculator-per-country-a40568af7059501b3d8e6b2d.md) — indexed
+- [FR Info 2022\_005 New IF240 and IT260 with Makita screwdrivers](fr-info-2022-005-new-if240-and-it260-with-makita-screwdrivers-92401472559571a7393cea3c.md) — indexed
+- [Data sheet\_BL1850B\_de](data-sheet-bl1850b-de-0a11d02b27144539d0c5f502.md) — indexed
+- [Data sheet\_DC18RC\_de](data-sheet-dc18rc-de-5dcad4efe4ca0313a469d102.md) — indexed
+- [Data sheet\_DFS250\_de](data-sheet-dfs250-de-a07549be283cf5fc321d4c26.md) — indexed
+- [Data sheet\_FS2700\_de](data-sheet-fs2700-de-2650e08239c0eeeaafd7b8af.md) — indexed
+- [Instruction manual DC18RC](instruction-manual-dc18rc-bc357cf0a7ad5d78c9315407.md) — indexed
+- [Instruction manual\_DFS250](instruction-manual-dfs250-8ba567f06692c91bba0e199e.md) — indexed
+- [Instruction manual\_FS2700](instruction-manual-fs2700-f45686245dbf503a59f37a33.md) — indexed
+- [IF240\_Anleitung-umruesten-IF240-B-M\_2023\_mf](if240-anleitung-umruesten-if240-b-m-2023-mf-b95c8b653bca2f6164500c08.md) — indexed
+- [IF240\_Anleitung-umruesten-IF240-C-M\_2023\_mf](if240-anleitung-umruesten-if240-c-m-2023-mf-38ddb209a02ea1984f1b4708.md) — indexed
+- [IT260\_Anleitung-umruesten-IT260-B-M\_2023\_mf](it260-anleitung-umruesten-it260-b-m-2023-mf-b9e2289bdaeac439d6b606ef.md) — indexed
+- [IT260\_Anleitung-umruesten-IT260-C-M\_2023\_mf](it260-anleitung-umruesten-it260-c-m-2023-mf-86ed7d5f2535b93e08694d46.md) — indexed
+- [FR\_Info 2022\_006 Possibilities with existing IF240 and IT260](fr-info-2022-006-possibilities-with-existing-if240-and-it260-4062e8c773e503f6339cab94.md) — indexed
+- [2023-002\_FR-Info\_Declaration of Performance Update](2023-002-fr-info-declaration-of-performance-update-c0e768a66205e2e43af4cce2.md) — indexed
+- [2023-001\_FR-Info\_BSA Fastening System Market Launch](2023-001-fr-info-bsa-fastening-system-market-launch-09e3e2533d245ee37787bf50.md) — indexed
+- [FR\_Info 2024-003\_Minimum and maximum fastener distance](fr-info-2024-003-minimum-and-maximum-fastener-distance-6b67693cdcd66f443da2d30c.md) — indexed
+- [FR\_Info 2024-001\_Vertical applications with isoweld](fr-info-2024-001-vertical-applications-with-isoweld-78bb4fd25c667ae825603dae.md) — indexed
+- [ETA 23-0859-v1-2024-03-19](eta-23-0859-v1-2024-03-19-9729c95c142d48aab7550daf.md) — indexed
+- [FR\_Info 2024-002\_New Flat Roof ETA-23\_0859 from SINTEF](fr-info-2024-002-new-flat-roof-eta-23-0859-from-sintef-6c4266070137b0442fc256f5.md) — indexed
