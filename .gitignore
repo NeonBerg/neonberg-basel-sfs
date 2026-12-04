@@ -25,3 +25,10 @@ build/
 .DS_Store
 .idea/
 .vscode/
+
+# Local pipeline data and build outputs (symlinks to $WORK)
+.venv
+.hf_cache
+artifacts
+data/
+jobs/logs/

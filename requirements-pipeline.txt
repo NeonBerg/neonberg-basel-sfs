@@ -1,0 +1,12 @@
+# Retrieval pipeline (src/sfs_rag). Install torch first from the CUDA index matching the cluster driver,
+# see scripts/setup_env.sh. Versions below are the ones tested on NHR@FAU Alex (A100, CUDA 12.8 wheels).
+sentence-transformers==6.3.0
+transformers==5.26.0
+huggingface_hub==2.6.0
+bm25s==0.3.17
+PyStemmer==3.1.0
+numpy==2.5.5
+openai==3.63.0
+python-dotenv==1.2.4
+lingua-language-detector==2.2.0
+tqdm==4.70.1

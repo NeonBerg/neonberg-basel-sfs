@@ -1,0 +1,25 @@
+{
+  "_note": "Gold source pages for the 20 development questions (training 10 + extra 10), taken from 'Source of truth' and the reviewed answers. 'file' is a substring of the dataset-relative file path; 'page' is the physical PDF page. The 5 test questions are deliberately not listed here.",
+  "questions": [
+    {"id": "FS-003", "expect": "answer",  "gold": [{"file": "BS-6.1_Product Sheet", "page": 2}]},
+    {"id": "FS-004", "expect": "answer",  "gold": [{"file": "System and Product Overview", "page": 1}]},
+    {"id": "FS-006", "expect": "answer",  "gold": [{"file": "Knauf_Aquapanel", "page": 2}]},
+    {"id": "FS-009", "expect": "answer",  "gold": [{"file": "BS-6.1_Product Sheet", "page": 5}]},
+    {"id": "FS-017", "expect": "no_answer", "gold": [{"file": "BS-6.1_Product Sheet", "page": 2}]},
+    {"id": "FS-024", "expect": "no_answer", "gold": []},
+    {"id": "FS-027", "expect": "no_answer", "gold": []},
+    {"id": "FS-030", "expect": "no_answer", "gold": [{"file": "System and Product Overview", "page": 1}]},
+    {"id": "FS-032", "expect": "no_answer", "gold": [{"file": "System and Product Overview", "page": 1}, {"file": "BS-6.1_Product Sheet", "page": 1}]},
+    {"id": "FS-036", "expect": "clarify", "gold": []},
+    {"id": "FS-X01", "expect": "answer",  "gold": [{"file": "FI-R-20n_Product Sheet", "page": 3}, {"file": "Flachdach_Katalog_2025_DE", "page": 192}]},
+    {"id": "FS-X02", "expect": "answer",  "gold": [{"file": "Flachdach_Katalog_2025_DE", "page": 11}]},
+    {"id": "FS-X03", "expect": "answer",  "gold": [{"file": "Flachdach_Katalog_2025_DE", "page": 11}]},
+    {"id": "FS-X04", "expect": "answer",  "gold": [{"file": "FR_Info 2022_003", "page": 2}]},
+    {"id": "FS-X05", "expect": "answer",  "gold": [{"file": "Flachdach_Katalog_2025_DE", "page": 203}]},
+    {"id": "FS-X06", "expect": "answer",  "gold": [{"file": "Flachdach_Katalog_2025_DE", "page": 139}]},
+    {"id": "FS-X07", "expect": "answer",  "gold": [{"file": "Flachdach_Katalog_2025_DE", "page": 12}, {"file": "System and Product Overview", "page": 1}]},
+    {"id": "FS-X08", "expect": "answer",  "gold": [{"file": "ETA 23-0859", "page": 4}]},
+    {"id": "FS-X09", "expect": "answer",  "gold": [{"file": "TIA-T25-6.3_Product Sheet", "page": 3}, {"file": "TIA-T25-6.3_Product Sheet", "page": 2}]},
+    {"id": "FS-X10", "expect": "answer",  "gold": [{"file": "Flachdach_Katalog_2025_DE", "page": 121}]}
+  ]
+}
