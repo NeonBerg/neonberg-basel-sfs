@@ -103,3 +103,7 @@ lancedb/
 !docs/**/*.png
 !docs/**/*.jpg
 !docs/**/*.svg
+
+# Organizer-approved publication of extracted JSON/JSONL/Markdown outputs (written approval, 4 Dec 2026).
+# Only the export directory is re-included; raw sources, images, caches, logs and review files stay ignored.
+!verified-corpus/*.jsonl

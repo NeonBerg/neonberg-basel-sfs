@@ -381,6 +381,11 @@ def cmd_gold_check(a):
     say("gold-check: " + json.dumps(dict(sorted(stat.items()))) + " -> <shard>/review/gold_check.csv")
 
 
+def cmd_export(a):
+    from data_processing.export import cmd_export as run
+    run(a, _env("SFS_KB_DIR"), REPO)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -404,9 +409,12 @@ def main():
     s.add_argument("--min-score", type=float, default=0.6)
     g = sub.add_parser("gold-check")
     g.add_argument("--shard", default="pdf_core")
+    x = sub.add_parser("export", help="publishable merged export (organizer-approved JSON/JSONL/Markdown)")
+    x.add_argument("--shards", nargs="+", default=["pdf_core"])
+    x.add_argument("--out", default="verified-corpus")
     a = ap.parse_args()
     {"extract": cmd_extract, "verify": cmd_verify, "review-sheet": cmd_review_sheet, "select-gold": cmd_select_gold,
-     "gold-check": cmd_gold_check}[a.cmd](a)
+     "gold-check": cmd_gold_check, "export": cmd_export}[a.cmd](a)
 
 
 if __name__ == "__main__":
