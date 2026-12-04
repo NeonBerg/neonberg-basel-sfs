@@ -35,7 +35,11 @@ All examples are fictitious. Folder labels D01–D15 are pseudonyms; the real pa
 | Languages | Keep all languages; retrieval prioritises DE/EN/FR/IT |
 | Manual review | At least 25 records per workstream |
 | Summaries | Optional and separate from evidence |
-| Versions | Versions, dates and explicit supersession are preserved |
+| Versions | Versions, dates and explicit supersession are preserved. Versions come only from an explicit label in the document or an explicit file-name pattern (e.g. `_V3.01`), with `version_source` recorded. |
+| Citations | **Physical PDF page, starting at 1.** Printed page offsets are not verified (the field stays informational). |
+| OCR | Corpus-wide OCR postponed. Incomplete **gold-source** pages are flagged for targeted local OCR or manual recovery, never treated as complete. |
+| Pilot | Gold-source documents of the permitted development questions; the 48-page D04/D08/D09 pilot is kept as a regression test. |
+| Commits | No automatic AI co-author trailers; AI-use disclosure is handled separately. |
 
 ## 2. Dataset findings (passes 1–3, aggregate)
 
@@ -66,33 +70,29 @@ All examples are fictitious. Folder labels D01–D15 are pseudonyms; the real pa
   - 108 of 144 image file names contain an identifier-like token also found in PDF text. These are **candidate** links only.
   - Visual near-duplicate hashing is unreliable here, so only exact hashes are used.
 
-## 3. Categories and ownership
+## 3. Categories and ownership (corrected 4 Dec after Nitish's review against the data and the 20 development questions)
 
-| Folder | Inferred category | Files / PDF pages | Owner |
-|---|---|---|---|
-| D01 | Catalogues (DE/FR/IT) | 3 / 590 | Kushal |
-| D02 | Multilingual DoPs (1 page without text per document) | 101 / 2,121 | Sid |
-| D03 | Environment / compliance | 3 / 42 | Kushal |
-| D04 | European Technical Assessments | 2 / 39 | Kushal |
-| D05 | Certificates / approvals | 25 / 25 | Kushal |
-| D06 | Product photographs (all in D07 too) | 67 / — | Sid |
-| D07 | Mixed library: 192 PDFs + 129 other files | 321 / 3,712 | Kushal: PDFs; Sid: all others |
-| D08 | Installation instructions | 4 / 7 | Kushal |
-| D09 | Training sheet | 1 / 2 | Kushal |
-| D10 | Technical manuals (~250 pages each) | 4 / 1,052 | Kushal |
-| D11 | Technical data sheet | 1 / 18 | Kushal |
-| D12 | 53 DoPs + 4 other PDFs | 57 / 213 | Sid (the others use the generic profile) |
-| D13 | Design / calculation guide (12 pages without text) | 1 / 28 | Kushal |
-| D14 | DoPs, 2-page forms (179 EN, 48 DE) | 227 / 454 | Sid |
-| D15 | Spreadsheet | 1 / — | Sid |
+| Folder | Category (corrected) | Files / PDF pages | `doc_type` default | Owner · priority |
+|---|---|---|---|---|
+| D12 | product-sheet PDFs (zero DoPs) | 57 / 213 | `product_sheet` | **Kushal 1** |
+| D01 | catalogue PDFs: German first, then French / Italian | 3 / 590 | `catalogue` | **Kushal 2 (DE), 4 (FR/IT)** |
+| D08 | pre-drilling guidance for hardboard | 4 / 7 | `manual` | **Kushal 3** |
+| D15 | one spreadsheet workbook | 1 / — | `excel` | **Sid 1** |
+| D02 | DoP documents (English sections first) | 101 / 2,121 | `dop` | **Sid 2** |
+| D07 | bulletin PDFs + attachments (192 PDFs + 129 other files) | 321 / 3,712 | `fr_info` | **Sid 3** (bulletins + relevant non-PDF) |
+| D04 | ETA documents | 2 / 39 | `eta` | **Sid 4** |
+| D14 | warranty documents (not DoPs) | 227 / 454 | `warranty` | **Sid 5** (templates + metadata) |
+| D09 | contact list (international) | 1 / 2 | `other` | **Sid 6** |
+| D11 | safety-factor tables | 1 / 18 | `calculation_guide` | postponed |
+| D03 | environment/compliance documents | 3 / 42 | `environmental` | postponed |
+| D05 | certificate/approval documents | 25 / 25 | `certificate` | postponed |
+| D10 | long technical manuals | 4 / 1,052 | `manual` | postponed |
+| D13 | design/calculation guide | 1 / 28 | `calculation_guide` | postponed |
+| D06 | photographs (all in D07 too) | 67 / — | `image` | postponed (images) |
 
-- **Kushal:** 236 PDFs, about 5,470 unique pages.
-- **Sid:**
-  - D02, D12 and D14: 385 PDFs, 2,788 pages.
-  - All 197 non-PDF content files.
-  - All image extraction and linking, including useful embedded images from Kushal's PDFs. The engine supplies their page and bbox references.
-- The split is by complexity, not by equal counts.
-- **Ownership is by SHA-256:** every unique file is extracted exactly once and all of its paths are kept. No second PDF engine is built.
+- **Category defaults:** the engine applies this mapping before any keyword rule (`doc_type_rule: category_default`; code: `src/data_processing/common/categories.py`, labels only).
+- **Image extraction and lower-priority categories are postponed** until text-to-text retrieval works.
+- **Ownership is by SHA-256:** every unique file is extracted exactly once and all of its paths are kept. One shared PDF engine; no second engine.
 
 ## 4. Category profiles (summary; full definitions in Part 2)
 
@@ -125,18 +125,17 @@ Later tiers never block Tier 0.
 
 ## 5. Responsibilities
 
-**Kushal (PDF engine + PDF categories + verification framework):**
-- `common/`, `schema/`, `pdf_engine/`, `verify/`, `cli.py`
-- profiles CAT, ENV, ETA, CERT, TDS, INST, CALC, SDS, TRAIN-PDF, GEN
+**Kushal (shared PDF engine + product-sheet and catalogue PDFs + verification framework):**
+- `common/`, `pdf_engine/`, `verify/`, `cli.py`, synthetic tests
+- D12 → D01 German catalogue → D08 → D01 French/Italian; technical table extraction
 - shard `pdf_core`
-- the synthetic fixtures
 - review of at least 25 of Sid's records
 
-**Sid (template PDFs + non-PDF + images):**
-- `profiles/dop.py` (D02, D12, D14 through `PdfEngine`)
-- `nonpdf/` (XLSX, DOCX, PPTX, TXT/SRT, standalone JPG)
-- embedded-image extraction and all image–product relations
-- shards `pdf_template` and `nonpdf`
+**Sid (DoPs, bulletins, ETAs, warranties, spreadsheet, non-PDF):**
+- D15 spreadsheet → D02 DoPs (English sections first) → D07 bulletins + relevant non-PDF → D04 ETAs → D14 warranty templates/metadata → D09 contacts
+- `profiles/dop.py`, bulletin and warranty metadata rules, `nonpdf/`
+- shards `pdf_template` (D02, D04, D07-PDF, D14, D09) and `nonpdf`
+- images postponed
 - review of at least 25 of Kushal's records
 
 **Nitish (consumer):**
@@ -153,7 +152,8 @@ Later tiers never block Tier 0.
   - `unverified` must be labelled in answers and must not support confident numeric claims.
   - `generated` content is optional and never evidence.
 - **Exact lookups:** `products.jsonl` and `facts.jsonl` support identifier search, comparisons and "same material" (`verified` facts only). `relations.jsonl` provides verified image links and explicit supersession.
-- **Citation:** `"{doc_title}, p. {page}"`, adding `" (printed p. {printed_page})"` only when `printed_page_status == "verified"`. Slides cite `slide n`, sheets cite `sheet, cells`, transcripts cite `mm:ss`.
+- **Citation:** `"{doc_title}, p. {page}"` with `page` = physical PDF page (1-based). `printed_page` is informational only and not used in citations. Slides cite `slide n`, sheets cite `sheet, cells`, transcripts cite `mm:ss`.
+- **Tables:** table chunks carry `row_role` (`defining` / `reference` / `unknown`). Prefer `defining` rows for product specifications and `reference` rows for compatibility questions.
 - **Nitish to confirm:**
   - the `doc_type` additions `calculation_guide` and `sds`
   - uppercase language codes and `UNKNOWN`
@@ -190,15 +190,17 @@ Later tiers never block Tier 0.
 
 | Milestone | Owner | Content | Gate |
 |---|---|---|---|
-| **M0** (≈1–1.5 h) | Kushal | `common/` (IDs, normalise, writer, chunking), JSON Schemas, `kb verify` (schema, refs, 11 keys), synthetic fixture shard; commit + push after approval | G0: Nitish ingests the fixture; Sid builds against it |
-| **M1** (+≈2 h) | Kushal | `PdfEngine` Tier 0 + pilot shard D04, D08, D09 (48 pages) | G1: Nitish ingests the pilot privately; Sid starts D14 |
-| M1 in parallel | Sid | Non-PDF Tier 0 (XLSX, DOCX, PPTX, transcripts, JPG dedup/derivatives) | — |
-| **M2** | Kushal: all PDF categories Tier 0 (tables, failed-page issues). Sid: D14 → D12 → D02 Tier 0 | Complete page-level KB | G2: first full `merge` → Nitish indexes everything |
-| **M3** | both | Tier 1 metadata (DOP, ETA, CERT, ENV, SDS) + OCR fallback once installed | — |
-| **M4** | both | Tier 2 facts + products; image relations; cross-review (≥ 25 each); `kb eval-dev` | G3/G4 |
+| Milestone | Owner | Content | Status / gate |
+|---|---|---|---|
+| **M0+M1** | Kushal | Shared engine (Tier 0), 11-key chunks, page Markdown, tables with header paths/units/merged cells/row roles, essential verification, synthetic tests, CLI | **Done (4 Dec), pending commit approval.** 48-page regression pilot kept. |
+| **M1b** | Kushal | Critical-source pilot: D12 + D01 (DE/FR/IT) + D08 + gold-source files of the 10 training questions | **Done:** 67 docs / 851 pages, verify 0 errors; under local human review |
+| M1 in parallel | Sid | D15 → D02 (EN sections) → D07 bulletins + non-PDF → D04 → D14 → D09 Tier 0, using the engine | starts when the engine commit is pushed |
+| **M2** | Nitish | Ingest `pdf_core` chunks; text-to-text retrieval on the 20 development questions | G2 |
+| **M3** | both | Fixes from review; targeted OCR / manual recovery of incomplete gold pages; Tier 1 metadata (DoP, bulletin, warranty) | — |
+| **M4** | both | Cross-review (≥ 25 each); merge; `eval-dev` | G3/G4 |
 | **M5** | Nitish (+ all) | End-to-end retrieval, citations, abstention, language, batch export, latency; freeze before the held-out set | G5 |
 
-Tier 3 (procedures, formulas) only if time allows. Without it, the content stays as complete Tier 0 text.
+Images, postponed categories, Tier 2 facts and Tier 3 (procedures, formulas) follow only once text-to-text retrieval works.
 
 ## 9. Known limitations and fallbacks
 
@@ -212,7 +214,9 @@ Tier 3 (procedures, formulas) only if time allows. Without it, the content stays
 | Printed page numbers noisy; labels in only 24 PDFs | Cite the physical page; printed page only after a verified spot-check |
 | Language detection unreliable on short or technical text | per-page language + `UNKNOWN` |
 | Visual hashes unreliable | exact SHA-256 only |
-| Extractor agreement not benchmarked (pass 4 skipped); the 8–10 min estimate is unvalidated | measure in M1/M2 and log in `run.json` |
+| Pages whose visible content is drawn as vector paths (text layer holds only a running header). Pilot: 51 of 851 pages; corpus estimate ≈ 740 pages, mostly D07 | page `partial` + `PAGE_TEXT_SPARSE` issue → targeted OCR / manual recovery for gold pages; corpus-wide OCR postponed |
+| Table headers printed above the ruled grid | read from the text band above the grid (`header_source: above_table_text`); headers found for 323 of 464 pilot tables; the rest flagged `TABLE_HEADER_NOT_DETECTED` |
+| Measured speed (pilot) | 851 pages in 65–122 s with 3 workers (varies with machine load); worker peak ≈ 225 MB |
 | Certificate validity cannot be confirmed from documents | answer states this explicitly |
 
 ## 10. Exact start instructions for Sid
@@ -235,34 +239,22 @@ Tier 3 (procedures, formulas) only if time allows. Without it, the content stays
    python -I src/data_processing/investigation/pass1_inventory.py
    ```
    - `private/inventory.csv` and `private/dir_map.csv` give the same D01–D15 labels and SHA-256 values for an identical dataset copy. For document types, also run `pass2_pdf.py`, `pass3_other.py` and `build_category_report.py` (about 5 minutes).
-   - **Your files:** `top_dir_label` in {D02, D12, D14}, plus every non-PDF file except `DISCLAIMER_READ_FIRST.txt`. Deduplicate by `sha256`.
-4. **Start now (no dependency): non-PDF Tier 0** in `src/data_processing/nonpdf/`.
-   - Every chunk carries the 11 Nitish keys, with `page: null` and a `locator` (Part 1 §3).
-   - **XLSX:**
-     - header detection (not always row 1)
-     - merged cells kept as spans
-     - formula and cached value stored separately
-     - `row_group` chunks (header + about 20 rows)
-   - **DOCX:** body order, headings from bold/size (no heading styles exist), tables, inline images.
-   - **PPTX:** one unit per slide, tables, pictures.
-   - **TXT/SRT:** one document per same-stem pair, timing from the SRT, 60–90 s windows. The 9 identical placeholder files of each type → `status: blank`, no chunks.
-   - **JPG:** exact dedup by SHA-256 with all paths, 1600 px derivatives, `images.jsonl`. No product links yet.
-   - Until M0 lands, produce plain dicts in the contract shape; then switch to `common.ids` and `common.io.write_shard` and run `kb verify`.
-5. **At M1** (engine released):
-   - Run `PdfEngine` on D14 (simplest: 2-page forms, all text), then D12, then D02.
-   - Implement `profiles/dop.py` (Part 2 B.2): DoP number, product type, intended use, AVCP, hEN/EAD/ETA, notified body, the performance table, NPD handling.
-   - Tag the language of every page.
-   - Render one D02 page that has no text and decide its fallback.
-6. **Images (M3–M4):**
-   - Useful embedded images from both PDF shards: ≥ 150×150 px, ≥ 0.05 MP, not on more than 30% of a document's pages, deduplicated by pixel hash.
-   - Relations by R-IMG-0/1 only (Part 2 B.12).
-7. **Rules:**
+   - **Your files (priority order):** D15; D02 (English sections first); D07 PDFs + relevant non-PDF files; D04; D14; D09. Deduplicate by `sha256`. Not yours: D12, D01, D08 (Kushal). Postponed: D03, D05, D06, D10, D11, D13.
+   - **PDF extraction:** `python -I src/data_processing/cli.py extract --categories D02 D04 D07 D14 D09 --shard pdf_template` (checkpointed; re-runs skip finished documents), then `cli.py verify --shard pdf_template`.
+4. **First: D15 spreadsheet Tier 0** in `src/data_processing/nonpdf/xlsx.py`.
+   - Every chunk carries the 11 Nitish keys, with `page: null` and a `locator` (`sheet_range`) (Part 1 §3).
+   - Header detection (not always row 1); merged cells kept as spans; formula and cached value stored separately; `row_group` chunks (header + about 20 rows); product codes via `common.contract.normalize_product_code`.
+   - Write with `common.io.write_doc_cache` + `assemble_shard` into `shards/nonpdf`; run `cli.py verify --shard nonpdf`.
+5. **D02 DoPs:** run the engine (Tier 0) → keep every language page (`language` per page/chunk), English sections first for review; then `profiles/dop.py` (Part 2 B.2): DoP number, product type, intended use, AVCP, hEN/EAD/ETA, notified body, performance table, NPD. Render one D02 page that has no text and decide its fallback.
+6. **D07 bulletins:** engine Tier 0 for the PDFs; metadata per Part 2 TDS bulletin variant: bulletin year, number, attachments (`attachment_of` relation only when explicit) and explicitly stated supersession. Relevant non-PDF files in D07 (DOCX/PPTX/TXT/SRT/XLSX) through `nonpdf/`.
+7. **Then D04 ETAs, D14 warranty templates + metadata (Part 2 CERT-6), D09 contacts.** Images are postponed.
+8. **Rules:**
    - Write only to `$SFS_KB_DIR/shards/pdf_template` and `shards/nonpdf`.
    - Never commit data, outputs, images or review sheets.
    - Hand shards to Nitish only by a private local transfer.
    - Change `common/`, `schema/`, `pdf_engine/` and `verify/` only by agreement with Kushal.
    - Commit code to your own branch; a PR into `feature/data-retrieval` follows after review.
-8. **Definition of done per delivery:**
+9. **Definition of done per delivery:**
    - `kb verify` passes with no errors
    - `run.json` records counts and timings
    - every failed page or unit has an issue with a fallback

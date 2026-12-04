@@ -85,6 +85,7 @@ The **11 top-level keys are mandatory and spelled exactly as below** on every in
 
   "chunk_id": "d_5c1e9a0b7f3d2e64:p0002:c03",
   "content_type": "table",
+  "row_role": "defining",
   "embed_text": "Product Sheet EXAMPLE-01 › Product Range | p. 2\n**Technical data EXAMPLE-01** …",
   "section_path": ["Product Range"],
   "locator": {"kind": "pdf_page", "page": 2, "bbox": [42.0, 310.5, 553.2, 512.8]},
@@ -108,7 +109,7 @@ The **11 top-level keys are mandatory and spelled exactly as below** on every in
 | `doc_title` | Title from the PDF title page or heading, DOCX/PPTX title, or sheet name. The file-name stem is a fallback only, with `doc_title_source: "file_name"`. |
 | `doc_type` | §2 enum. Rule-derived (Part 2 §A), with a private manual override. |
 | `language` | Language of **this chunk**, falling back to the page's language. Otherwise `UNKNOWN`. |
-| `version` | Version or revision string **as printed** (e.g. `V3.01`, `Rev. 2`) with `version_source`. Otherwise `null`. |
+| `version` | Version or revision string from an **explicitly labelled line** in the document (e.g. `Version 3`, `V3.01`, `Rev. 2`) or an **explicit file-name pattern** (`_V3.01`, `-Rev2`), with `version_source` (`page N` or `file_name`). Otherwise `null`. |
 | `date` | Document issue or revision date as printed. ISO at the printed precision (`2024`, `2024-03`, `2024-03-01`), with `date_raw`, `date_precision` and `date_source`. Otherwise `null`. **Never** filesystem dates or PDF creation metadata; PDF metadata is kept separately in `manifest.pdf_metadata`. |
 | `file_path` | Dataset-relative path of the primary copy (first in sorted order). All copies go in `file_paths`. |
 | `page` | **Physical 1-based PDF page.** `null` for non-PDF sources, which use `locator` instead. |
@@ -116,13 +117,8 @@ The **11 top-level keys are mandatory and spelled exactly as below** on every in
 | `products` | Product identifiers or designations **exactly as written** in this chunk or its table, matched by the agreed identifier shapes (§7.3). Normalised forms go in `product_keys`. |
 | `text` | Exact extracted Markdown. Shown and quoted in answers. Embed `embed_text`, which is `text` with a context prefix. |
 
-**Page numbers: three distinct fields, never substituted for one another.**
-- `page` is the physical page and is always used to open the source.
-- `pdf_page_label` is the PDF's internal page label. It does **not** prove a printed number.
-- `printed_page` is the number actually printed on the page:
-  - `printed_page_status: "candidate"` means a header/footer number with a constant offset was found on at least 80% of the document's text pages.
-  - `"verified"` is set only after a rendered spot-check of that document.
-  - Human citations use the printed page when it is verified. The physical page is always given as well.
+**Page numbers (team decision 4 Dec):** the citation convention is the **physical PDF page `page`, starting at 1**.
+- `pdf_page_label` (the PDF's internal label) and `printed_page` (a header/footer number, `printed_page_status: "candidate"`) are kept as separate informational fields. Printed-page offsets are not verified and never replace `page` in citations.
 
 **Chunking** (configurable):
 - **Size:** target **512–768 tokens** with **~80 tokens overlap** between consecutive text chunks **of the same physical page**. A chunk never crosses a page boundary. Token counts use the embedding model's tokenizer when available; otherwise characters ÷ 4, recorded in `run.json`.
@@ -137,9 +133,9 @@ The **11 top-level keys are mandatory and spelled exactly as below** on every in
 
 | File | Key fields |
 |---|---|
-| `manifest.jsonl` | `doc_id`, `sha256`, `file_path`, `file_paths`, `category` (D-label), `owner_shard`, `doc_title`, `doc_type`, `profile`, `profile_provenance`, `languages`, `version`, `date` (+ raw/precision/source), `pdf_metadata`, `pages`, `coverage` {ok, partial, failed, blank}, `tiers_completed`, `extractor`, `verification_status`, `null_reasons` |
+| `manifest.jsonl` | `doc_id`, `sha256`, `file_path`, `file_paths`, `category` (D-label), `owner_shard`, `doc_title`, `doc_type` + `doc_type_rule` (`category_default` first), `profile`, `languages`, `version` + `version_source`, `date` (+ raw/precision/source), `pdf_metadata`, `pages`, `coverage` {ok, partial, failed, blank}, `tiers_completed`, `extractor`, `verification_status`, `null_reasons`; bulletins (D07) add `bulletin` {`year`, `number`, `raw`, `source`} |
 | `pages.jsonl` | `page_id`, `doc_id`, `page` (physical), `page_index` (0-based), `pdf_page_label`, `printed_page`, `printed_page_status`, `page_class`, `language`, `n_chars`, `text_sha1`, `chunk_ids`, `table_ids`, `image_ids`, `ocr`, `ocr_mean_conf`, `render_path` (selected pages only), `status` (`ok`, `partial`, `failed`, `blank`), `warnings` |
-| `tables.jsonl` | `table_id`, `page`, `bbox`, `caption`, `header_rows`, `subject_axis` (`rows` or `columns`), `columns` [{`header_raw`, `property_key`, `unit_raw`, `unit`}], `cells` [{r, c, text, bbox, rowspan, colspan}], `rows`, `markdown`, `footnotes` [{marker, text, bbox}], `continued_from`/`continues_on`, `method`, `verification` |
+| `tables.jsonl` | `table_id`, `page`, `bbox`, `caption`, `header_rows`, `header_source` (`grid_rows`, `above_table_text`, `not_detected`), `external_header`, `data_start_row`, `subject_axis`, `columns` [{`col`, `header_path`, `header_raw`, `unit_raw`, `unit`, `unit_source`}], `identifier_columns`, **`table_role` + `row_roles`** (`defining`, `reference`, `unknown`; derived, with `table_role_rule`), `cells` [{r, c, text, bbox, agrees}], `rows` (raw; `null` = part of a merged cell), `rows_expanded` (derived: merged values repeated), `merged_cells` [{r, c, owner}], `markdown`, `footnotes`, `method`, `verification` |
 | `facts.jsonl` | `subject` {type: product, document, family or size_designation; key; id_raw}, `property` {key, label_raw}, `value` {raw, kind, number, min, max, op, text}, `unit` {raw, normalized, source}, `qualifiers` [{key, raw, source, evidence}], `evidence` [{doc_id, page or locator, table_id, value_cell, subject_cell, header_cell, bbox, quote}], `provenance`, `verification_status`, `verification` |
 | `relations.jsonl` | `type` (§4.1), `source`, `target`, `provenance`, `rule`, `evidence` [], `candidates_considered`, `verification_status` |
 | `images.jsonl` | `image_id`, `origin` (standalone, pdf_embedded, docx_embedded, pptx_embedded), `doc_id`, `page`, `bbox`, `sha256`, `file_paths`, `width`, `height`, `asset_path`, `visual_type` (derived), nearby caption text (extracted), `caption_generated` (optional, generated) |
@@ -160,6 +156,7 @@ The **11 top-level keys are mandatory and spelled exactly as below** on every in
 | `requires_tool` | Product → tool |
 | `image_depicts_product` | Rules in Part 2 B.12 |
 | `supersedes` / `superseded_by` | **Only when explicitly stated** in a document ("replaces", "ersetzt", "remplace", "sostituisce", revision tables) or proven by an identical document number with a higher printed version. Never inferred from dates or file metadata. |
+| `attachment_of` | Bulletin attachment → bulletin, only when explicit (named in the bulletin, or the attachment names the bulletin number) |
 
 ## 5. Markdown (`markdown/<doc_id>.md`)
 
@@ -253,15 +250,16 @@ def write_shard(records, shard_dir) -> None                  # idempotent per do
 - a missing Nitish key
 
 ### 7.2 Printed pages, certificates and images (policy)
-- **Printed pages:** `candidate` automatically; `verified` only after a rendered spot-check of the document. PDF labels alone never verify a printed page.
+- **Printed pages:** informational `candidate` only; offsets are not verified (team decision) and never used for citations. PDF labels never count as printed numbers.
 - **Certificates:** validity dates are extracted facts. They **do not** establish whether a certificate was withdrawn or superseded. Answers must say that current validity is not confirmed by the documents.
 - **Images:** see Part 2 B.12. An explicit, unambiguous source association (e.g. a caption or table cell naming exactly one product next to the image) is enough. Otherwise at least two independent evidence signals are required. A file name or visual similarity alone is never enough.
 
 ### 7.3 Normalisation (`common/normalize.py`, derived, versioned)
-- **Identifiers:**
-  - The raw string is kept.
-  - The key is uppercase, with whitespace removed and dash variants mapped to `-`.
-  - The agreed shapes come from the investigation (e.g. 7-digit article numbers and letter–digit designations). Standards (`EN …`, `ISO …`, `DIN …`) and dimension patterns (`5,5x25`) are excluded from `products`.
+- **Identifiers:** one shared function, `common.contract.normalize_product_code`, used by every extractor.
+  - The raw designation is always kept (`products`); the key (`product_keys` = `pk_` + key) only removes presentation differences: case, dash variants, decimal comma between digits, `x`/`×` between digits, spacing.
+  - Variant distinctions are preserved: `QX-6,1` = `qx 6.1` → `QX-6.1`, but `QX-6,1` ≠ `QX-6,10`, and `…-5,5x25` ≠ `…-5,5x32`.
+  - `products` (strict) holds article numbers next to an article-number label or from an identifier table column. Other identifier-shaped tokens go to `product_candidates` (derived, unverified). Standards (`EN …`, `ISO …`, `DIN …`) are excluded.
+- **Table row roles** (derived): `defining` = the document's own specification rows (identifier column in a product sheet or catalogue table); `reference` = compatibility/accessory rows (caption, header or section mentions compatible/suitable/accessories/setting tool and DE/FR/IT equivalents); otherwise `unknown`. Answers prefer `defining` rows for specifications and `reference` rows for compatibility.
 - **Numbers:**
   - Decimal comma `^\d+,\d{1,2}$` in DE, FR or IT text.
   - English thousands separator `^\d{1,3}(,\d{3})+$`.

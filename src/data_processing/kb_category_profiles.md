@@ -51,19 +51,24 @@ PdfEngine / non-PDF readers ──► Tier 0  pages, chunks, tables, Markdown, i
 
 | Profile | Document type | Nitish `doc_type` | Where (aggregate, approximate) | Owner |
 |---|---|---|---|---|
-| CAT | Catalogue / brochure | `catalogue` | D01 (3 large, one per DE/FR/IT), D07 (~29), D12 (1) | Kushal |
-| DOP | Declaration of Performance | `dop` | D02 (101), D12 (53), D14 (227), D07 (~5) | Sid (D02/D12/D14); Kushal (D07) |
-| ENV | Environmental / compliance (EPD, REACH, RoHS) | `environmental` | D03 (3) | Kushal |
-| ETA | European Technical Assessment | `eta` | D04 (2), D07 (~16) | Kushal |
-| CERT | Certificate / approval / test report / warranty | `certificate`, `warranty` | D05 (25), D07 (~25) | Kushal |
-| TDS | Product data sheet / technical bulletin ("FR Info") | `product_sheet`, `fr_info` | D11 (1), D07 (~13) | Kushal |
-| INST | Installation instructions / manuals | `manual` | D08 (4), D10 (4 long), D07 (~54), D12 (1) | Kushal |
-| CALC | Design / calculation guide | `calculation_guide` | D13 (1), D07 (~14), D12 (1) | Kushal |
-| SDS | Safety data sheet | `sds` | D07 (~6), D12 (1) | Kushal |
-| TRAIN | Training (PDF, PPTX, DOCX, transcripts) | `training`, `presentation`, `transcript` | D09 (1), D07 (~33 incl. transcripts) | Kushal (PDF); Sid (non-PDF) |
-| SHEET | Spreadsheet | `excel` | D07 (9), D15 (1); 15 sheets | Sid |
-| IMG | Standalone and useful embedded images | `image` | D06/D07 (144 files, 77 unique) | Sid |
-| GEN | Unclassified / generic | `other` | ~50 files | as format owner |
+Corrected 4 Dec after Nitish's review (category defaults in `common/categories.py`; per-file exceptions via the private override list):
+
+| Profile | Document type | Nitish `doc_type` | Where | Owner · priority |
+|---|---|---|---|---|
+| TDS | product-sheet PDFs | `product_sheet` | **D12 (57 PDFs, 213 pages; zero DoPs)** | Kushal 1 |
+| CAT | catalogue PDFs | `catalogue` | D01 (3: DE first, then FR/IT) | Kushal 2 / 4 |
+| INST | pre-drilling guidance; long manuals | `manual` | D08 (4); D10 (postponed) | Kushal 3 |
+| SHEET | spreadsheet workbook | `excel` | D15 (1); D07 (9) | Sid 1 |
+| DOP | DoP documents | `dop` | **D02 only** (English sections first) | Sid 2 |
+| TDS (bulletin variant) | bulletin PDFs + attachments | `fr_info` | D07 (192 PDFs + non-PDF) | Sid 3 |
+| ETA | ETA documents | `eta` | D04 (2) | Sid 4 |
+| CERT (warranty) | warranty documents | `warranty` | **D14 (227)** | Sid 5 |
+| GEN | contact list | `other` | D09 (1) | Sid 6 |
+| CALC | safety-factor tables; design guide | `calculation_guide` | D11 (1), D13 (1) | postponed |
+| ENV | environment/compliance documents | `environmental` | D03 (3) | postponed |
+| CERT | certificate/approval documents | `certificate` | D05 (25) | postponed |
+| SDS, TRAIN | safety data sheet and training attachments | `sds`, `training`, `presentation`, `transcript` | inside D07 (attachments) | Sid (with D07) |
+| IMG | image files | `image` | D06/D07 | postponed |
 
 ### A.2 Shared building blocks used by all profiles
 
@@ -348,6 +353,8 @@ The features are a single-product version of CAT plus mechanical performance.
 | Feature | M/O | Method |
 |---|---|---|
 | Bulletin number, date / version | M | label:value / header block |
+| Bulletin year and number (`manifest.bulletin` {year, number, raw, source}) | M | header block, else explicit file-name pattern (source recorded) |
+| Attachments | O | `attachment_of` relation, only when the bulletin names the attachment or the attachment names the bulletin number |
 | Affected products | M | identifier matches → `document_covers_product` |
 | Change description, effective scope | M | section text (chunk) + `change_note` document fact |
 | Supersedes / replaces reference | O | **explicit statement only** → `supersedes` relation |
