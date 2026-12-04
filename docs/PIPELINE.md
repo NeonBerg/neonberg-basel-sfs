@@ -1,6 +1,6 @@
 # NeonBerg SFS assistant: retrieval pipeline, setup and findings
 
-Status as of **4 Dec 2026, ~19:30 CET** (Hack Apertus Basel; submission Sat 5 Dec, 14:30).
+Status as of **4 Dec 2026, ~22:00 CET** (Hack Apertus Basel; submission Sat 5 Dec, 14:30).
 
 | Part | Status |
 |---|---|
@@ -9,10 +9,11 @@ Status as of **4 Dec 2026, ~19:30 CET** (Hack Apertus Basel; submission Sat 5 De
 | Team corpora reviewed (Kushal: `verified-corpus`, Sid: `sfs-corpus`) | Done; Sid's chosen as index base |
 | Index records (`build_records`) | Done: 10,012 records, all 13 gold pages present |
 | Gold labels for the 20 development questions | Done: `eval/dev_gold.json` |
-| GPU embedding (`embed`, Qwen3-Embedding-0.6B) | Code ready, **not yet run** (Alex GPU queue was full; to be run on Cineca) |
-| Hybrid retrieval (dense + BM25 + exact lookup) | Code ready; BM25 + exact tested on CPU |
-| Retrieval evaluation (`eval_retrieval`) | Code ready, runs in the GPU job |
-| Reranker, Apertus answer step, end-to-end evaluation | Next |
+| GPU embedding (`embed`, Qwen3-Embedding-8B) | Done on Cineca (10,012 × 4096, 6.5 min on one A100) |
+| Hybrid retrieval (dense + BM25 + exact lookup) + Apertus query rewrite (8B) + optional reranker | Done; see §8 for numbers |
+| Retrieval evaluation (`eval_retrieval`, `diag_retrieval`) | Done |
+| Apertus answer step (`answer`), retrieval server (`server`), batch runner (`batch`), end-to-end eval (`eval_answers`) | Done, first version; see §8 |
+| Demo UI, technical report, prompt fixes from §8.4 | Next |
 
 ---
 
@@ -119,7 +120,7 @@ requirements-pipeline.txt
 **Incremental updates:** record ids are deterministic and `embed.py` stores a hash per record, so when improved OCR arrives only new or changed records are re-embedded. To improve OCR later, replace a page's OCR chunks (same file hash + page) and re-run the job.
 
 ### Retrieval
-- **Dense search:** Qwen3-Embedding-0.6B with an SFS-specific query instruction; brute-force cosine similarity on the GPU, since 10k vectors need no vector database.
+- **Dense search:** Qwen3-Embedding-8B (4096-dim) with an SFS-specific query instruction; brute-force cosine similarity on the GPU, since 10k vectors need no vector database. Needs a GPU with >= 24 GB at index and query time (~16 GB weights in bf16).
 - **BM25:** a tokenizer that keeps codes whole (`bs-6.1x300`, `tia-t25-6.3`) and also emits their parts, with `,` → `.` and `×` → `x` normalisation.
 - **Exact lookup:** by material number in the query, then by product code; product-variant rows and product sheets first.
 - **Fusion:** Reciprocal Rank Fusion (weights dense 1.0, BM25 1.0, exact 0.7); OCR records ×0.8, superseded ×0.7.
@@ -133,11 +134,15 @@ requirements-pipeline.txt
 git clone https://github.com/NeonBerg/neonberg-basel-sfs.git && cd neonberg-basel-sfs
 git checkout feature/pipeline
 nvidia-smi 2>/dev/null || true     # driver version decides TORCH_INDEX (cu126 default; cu128 needs driver >= 570)
-VENV_DIR=$WORK/sfs/venv HF_HOME=$WORK/sfs/hf_cache bash scripts/setup_env.sh
+# Python >= 3.12 is required (numpy 2.5 pin); Leonardo only has 3.11, so fetch a standalone 3.12 with uv:
+python3.11 -m venv $WORK/$USER/sfs/uvtool && $WORK/$USER/sfs/uvtool/bin/pip install -q uv
+UV_PYTHON_INSTALL_DIR=$WORK/$USER/sfs/python $WORK/$USER/sfs/uvtool/bin/uv python install 3.12
+PYTHON=$(ls $WORK/$USER/sfs/python/cpython-3.12*/bin/python3.12 | head -1) \
+  VENV_DIR=$WORK/$USER/sfs/venv HF_HOME=$WORK/$USER/sfs/hf_cache bash scripts/setup_env.sh
 bash scripts/fetch_corpus.sh
 # put the API key into .env (created by setup_env.sh)
 
-# --- GPU job: build records, embed, evaluate (~5 min of GPU time) ---
+# --- GPU job: build records, embed, evaluate (~10-20 min of GPU time with the 8B embedder) ---
 mkdir -p jobs/logs
 sbatch -A <YOUR_PROJECT_ACCOUNT> jobs/embed_cineca.sbatch
 squeue --me
@@ -147,11 +152,12 @@ cat jobs/logs/sfs-embed-<jobid>.out      # retrieval table: hit@k per method + l
 Notes:
 - `$HOME` on Cineca is small. `setup_env.sh` puts the venv and model cache wherever `VENV_DIR`/`HF_HOME` point and symlinks them into the repo.
 - `boost_qos_dbg` (max 30 min) usually starts quickly; remove that line from the sbatch file for the normal queue.
-- If `python3` on the login node is older than 3.10, `module load python` first (`module avail python`).
+- `$WORK` is shared by the project, so use `$WORK/$USER/...`. Don't run `setup_env.sh` with `module load python` active unless the script unsets `PYTHONPATH` (it now does): the module's pip on `PYTHONPATH` breaks the venv's pip.
+- Model downloads through Hugging Face's Xet backend hung on the login node (no progress for 5 min); `setup_env.sh` sets `HF_HUB_DISABLE_XET=1` (~30 MB/s, ~10 min for the 8B embedder).
 - Quick CPU check without a GPU (BM25 + exact only):
   `PYTHONPATH=src .venv/bin/python -c "from sfs_rag.retrieve import Retriever; R=Retriever(load_dense=False); print([h['citation'] for h in R.search('Artikelnummer 1814780', k=3)])"`
 
-**On NHR@FAU Alex** (where this was developed): `sbatch jobs/embed_alex.sbatch` (a100mig partition). The home quota there is full (109.8 / 104.9 GB), so the venv, models and artifacts live in `$WORK/neonberg` and are symlinked into the repo. On 4 Dec the GPU queue estimate was 2+ hours because of the account's low fair-share, so the job was cancelled.
+**On NHR@FAU Alex** (where this was developed): `sbatch jobs/embed_alex.sbatch` (a100 partition; a MIG slice is too small for the 8B embedder). The home quota there is full (109.8 / 104.9 GB), so the venv, models and artifacts live in `$WORK/neonberg` and are symlinked into the repo. On 4 Dec the GPU queue estimate was 2+ hours because of the account's low fair-share, so the job was cancelled.
 
 ---
 
@@ -233,6 +239,7 @@ The full table (dense vs BM25 vs exact vs hybrid on all 17 questions with gold p
 ### 6.7 Decisions taken
 - **Sid's corpus is the index base; Kushal's OCR is added on top**, filtered and ranked lower. It must never be the only support for a number.
 - **No generator fine-tuning:** 20 Q&A pairs are far too few, a fine-tuned model can't be served through the gateway, and the errors are in retrieval and parsing. Optionally **fine-tune the embedding model** on synthetic (question, chunk) pairs generated by Apertus, about 2–3 h end to end, of which ~20 min is training. Exclude the dev gold pages from the training data.
+- **Embedder: Qwen3-Embedding-8B instead of 0.6B** (decided 4 Dec, evening). Questions are DE/FR/IT while most product sheets are EN, and the larger model is much stronger cross-lingually; on a full A100 (Leonardo) the cost is minutes of embedding and tens of ms per query. Reranker stays 0.6B for now.
 - **Images:** deferred until the text pipeline works. FR Images file names already contain product codes.
 - **The 5 test questions are never used for tuning;** run them once at freeze.
 
@@ -258,3 +265,75 @@ The full table (dense vs BM25 vs exact vs hybrid on all 17 questions with gold p
    - 8B vs 70B
 5. Freeze, then run the 5 test questions once. Batch runner for Nick's final list: question → answer + sources + timestamps (JSON).
 6. Optional: embedding fine-tuning; better OCR (rotation detection, higher DPI, or a GPU vision model for hard pages); images.
+
+---
+
+## 8. Answer pipeline (added 4 Dec, evening)
+
+### 8.1 Flow and where it runs
+Cineca GPU nodes have **no internet** (gateway, Hugging Face and PyPI all unreachable; tested), and login nodes
+kill processes after 600 s CPU time (`ulimit -t`), so the 8B embedder can't run there. The pipeline is split:
+
+```
+login node (internet)                          GPU node (A100, no internet)
+  answer.py: language (lingua, DE/EN/FR/IT)      server.py: HTTP retrieval service
+    1. rules: price -> "not documented"            8B embedder + BM25 + exact lookup (+ reranker)
+              wind load for a building -> out of scope
+    2. rewrite.py: Apertus 8B -> EN/DE + terms
+    3. POST /search  ─────────────────────────▶  top 24 chunks
+    4. group chunks by page -> 8 pages
+    5. Apertus 70B (temperature 0, seed 42): answer from numbered sources, [n] citations, TYPE tag
+    6. code: map [n] -> SFS citations, check every number against the cited pages,
+       confidence label by rule (KI Konfidenz Hoch / Mittel / Niedrig)
+```
+On one machine with a GPU **and** internet, `Assistant()` uses the retriever directly (no server).
+
+**Determinism:** retrieval is exact (brute-force cosine, no vector DB) with fixed tie-breaks; every LLM call is
+temperature 0 with a fixed seed and is cached under a hash of the full request (`artifacts/llm_cache.jsonl`),
+so the same question returns the same answer. **Confidence** is computed, not asked from the model: high =
+cited, all numbers found on the cited pages, no OCR/superseded source; low = no citation or an unsupported number.
+
+**No vector database:** 10k vectors are a 164 MB NumPy matrix searched in ~30 ms. For SFS integration the same
+vectors + metadata can go into Databricks Vector Search / pgvector without changing the retrieval logic.
+
+### 8.2 Run it (Cineca)
+```bash
+# GPU retrieval server (normal queue up to 4 h; or --qos=boost_qos_dbg -t 00:30:00 for a quick test)
+sbatch -A AIBST_AGROROBT jobs/serve_cineca.sbatch     # ready after ~2 min: artifacts/retrieval_server.json
+# on the login node
+export PYTHONPATH=src
+.venv/bin/python -m sfs_rag.answer "Bis zu welcher Länge gibt es die BS-6,1?"
+.venv/bin/python -m sfs_rag.batch questions.xlsx      # final set: -> artifacts/answers/*.jsonl + .xlsx
+.venv/bin/python -m sfs_rag.eval_answers              # 20 dev questions, end to end
+scancel <jobid>                                       # stop the server when done
+```
+Settings: `LLM_NAME` / `LLM_BASE_URL` / `LLM_API_KEY` (README names) or `APERTUS_*` in `.env`. Before running
+`eval_retrieval` in a GPU job, precompute rewrites on the login node: `python -m sfs_rag.rewrite`.
+
+### 8.3 Retrieval results (17 dev questions with gold pages, eval job 66223259)
+| setup | hit@1 | hit@3 | hit@5 | hit@10 | MRR | facts@5 | retrieval time |
+|---|---|---|---|---|---|---|---|
+| hybrid | 5 | 6 | 6 | 8 | 0.333 | 12/16 | 30 ms |
+| + 8B rewrite (**used**) | 4 | 7 | 8 | 9 | 0.315 | 11/16 | 89 ms (+0.6 s rewrite) |
+| + 70B rewrite | 4 | 8 | 8 | 9 | 0.350 | 12/16 | 117 ms (+~15 s rewrite) |
+| + reranker 0.6B | 3 | 7 | 8 | 10 | 0.304 | 12/16 | ~1 s |
+
+- Extraction is not the bottleneck: the key facts are on the extracted gold page for all 16 checkable questions
+  (`diag_retrieval`). facts@5 (a top-5 page contains the key facts, gold page or not) is ~12/16 everywhere.
+- The 0.6B reranker improves hit@10 but lowers hit@1: off by default (`--rerank` flag). A 4B reranker is untested.
+- Never retrieved: table pages (System and Product Overview p. 1, FI-R-20n combination table). Idea: index an
+  Apertus-written text description of table-heavy pages as extra records citing the same page.
+
+### 8.4 End-to-end results (20 dev questions, prompt ans-v2)
+- **Answer type 18/20 correct** (v1: 16/20). The two misses were TYPE-tag parsing (FS-036 asked back correctly
+  but the tag was inline, now fixed) and FS-032 (correctly says "not documented" but untagged).
+- Gold page cited: 7/17. Often an equivalent page is cited instead (DE catalogue instead of product sheet).
+- Response time p50 5.4 s, p95 25 s, almost all of it the 70B call (gateway was slow tonight).
+- Known problems to fix next:
+  - FS-X09 (TIA + sleeve length for 250 mm on concrete): wrong. The TIA product sheet combination table isn't
+    retrieved; the model mixes up fastener and sleeve. Confidence still "high", so the confidence rule needs a
+    stronger check (e.g. key product of the question present in the cited rows).
+  - FS-036 answered in English to a German question: enforce the answer language (check + one retry).
+  - FS-032 cites unrelated pages with "high" confidence on a "not documented" reply.
+  - Material numbers are sometimes left out (FS-X05 1756723) even when on a retrieved page.
+- Full answers: `artifacts/eval_answers.log` (v1: `eval_answers_v1.log`).

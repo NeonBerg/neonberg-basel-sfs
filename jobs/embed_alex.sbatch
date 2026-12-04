@@ -1,8 +1,8 @@
 #!/bin/bash -l
 #SBATCH --job-name=sfs-embed
-#SBATCH --partition=a100mig
-#SBATCH --gres=gpu:a100med:1
-#SBATCH --time=00:15:00
+#SBATCH --partition=a100
+#SBATCH --gres=gpu:a100:1
+#SBATCH --time=00:30:00
 #SBATCH --output=jobs/logs/%x-%j.out
 # Build index records, embed them on one GPU, then run the retrieval evaluation.
 # Submit from the repo root:  sbatch jobs/embed_alex.sbatch

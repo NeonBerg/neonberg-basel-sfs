@@ -21,7 +21,7 @@ EMBEDDINGS = ARTIFACTS / "embeddings.npy"
 EMBED_META = ARTIFACTS / "embeddings.meta.json"
 
 os.environ.setdefault("HF_HOME", str(REPO / ".hf_cache"))
-EMBED_MODEL = os.getenv("SFS_EMBED_MODEL", "Qwen/Qwen3-Embedding-0.6B")
+EMBED_MODEL = os.getenv("SFS_EMBED_MODEL", "Qwen/Qwen3-Embedding-8B")
 RERANK_MODEL = os.getenv("SFS_RERANK_MODEL", "Qwen/Qwen3-Reranker-0.6B")
 
 # Languages the assistant answers in; chunks in other languages (DoP translations, manuals) are dropped.

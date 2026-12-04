@@ -51,6 +51,7 @@ class Retriever:
                 self.by_product[p].append(i)
         self.known_products = sorted(self.by_product, key=len, reverse=True)
         self.model = None
+        self.reranker = None
         if load_dense:
             from .embed import load_model
 
@@ -95,9 +96,16 @@ class Retriever:
         return out[:k]
 
     # ---- fusion ----
-    def search(self, query, k=10, rrf_k=60, weights=(1.0, 1.0, 0.7), return_parts=False):
-        parts = {}
-        lists = []
+    def candidates(self, query, rewrites=None, rrf_k=60, weights=(1.0, 1.0, 0.7), variant_weight=0.7):
+        """Fused candidate list (best first) and the per-method lists of the original query.
+
+        The original query runs through dense, BM25 and exact lookup. Each rewrite variant (EN/DE
+        translation, search terms; see rewrite.py) adds a dense and a BM25 list at variant_weight.
+        Ties are broken by record index, so the order is fully deterministic.
+        """
+        from .rewrite import variants
+
+        parts, lists = {}, []
         if self.model is not None:
             d, _ = self.dense(query)
             parts["dense"] = d
@@ -108,6 +116,10 @@ class Retriever:
         e = self.exact(query)
         parts["exact"] = e
         lists.append((e, weights[2]))
+        for v in (variants(query, rewrites) if rewrites else []):
+            if self.model is not None:
+                lists.append((self.dense(v)[0], weights[0] * variant_weight))
+            lists.append((self.sparse(v)[0], weights[1] * variant_weight))
         fused = defaultdict(float)
         for lst, w in lists:
             for rank, i in enumerate(lst):
@@ -118,6 +130,29 @@ class Retriever:
                 fused[i] *= 0.8
             if r["superseded"]:
                 fused[i] *= 0.7
-        ranked = sorted(fused, key=fused.get, reverse=True)[:k]
-        hits = [dict(self.recs[i], score=fused[i]) for i in ranked]
+        ranked = sorted(fused, key=lambda i: (-fused[i], i))
+        return ranked, fused, parts
+
+    def search(self, query, k=10, rewrites=None, rerank=False, rerank_depth=100, return_parts=False, **kw):
+        """Top-k records for a query.
+
+        rewrites: output of rewrite.rewrite(query) or None. rerank: rescore the top rerank_depth fused
+        candidates with the cross-encoder (OCR and superseded records get a fixed penalty there too).
+        """
+        ranked, fused, parts = self.candidates(query, rewrites=rewrites, **kw)
+        if rerank:
+            if self.reranker is None:
+                from .rerank import Reranker
+
+                self.reranker = Reranker(self.device)
+            pool = ranked[:rerank_depth]
+            scores = self.reranker.score(query, [self.recs[i]["embed_text"] for i in pool])
+            final = {}
+            for i, sc in zip(pool, scores):
+                r = self.recs[i]
+                final[i] = sc - (1.0 if r["trust"] == "ocr" else 0.0) - (1.0 if r["superseded"] else 0.0)
+            ranked = sorted(pool, key=lambda i: (-final[i], i))
+            hits = [dict(self.recs[i], score=final[i], fused=fused[i]) for i in ranked[:k]]
+        else:
+            hits = [dict(self.recs[i], score=fused[i]) for i in ranked[:k]]
         return (hits, parts) if return_parts else hits

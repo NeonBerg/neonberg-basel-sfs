@@ -63,7 +63,7 @@ def main():
     if todo:
         t0 = time.time()
         order = sorted(todo, key=lambda k: len(texts[k]))  # length-sorted batches = less padding
-        vecs = model.encode([texts[k] for k in order], batch_size=64, normalize_embeddings=True,
+        vecs = model.encode([texts[k] for k in order], batch_size=16, normalize_embeddings=True,
                             convert_to_numpy=True, show_progress_bar=True)
         for k, v in zip(order, vecs):
             out[k] = v
