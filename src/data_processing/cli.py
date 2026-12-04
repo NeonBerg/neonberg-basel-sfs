@@ -130,7 +130,12 @@ def cmd_extract(a):
                 res = fu.result()
                 did = res["manifest"][0]["doc_id"]
                 timings.append({**res.pop("_timing"), "pages": res["manifest"][0].get("pages")})
-                write_doc_cache(shard, did, res)
+                try:
+                    write_doc_cache(shard, did, res)
+                except Exception:
+                    import logging
+                    logging.getLogger("extract").exception("cache write failed %s", did)
+                    say(f"  WARNING: cache write failed for one document (see logs); continuing")
                 k += 1
                 if k % 10 == 0 or k == len(tasks):
                     say(f"  {k}/{len(tasks)} documents, {time.perf_counter() - t0:.0f} s")
@@ -381,6 +386,72 @@ def cmd_gold_check(a):
     say("gold-check: " + json.dumps(dict(sorted(stat.items()))) + " -> <shard>/review/gold_check.csv")
 
 
+OFFICE_FORMATS = {"ooxml_xlsx": "xlsx", "ooxml_docx": "docx", "ooxml_pptx": "pptx"}
+
+
+def cmd_extract_office(a):
+    """xlsx/docx/pptx/txt/srt -> shard (sequential; few files). Disclaimer excluded. Aggregate console output."""
+    import re
+    from collections import Counter
+    from data_processing.office.extract import extract_office
+    dataset, private, kb = _env("SFS_DATASET_DIR"), _env("SFS_PRIVATE_OUT"), _env("SFS_KB_DIR")
+    shard = kb / "shards" / a.shard
+    shard.mkdir(parents=True, exist_ok=True)
+    setup_private_logging(shard / "logs", "extract_office")
+    inv = list(csv.DictReader(open(private / "private" / "inventory.csv", newline="", encoding="utf-8-sig")))
+    aliases = defaultdict(list)
+    for r in inv:
+        aliases[r["sha256"]].append(r["rel_path"])
+
+    def fmt_of(r):
+        if r["format"] in OFFICE_FORMATS:
+            return OFFICE_FORMATS[r["format"]]
+        if r["format"].startswith("text_utf8"):
+            return "srt" if r["rel_path"].lower().endswith(".srt") else "txt"
+        return None
+    uniq = {}
+    for r in sorted(inv, key=lambda r: r["rel_path"]):
+        if r["is_disclaimer"] != "True" and fmt_of(r):
+            uniq.setdefault(r["sha256"], r)
+    done = set() if a.force else cached_doc_ids(shard)
+    results, t0 = {}, time.perf_counter()
+    for h, r in uniq.items():
+        did = f"d_{h[:16]}"
+        if did in done:
+            results[did] = (fmt_of(r), json.loads((shard / "_cache" / f"{did}.json").read_text(encoding="utf-8")))
+            continue
+        res = extract_office(str(dataset / r["rel_path"]), sha256=h, file_paths=sorted(aliases[h]),
+                             category=r["top_dir_label"], owner_shard=a.shard, fmt=fmt_of(r))
+        results[did] = (fmt_of(r), res)
+    # plain-text transcripts duplicating an SRT -> alternate source of that SRT (not indexed twice)
+    def alnum(res):
+        return Counter(re.sub(r"\[\d{1,2}:\d{2}:\d{2}\]", "", "".join(c["text"] for c in res["chunks"])).lower()
+                       .replace(" ", "")) if res["chunks"] else Counter()
+    srts = {d: alnum(res) for d, (f, res) in results.items() if f == "srt"}
+    folded = 0
+    for d, (f, res) in list(results.items()):
+        if f != "txt" or not res["chunks"]:
+            continue
+        ct = Counter({k: v for k, v in alnum(res).items() if k.isalnum()})
+        tot = sum(ct.values())
+        best = max(((sum(min(v, s[k]) for k, v in ct.items()) / tot if tot else 0, sd) for sd, s in srts.items()), default=(0, None))
+        if best[0] >= 0.9:
+            m = results[best[1]][1]["manifest"][0]
+            alt = m.setdefault("alternate_sources", [])
+            if not any(x["sha256"] == res["manifest"][0]["sha256"] for x in alt):
+                alt.append({"file_path": res["manifest"][0]["file_path"], "sha256": res["manifest"][0]["sha256"],
+                            "format": "txt", "relation": "same_transcript_plain_text", "char_coverage": round(best[0], 4)})
+            del results[d]
+            (shard / "_cache" / f"{d}.json").unlink(missing_ok=True)
+            folded += 1
+    for d, (f, res) in results.items():
+        write_doc_cache(shard, d, res)
+    counts = assemble_shard(shard)
+    from collections import Counter as C
+    say(f"extract-office: {len(uniq)} unique files {dict(C(fmt_of(r) for r in uniq.values()))}; "
+        f"{folded} plain-text transcripts folded into SRT; {round(time.perf_counter() - t0, 1)} s; records {counts}")
+
+
 def cmd_export(a):
     from data_processing.export import cmd_export as run
     run(a, _env("SFS_KB_DIR"), REPO)
@@ -409,12 +480,15 @@ def main():
     s.add_argument("--min-score", type=float, default=0.6)
     g = sub.add_parser("gold-check")
     g.add_argument("--shard", default="pdf_core")
+    o = sub.add_parser("extract-office")
+    o.add_argument("--shard", default="office")
+    o.add_argument("--force", action="store_true")
     x = sub.add_parser("export", help="publishable merged export (organizer-approved JSON/JSONL/Markdown)")
     x.add_argument("--shards", nargs="+", default=["pdf_core"])
     x.add_argument("--out", default="verified-corpus")
     a = ap.parse_args()
     {"extract": cmd_extract, "verify": cmd_verify, "review-sheet": cmd_review_sheet, "select-gold": cmd_select_gold,
-     "gold-check": cmd_gold_check, "export": cmd_export}[a.cmd](a)
+     "gold-check": cmd_gold_check, "export": cmd_export, "extract-office": cmd_extract_office}[a.cmd](a)
 
 
 if __name__ == "__main__":

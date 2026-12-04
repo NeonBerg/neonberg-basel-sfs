@@ -7,6 +7,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -55,8 +56,26 @@ def read_jsonl(path: Path) -> list[dict]:
         return [json.loads(line) for line in f if line.strip()]
 
 
+_SURR = re.compile("[\ud800-\udfff]")
+
+
+def fix_surrogates(obj):
+    """Join UTF-16 surrogate pairs emitted per code unit by PDF text layers; replace lone ones with U+FFFD."""
+    if isinstance(obj, str):
+        if not _SURR.search(obj):
+            return obj
+        s = obj.encode("utf-16-le", "surrogatepass").decode("utf-16-le", "replace")
+        return _SURR.sub("�", s)
+    if isinstance(obj, list):
+        return [fix_surrogates(v) for v in obj]
+    if isinstance(obj, dict):
+        return {k: fix_surrogates(v) for k, v in obj.items()}
+    return obj
+
+
 def write_doc_cache(shard: Path, did: str, result: dict) -> None:
     """One JSON file per document = checkpoint; a re-run of that document replaces it."""
+    result = fix_surrogates(result)
     d = shard / "_cache"
     d.mkdir(parents=True, exist_ok=True)
     tmp = d / f"{did}.json.tmp"

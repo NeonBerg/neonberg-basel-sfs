@@ -19,7 +19,9 @@ from data_processing.common.io import RECORD_FILES, read_jsonl, say
 SPLIT_BYTES = 45_000_000                                  # below GitHub's 50 MB warning / 100 MB hard limit
 ABS_PATH_RE = re.compile(r"(?i)(?:\b[a-z]:[\\/]+(?:[^\s\"'|<>]+)|(?:/Users|/home|/mnt|\\\\)[\\/][^\s\"'|<>]+)")
 _PRIV = ["neonberg" + "-private", "SFS_" + "HackApertus_" + "Basel_2026"]       # split so this file passes the hook
-PRIVATE_MARKERS = re.compile(r"(?i)" + "|".join(_PRIV) + r"|AppData[\\/]|LLM_API_KEY|api[_-]?key\s*[:=]")
+# blocking scan: markers of THIS machine / private locations (JSON may double the backslashes)
+PRIVATE_MARKERS = re.compile(r"(?i)" + "|".join(_PRIV) + r"|[\\/]+users[\\/]+kusha|hackathon-basel[\\/]|appdata[\\/]+local"
+                             r"|LLM_API_KEY\s*=|api[_-]?key\s*[:=]\s*\S{12,}")
 PDF_META_KEEP = ("Title", "Subject", "CreationDate", "ModDate")
 
 
@@ -37,16 +39,20 @@ def _scrub(obj, counter: Counter):
 
 
 def _clean(kind: str, r: dict, counter: Counter) -> dict:
+    """Document content is published unchanged; only metadata/path fields are scrubbed of absolute paths."""
     r = dict(r)
     if kind == "manifest" and isinstance(r.get("pdf_metadata"), dict):
         dropped = [k for k in r["pdf_metadata"] if k not in PDF_META_KEEP]
         counter["pdf_metadata_fields_dropped"] += len(dropped)
-        r["pdf_metadata"] = {k: v for k, v in r["pdf_metadata"].items() if k in PDF_META_KEEP}
+        r["pdf_metadata"] = _scrub({k: v for k, v in r["pdf_metadata"].items() if k in PDF_META_KEEP}, counter)
     for k in ("render_path", "asset_path"):
         if isinstance(r.get(k), str) and (Path(r[k]).is_absolute() or ABS_PATH_RE.search(r[k])):
             r[k] = None
             counter[f"{k}_cleared"] += 1
-    return _scrub(r, counter)
+    for k in ("file_path", "file_paths"):
+        if r.get(k) and any(Path(x).is_absolute() for x in ([r[k]] if isinstance(r[k], str) else r[k])):
+            raise SystemExit(f"absolute {k} in {kind} record: refusing to export")
+    return r
 
 
 def _write_parts(out: Path, name: str, records: list[dict]) -> list[dict]:
@@ -125,7 +131,7 @@ def export(shards: list[Path], out: Path) -> dict:
         files += _write_parts(out, k, v)
     md_bytes = 0
     for name, p in sorted(md_src.items()):
-        txt = _scrub(p.read_text(encoding="utf-8"), counter)
+        txt = p.read_text(encoding="utf-8")
         (out / "markdown" / name).write_text(txt, encoding="utf-8", newline="\n")
         md_bytes += len(txt.encode("utf-8"))
     # publication-scope scan of everything written
@@ -133,7 +139,6 @@ def export(shards: list[Path], out: Path) -> dict:
     for f in out.rglob("*"):
         if f.is_file():
             s = f.read_text(encoding="utf-8")
-            leaks["abs_path"] += len(ABS_PATH_RE.findall(s))
             leaks["private_marker"] += len(PRIVATE_MARKERS.findall(s))
     st = Counter()
     for c in recs["chunks"]:

@@ -138,7 +138,8 @@ def verify_shard(shard: Path, dataset: Path | None = None, check_hash: bool = Fa
     # 6 tables: verified only with full independent cell agreement
     for t in R["tables"]:
         v = t.get("verification", {})
-        if t["verification_status"] == "verified" and not (v.get("cells_compared_with_pdfium", 0) > 0
+        native = v.get("method") == "native_structured_cells"          # xlsx/docx/pptx cells read directly
+        if t["verification_status"] == "verified" and not native and not (v.get("cells_compared_with_pdfium", 0) > 0
                                                           and v.get("cells_agree") == v.get("cells_compared_with_pdfium")):
             errors["TABLE_VERIFIED_WITHOUT_EVIDENCE"].append(t["table_id"])
         if len({len(r) for r in t["rows"]}) > 1:

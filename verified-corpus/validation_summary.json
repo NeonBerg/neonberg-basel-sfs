@@ -1,197 +1,362 @@
 {
   "schema_version": "1.1",
   "record_counts": {
-    "manifest": 67,
-    "pages": 851,
-    "chunks": 1699,
-    "tables": 464,
-    "images": 255,
-    "issues": 447,
-    "products": 252
+    "manifest": 652,
+    "pages": 8331,
+    "chunks": 23036,
+    "tables": 5521,
+    "images": 2716,
+    "issues": 9485,
+    "products": 655
   },
-  "markdown_files": 67,
-  "markdown_bytes": 1242504,
+  "markdown_files": 652,
+  "markdown_bytes": 34397319,
   "files": [
     {
       "file": "manifest.jsonl",
-      "records": 67,
-      "bytes": 92589,
-      "sha256": "7ec54dcd6c2f0c7775bb9188fb60181e13bce74e3123841af824b75896b78078"
+      "records": 652,
+      "bytes": 876084,
+      "sha256": "9f99de1c4ae80626570e1a49d5b10e19615c57076a256694873e24034614dedb"
     },
     {
       "file": "pages.jsonl",
-      "records": 851,
-      "bytes": 510876,
-      "sha256": "a15a1d333a5ab9ddd84f9d6c16a26007129a8b651c6323c009f72405e8969dac"
+      "records": 8331,
+      "bytes": 5262897,
+      "sha256": "23df78398e617cffee1fd24cde7235a9964ea8ce901d4a6a7b3110f9ab2d3e2c"
     },
     {
-      "file": "chunks.jsonl",
-      "records": 1699,
-      "bytes": 4652441,
-      "sha256": "c9091c51df28074854aeefdf203493519d0a656ccb6b036f6abfa16aa1f4b183"
+      "file": "chunks.part-001.jsonl",
+      "records": 10473,
+      "bytes": 44977786,
+      "sha256": "83b763417b97f1e9e2d6c0dbbacb19df1bc990a58324832ff52c2a17d713f291"
     },
     {
-      "file": "tables.jsonl",
-      "records": 464,
-      "bytes": 4649021,
-      "sha256": "4a87f6b5b04f9a93819b162a3c82937cf77b1c0806cac347bc842ea200910da1"
+      "file": "chunks.part-002.jsonl",
+      "records": 6843,
+      "bytes": 44967592,
+      "sha256": "bd13f30b7fc35e585e791ecf80e1425e4ef4c269a2ada3285e1204039c158e5e"
+    },
+    {
+      "file": "chunks.part-003.jsonl",
+      "records": 4346,
+      "bytes": 44991156,
+      "sha256": "c9ea2fbdd86d0e34f0c66b0315f2874287a22022a60547f889c93ba4cf1ff87d"
+    },
+    {
+      "file": "chunks.part-004.jsonl",
+      "records": 1374,
+      "bytes": 6626083,
+      "sha256": "db60cf157e796729222d6a61a17d2fc5e15c1d2846b9af86b898d4593a34528a"
+    },
+    {
+      "file": "tables.part-001.jsonl",
+      "records": 2774,
+      "bytes": 44997641,
+      "sha256": "46949bbe3e827ca2f839c5b6cdc4f43f95f3a3968a809c28d68e303505d0ff39"
+    },
+    {
+      "file": "tables.part-002.jsonl",
+      "records": 1788,
+      "bytes": 43946251,
+      "sha256": "352a1f809bba122fab383abf13fe226c06df88c23c0d12b90f97318cb90c797e"
+    },
+    {
+      "file": "tables.part-003.jsonl",
+      "records": 959,
+      "bytes": 17744164,
+      "sha256": "7cb876f922665eb9916751b7f331c30ec5a016cc58b3d2e1346b0c48fdfc5ae5"
     },
     {
       "file": "images.jsonl",
-      "records": 255,
-      "bytes": 113511,
-      "sha256": "470fa43dfc04e7684b0981dfd01190a2b5b030fe4a3688721419f80d4f761708"
+      "records": 2716,
+      "bytes": 1289713,
+      "sha256": "d37823a69d07af2d38798e6976f31666cbf28ecb6d26e154ff4864ed04d431f1"
     },
     {
       "file": "issues.jsonl",
-      "records": 447,
-      "bytes": 145648,
-      "sha256": "03f006228014758644d69929a7d564e57ef88f24615c9b57a263abb900d6dcd8"
+      "records": 9485,
+      "bytes": 3056647,
+      "sha256": "9eb2367aee193d4cb1a1657762969d4ddab3e88592549faaa1407db02f03eac0"
     },
     {
       "file": "products.jsonl",
-      "records": 252,
-      "bytes": 232603,
-      "sha256": "8b09121c999eb8e15e177ec5be496e15d8400c493aa9354f8ded0f290dc6fb8f"
+      "records": 655,
+      "bytes": 453690,
+      "sha256": "fbfad9acffbb436133dccf05f4a86d5c0d92cf25f27e02c40e1519efe04876ff"
     }
   ],
   "status_counts": {
-    "chunks_unverified": 85,
-    "chunks_verified": 1614,
-    "pages_blank": 1,
-    "pages_failed": 1,
-    "pages_ok": 798,
-    "pages_partial": 51,
-    "tables_unverified": 50,
-    "tables_verified": 414
+    "chunks_unverified": 4640,
+    "chunks_verified": 18396,
+    "pages_blank": 6,
+    "pages_failed": 229,
+    "pages_ok": 7305,
+    "pages_partial": 791,
+    "tables_unverified": 2293,
+    "tables_verified": 3228
   },
   "issue_counts": {
-    "MERGED_CELL_EXPANDED": 188,
-    "TABLE_HEADER_NOT_DETECTED": 141,
-    "PAGE_TEXT_SPARSE": 51,
-    "TABLE_CELL_MISMATCH": 50,
-    "IMAGE_BACKED_TEXT_LAYER": 11,
-    "COVERAGE_LOW": 4,
-    "GRAPHICS_LOW_TEXT": 1,
-    "PAGE_NO_TEXT_LAYER": 1
+    "MERGED_CELL_EXPANDED": 4783,
+    "TABLE_CELL_MISMATCH": 2293,
+    "TABLE_HEADER_NOT_DETECTED": 1284,
+    "PAGE_TEXT_SPARSE": 791,
+    "PAGE_NO_TEXT_LAYER": 215,
+    "IMAGE_BACKED_TEXT_LAYER": 81,
+    "PAGE_TEXT_GARBLED": 14,
+    "GRAPHICS_LOW_TEXT": 11,
+    "COVERAGE_LOW": 8,
+    "DOC_TITLE_FALLBACK": 5
   },
   "docs_by_category": {
     "D01": 3,
+    "D02": 101,
+    "D03": 3,
     "D04": 2,
+    "D05": 25,
+    "D07": 222,
     "D08": 4,
     "D09": 1,
-    "D12": 57
+    "D10": 4,
+    "D11": 1,
+    "D12": 57,
+    "D13": 1,
+    "D14": 227,
+    "D15": 1
   },
   "docs_by_doc_type": {
+    "calculation_guide": 2,
     "catalogue": 3,
+    "certificate": 25,
+    "dop": 101,
+    "environmental": 3,
     "eta": 2,
-    "manual": 4,
+    "excel": 10,
+    "fr_info": 201,
+    "manual": 8,
     "other": 1,
-    "product_sheet": 57
+    "presentation": 6,
+    "product_sheet": 57,
+    "transcript": 6,
+    "warranty": 227
   },
   "shard_verification": {
     "pdf_core": {
       "ok": true,
       "error_counts": {},
       "warning_counts": {
-        "TEXT_COVERAGE_BELOW_0.995": 4
+        "TEXT_COVERAGE_BELOW_0.995": 8
       },
       "stats": {
-        "documents": 67,
-        "pages": 851,
-        "chunks": 1699,
-        "tables": 464,
-        "images_useful": 255,
-        "issues": 447,
+        "documents": 620,
+        "pages": 8258,
+        "chunks": 22803,
+        "tables": 5495,
+        "images_useful": 2716,
+        "issues": 9485,
         "page_status": {
-          "ok": 798,
-          "partial": 51,
-          "blank": 1,
-          "failed": 1
+          "ok": 7232,
+          "partial": 791,
+          "failed": 229,
+          "blank": 6
         },
         "chunk_status": {
-          "verified": 1614,
-          "unverified": 85
+          "verified": 18163,
+          "unverified": 4640
         },
         "chunk_content_type": {
-          "text": 1222,
-          "table": 477
+          "text": 13175,
+          "table": 9628
         },
         "table_status": {
-          "verified": 414,
-          "unverified": 50
+          "verified": 3202,
+          "unverified": 2293
         },
         "issue_codes": {
-          "TABLE_HEADER_NOT_DETECTED": 141,
-          "MERGED_CELL_EXPANDED": 188,
-          "IMAGE_BACKED_TEXT_LAYER": 11,
-          "PAGE_TEXT_SPARSE": 51,
-          "TABLE_CELL_MISMATCH": 50,
-          "COVERAGE_LOW": 4,
-          "GRAPHICS_LOW_TEXT": 1,
-          "PAGE_NO_TEXT_LAYER": 1
+          "TABLE_HEADER_NOT_DETECTED": 1284,
+          "MERGED_CELL_EXPANDED": 4783,
+          "PAGE_TEXT_SPARSE": 791,
+          "IMAGE_BACKED_TEXT_LAYER": 81,
+          "TABLE_CELL_MISMATCH": 2293,
+          "PAGE_TEXT_GARBLED": 14,
+          "PAGE_NO_TEXT_LAYER": 215,
+          "COVERAGE_LOW": 8,
+          "DOC_TITLE_FALLBACK": 5,
+          "GRAPHICS_LOW_TEXT": 11
         },
         "chunk_tokens": {
-          "n": 1699,
-          "min": 2,
-          "median": 105,
-          "max": 766,
-          "mean": 157.4108
+          "n": 22803,
+          "min": 1,
+          "median": 206,
+          "max": 16083,
+          "mean": 536.7192
         },
         "text_coverage": {
-          "n": 849,
-          "min": 0.9893,
+          "n": 8023,
+          "min": 0.9649,
           "median": 1.0,
           "max": 1.0,
-          "mean": 0.9997
+          "mean": 0.9999
         },
-        "chunks_with_products": 60,
-        "chunks_with_product_candidates": 1025,
-        "docs_with_date": 6,
-        "docs_with_version": 61,
+        "chunks_with_products": 96,
+        "chunks_with_product_candidates": 7028,
+        "docs_with_date": 137,
+        "docs_with_version": 85,
         "docs_title_source": {
-          "first_page_largest_text": 67
+          "first_page_largest_text": 612,
+          "file_name": 5,
+          "pdf_metadata_title": 3
         },
         "docs_version_source": {
-          "none": 6,
-          "page": 60,
-          "file_name": 1
+          "none": 535,
+          "page": 83,
+          "file_name": 2
         },
         "docs_doc_type_rule": {
-          "category_default": 67
+          "category_default": 620
         },
         "table_roles": {
-          "unknown": 362,
-          "defining": 56,
-          "reference": 46
+          "unknown": 5250,
+          "reference": 189,
+          "defining": 56
         },
-        "tables_with_header_detected": 323,
-        "tables_with_units_in_header": 128,
+        "tables_with_header_detected": 4211,
+        "tables_with_units_in_header": 1590,
         "doc_types": {
-          "manual": 4,
+          "manual": 8,
+          "fr_info": 191,
+          "warranty": 227,
           "product_sheet": 57,
+          "dop": 101,
+          "environmental": 3,
           "catalogue": 3,
+          "certificate": 25,
           "eta": 2,
+          "calculation_guide": 2,
           "other": 1
         },
         "chunk_languages": {
-          "EN": 378,
-          "DE": 535,
-          "IT": 422,
-          "FR": 364
+          "EN": 9474,
+          "UNKNOWN": 620,
+          "DE": 2272,
+          "FR": 1224,
+          "IT": 1487,
+          "CS": 540,
+          "DA": 618,
+          "ET": 421,
+          "ES": 571,
+          "FI": 467,
+          "HU": 557,
+          "NL": 685,
+          "NO": 503,
+          "PL": 481,
+          "PT": 440,
+          "SV": 487,
+          "LT": 420,
+          "LV": 423,
+          "SL": 414,
+          "HR": 424,
+          "SO": 4,
+          "VI": 1,
+          "EL": 37,
+          "TR": 28,
+          "SK": 11,
+          "RO": 11,
+          "RU": 81,
+          "UK": 10,
+          "BG": 10,
+          "ZH": 8,
+          "KO": 23,
+          "TH": 10,
+          "JA": 9,
+          "HI": 10,
+          "AR": 15,
+          "FA": 7
         },
-        "pages_with_printed_candidate": 8,
+        "pages_with_printed_candidate": 995,
+        "pages_with_pdf_label": 1182,
+        "table_cells_compared": 149496,
+        "table_cells_agree": 135904
+      }
+    },
+    "office": {
+      "ok": true,
+      "error_counts": {},
+      "warning_counts": {},
+      "stats": {
+        "documents": 32,
+        "pages": 73,
+        "chunks": 233,
+        "tables": 26,
+        "images_useful": 0,
+        "issues": 0,
+        "page_status": {
+          "ok": 73
+        },
+        "chunk_status": {
+          "verified": 233
+        },
+        "chunk_content_type": {
+          "text": 186,
+          "table": 47
+        },
+        "table_status": {
+          "verified": 26
+        },
+        "issue_codes": {},
+        "chunk_tokens": {
+          "n": 233,
+          "min": 1,
+          "median": 734,
+          "max": 764,
+          "mean": 529.4163
+        },
+        "text_coverage": {
+          "n": 0
+        },
+        "chunks_with_products": 14,
+        "chunks_with_product_candidates": 51,
+        "docs_with_date": 0,
+        "docs_with_version": 2,
+        "docs_title_source": {
+          "document_title": 16,
+          "file_name": 16
+        },
+        "docs_version_source": {
+          "none": 30,
+          "page": 2
+        },
+        "docs_doc_type_rule": {
+          "category_default": 10,
+          "format_default": 22
+        },
+        "table_roles": {
+          "unknown": 24,
+          "reference": 2
+        },
+        "tables_with_header_detected": 25,
+        "tables_with_units_in_header": 2,
+        "doc_types": {
+          "fr_info": 10,
+          "transcript": 6,
+          "excel": 10,
+          "presentation": 6
+        },
+        "chunk_languages": {
+          "EN": 212,
+          "UNKNOWN": 10,
+          "DE": 11
+        },
+        "pages_with_printed_candidate": 0,
         "pages_with_pdf_label": 0,
-        "table_cells_compared": 21825,
-        "table_cells_agree": 21682
+        "table_cells_compared": 0,
+        "table_cells_agree": 0
       }
     }
   },
   "sanitization": {
-    "pdf_metadata_fields_dropped": 134
+    "pdf_metadata_fields_dropped": 1240
   },
   "publication_scan": {
-    "abs_path": 0,
     "private_marker": 0
   }
 }
