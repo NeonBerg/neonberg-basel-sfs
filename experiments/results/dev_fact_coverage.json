@@ -1,0 +1,42 @@
+{
+ "dev_fact_coverage": {
+  "questions": 20,
+  "checkable_facts": 83,
+  "trusted_on_expected_page": 64,
+  "only_unverified_native": 3,
+  "not_on_expected_page": 16,
+  "not_on_expected_page_breakdown": {
+   "other_page_same_document": 5,
+   "other_document": 7,
+   "not_in_kb_any_form": 4
+  }
+ },
+ "region_ocr_on_16_candidate_pages": {
+  "pages_vector_table_cells": 15,
+  "pages_layout_rows": 1,
+  "tables": 21,
+  "ink_marks": 304,
+  "recovers_absent_facts": "0/16",
+  "recovers_unverified_only_facts": "2/3"
+ },
+ "ink_marks_vs_native_tables": {
+  "native_tables": 22,
+  "native_verified": 7,
+  "native_unverified": 15,
+  "ink_cells": 887,
+  "ink_cell_native_has_text": 861,
+  "ink_cell_native_empty": 15,
+  "ink_cell_no_native_cell": 11,
+  "pages_with_missing_marks": 4
+ },
+ "validation_pack": {
+  "A_unverified_lines": 4,
+  "B_mark_cells": 15,
+  "C_unverified_tables": 15,
+  "D_not_recoverable": 16
+ },
+ "imported_validated_facts_8af5279": {
+  "fact_chunks": 4,
+  "overlay_records": 1
+ }
+}

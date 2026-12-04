@@ -1,0 +1,149 @@
+{
+ "meta": {
+  "questions": "17 development questions with gold pages (training 10 + extra training 10, eval/dev_gold.json of feature/pipeline); held-out test set never used",
+  "model": "Qwen/Qwen3-Embedding-0.6B, bf16, max_seq_length 1024, Nitish's query instruction",
+  "retrieval": "sfs_rag.retrieve hybrid (dense + BM25 + exact, RRF weights 1.0/1.0/0.7, OCR x0.8, superseded x0.7); no query rewrite, no reranker, no LLM call",
+  "ranks": "rank of the first gold (file, page) hit within the top 10; null = not in the top 10",
+  "reference_8b_from_PIPELINE_md": {
+   "hit@1": 5,
+   "hit@3": 6,
+   "hit@5": 6,
+   "hit@10": 8,
+   "MRR": 0.333,
+   "facts@5": "12/16",
+   "p50_ms": 30,
+   "note": "Nitish's documented Qwen3-Embedding-8B run on an A100; not re-measured locally"
+  },
+  "bm25_plus_exact_only_baseline": {
+   "hit@1": 4,
+   "hit@3": 6,
+   "hit@5": 6,
+   "hit@10": 6,
+   "MRR": 0.284,
+   "facts@5": "9/16",
+   "p50_ms": 1
+  }
+ },
+ "summary": {
+  "E1_baseline_sid_plus_ocr": {
+   "hit@1": 6,
+   "hit@3": 6,
+   "hit@5": 7,
+   "hit@10": 8,
+   "MRR": 0.375,
+   "facts@5": "10/16",
+   "p50_ms": 69,
+   "max_ms": 11353
+  },
+  "E2_ours_verified": {
+   "hit@1": 4,
+   "hit@3": 5,
+   "hit@5": 6,
+   "hit@10": 7,
+   "MRR": 0.286,
+   "facts@5": "8/16",
+   "p50_ms": 69,
+   "max_ms": 3748
+  },
+  "E3_ours_verified_plus_ocr": {
+   "hit@1": 4,
+   "hit@3": 5,
+   "hit@5": 6,
+   "hit@10": 7,
+   "MRR": 0.286,
+   "facts@5": "8/16",
+   "p50_ms": 70,
+   "max_ms": 3673
+  },
+  "E2_without_validated_facts": {
+   "hit@1": 3,
+   "hit@3": 4,
+   "hit@5": 5,
+   "hit@10": 6,
+   "MRR": 0.224,
+   "facts@5": "7/16",
+   "p50_ms": 66,
+   "max_ms": 3692
+  },
+  "E4_baseline_exact_fix": {
+   "hit@1": 6,
+   "hit@3": 6,
+   "hit@5": 7,
+   "hit@10": 8,
+   "MRR": 0.375,
+   "facts@5": "10/16",
+   "p50_ms": 65,
+   "max_ms": 4286
+  },
+  "E4_ours_verified_exact_fix": {
+   "hit@1": 4,
+   "hit@3": 6,
+   "hit@5": 7,
+   "hit@10": 7,
+   "MRR": 0.309,
+   "facts@5": "9/16",
+   "p50_ms": 151,
+   "max_ms": 8788
+  },
+  "E5_baseline_plus_validated_facts": {
+   "hit@1": 6,
+   "hit@3": 6,
+   "hit@5": 7,
+   "hit@10": 8,
+   "MRR": 0.375,
+   "facts@5": "10/16",
+   "p50_ms": 76,
+   "max_ms": 3789
+  },
+  "E5_exact_fix": {
+   "hit@1": 6,
+   "hit@3": 6,
+   "hit@5": 7,
+   "hit@10": 8,
+   "MRR": 0.375,
+   "facts@5": "10/16",
+   "p50_ms": 65,
+   "max_ms": 3659
+  },
+  "E6_baseline_plus_native_complement": {
+   "hit@1": 6,
+   "hit@3": 6,
+   "hit@5": 7,
+   "hit@10": 8,
+   "MRR": 0.375,
+   "facts@5": "10/16",
+   "p50_ms": 69,
+   "max_ms": 3767
+  },
+  "E6_exact_fix": {
+   "hit@1": 6,
+   "hit@3": 6,
+   "hit@5": 7,
+   "hit@10": 8,
+   "MRR": 0.375,
+   "facts@5": "10/16",
+   "p50_ms": 70,
+   "max_ms": 3744
+  },
+  "E5_E6_combined": {
+   "hit@1": 6,
+   "hit@3": 6,
+   "hit@5": 7,
+   "hit@10": 8,
+   "MRR": 0.375,
+   "facts@5": "10/16",
+   "p50_ms": 65,
+   "max_ms": 3663
+  },
+  "E5_E6_combined_exact_fix": {
+   "hit@1": 6,
+   "hit@3": 6,
+   "hit@5": 7,
+   "hit@10": 8,
+   "MRR": 0.375,
+   "facts@5": "10/16",
+   "p50_ms": 65,
+   "max_ms": 3637
+  }
+ }
+}

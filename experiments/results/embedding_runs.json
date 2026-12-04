@@ -1,0 +1,161 @@
+{
+ "E1_baseline_full": {
+  "model": "Qwen/Qwen3-Embedding-0.6B",
+  "records": 10012,
+  "dim": 1024,
+  "shape": [
+   10012,
+   1024
+  ],
+  "finite": true,
+  "norm_min": 0.998,
+  "norm_max": 1.0038,
+  "cuda": "NVIDIA GeForce RTX 5070 Laptop GPU",
+  "torch": "2.11.0+cu128",
+  "capability": [
+   12,
+   0
+  ],
+  "torch_peak_alloc_mb": 1642,
+  "torch_peak_reserved_mb": 1904,
+  "nvidia_smi_peak_mb": 2712,
+  "nvidia_smi_baseline_mb": 200,
+  "process_peak_ram_mb": 2087,
+  "process_peak_commit_mb": 6031,
+  "wall_seconds_incl_load": 670.4,
+  "encode_seconds": 659.8
+ },
+ "E2_full": {
+  "model": "Qwen/Qwen3-Embedding-0.6B",
+  "records": 11155,
+  "dim": 1024,
+  "shape": [
+   11155,
+   1024
+  ],
+  "finite": true,
+  "norm_min": 0.998,
+  "norm_max": 1.0039,
+  "cuda": "NVIDIA GeForce RTX 5070 Laptop GPU",
+  "torch": "2.11.0+cu128",
+  "capability": [
+   12,
+   0
+  ],
+  "torch_peak_alloc_mb": 4350,
+  "torch_peak_reserved_mb": 4848,
+  "nvidia_smi_peak_mb": 5657,
+  "nvidia_smi_baseline_mb": 318,
+  "process_peak_ram_mb": 2130,
+  "process_peak_commit_mb": 9048,
+  "wall_seconds_incl_load": 888.3,
+  "encode_seconds": 880.0
+ },
+ "E1_subset_32": {
+  "records": 32,
+  "encode_seconds": 19.9,
+  "torch_peak_alloc_mb": 1609,
+  "nvidia_smi_peak_mb": 2282,
+  "note": "includes CUDA warm-up"
+ },
+ "E1_subset_256": {
+  "records": 256,
+  "encode_seconds": 38.0,
+  "torch_peak_alloc_mb": 1642,
+  "nvidia_smi_peak_mb": 2371,
+  "process_peak_ram_mb": 2032,
+  "process_peak_commit_mb": 5557
+ },
+ "E2_subset_256": {
+  "records": 256,
+  "encode_seconds": 23.6,
+  "torch_peak_alloc_mb": 1642,
+  "nvidia_smi_peak_mb": 2259,
+  "process_peak_ram_mb": 2030,
+  "process_peak_commit_mb": 5425
+ },
+ "E3_incremental": {
+  "records": 11870,
+  "reused": 11155,
+  "embedded": 715,
+  "encode_seconds": 35.8,
+  "torch_peak_alloc_mb": 1642
+ },
+ "E2_without_validated_facts_incremental": {
+  "records": 11151,
+  "reused": 11151,
+  "embedded": 0
+ },
+ "E5_incremental": {
+  "records": 10016,
+  "reused": 10016,
+  "embedded": 0
+ },
+ "E6_incremental": {
+  "records": 10551,
+  "reused": 10496,
+  "embedded": 55,
+  "encode_seconds": 8.4
+ },
+ "E5_E6_incremental": {
+  "records": 10555,
+  "reused": 10500,
+  "embedded": 55,
+  "encode_seconds": 8.5
+ },
+ "cache_test": {
+  "rerun_identical": {
+   "records": 32,
+   "reused": 32,
+   "embedded": 0,
+   "vectors_bit_identical": true
+  },
+  "one_changed_one_added_one_removed": {
+   "records": 32,
+   "reused": 30,
+   "embedded": 2,
+   "unchanged_vectors_bit_identical": true,
+   "changed_vector_differs": true,
+   "removed_id_dropped": true,
+   "new_id_present": true
+  }
+ },
+ "token_truncation_at_1024": {
+  "E1_baseline": {
+   "records": 10012,
+   "p50": 243,
+   "p95": 708,
+   "max": 1452,
+   "over_1024": 189,
+   "share": 0.0189,
+   "tokens_lost": 24599
+  },
+  "E2": {
+   "records": 11155,
+   "p50": 357,
+   "p95": 1280,
+   "max": 2695,
+   "over_1024": 1353,
+   "share": 0.1213,
+   "tokens_lost": 422479
+  },
+  "E3": {
+   "records": 11870,
+   "p50": 346,
+   "p95": 1266,
+   "max": 2695,
+   "over_1024": 1416,
+   "share": 0.1193,
+   "tokens_lost": 429368
+  }
+ },
+ "environment": {
+  "gpu": "RTX 5070 Laptop, 8151 MiB, compute capability 12.0, driver 621.14",
+  "system_ram_gb": 15.7,
+  "python": "3.12 (conda)",
+  "torch": "2.11.0+cu128",
+  "sentence_transformers": "6.3.0",
+  "transformers": "5.26.0",
+  "model_download": "Qwen3-Embedding-0.6B, resumed after a stall at 600 MB, 25.5 MB/s"
+ }
+}
