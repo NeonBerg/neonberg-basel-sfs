@@ -3,14 +3,14 @@
   "record_counts": {
     "manifest": 652,
     "pages": 8331,
-    "chunks": 23036,
+    "chunks": 23876,
     "tables": 5521,
-    "images": 2716,
-    "issues": 9485,
-    "products": 655
+    "images": 2793,
+    "issues": 10321,
+    "products": 657
   },
   "markdown_files": 652,
-  "markdown_bytes": 34397319,
+  "markdown_bytes": 34931922,
   "files": [
     {
       "file": "manifest.jsonl",
@@ -21,32 +21,32 @@
     {
       "file": "pages.jsonl",
       "records": 8331,
-      "bytes": 5262897,
-      "sha256": "23df78398e617cffee1fd24cde7235a9964ea8ce901d4a6a7b3110f9ab2d3e2c"
+      "bytes": 5520359,
+      "sha256": "9bd0d91930f4f4ae7f61c0aff91813f6bcac09232a3a3094a1466ca86fff6bb8"
     },
     {
       "file": "chunks.part-001.jsonl",
-      "records": 10473,
-      "bytes": 44977786,
-      "sha256": "83b763417b97f1e9e2d6c0dbbacb19df1bc990a58324832ff52c2a17d713f291"
+      "records": 10626,
+      "bytes": 44999315,
+      "sha256": "e4685086f6176e426729455357a6cad8d02faee1738e2e215c7973687e32f2d5"
     },
     {
       "file": "chunks.part-002.jsonl",
-      "records": 6843,
-      "bytes": 44967592,
-      "sha256": "bd13f30b7fc35e585e791ecf80e1425e4ef4c269a2ada3285e1204039c158e5e"
+      "records": 7236,
+      "bytes": 44980322,
+      "sha256": "13b0701062dfca5931b2bb5d841e60b79c336a57938155ea0289355bdcac8400"
     },
     {
       "file": "chunks.part-003.jsonl",
-      "records": 4346,
-      "bytes": 44991156,
-      "sha256": "c9ea2fbdd86d0e34f0c66b0315f2874287a22022a60547f889c93ba4cf1ff87d"
+      "records": 4484,
+      "bytes": 44999095,
+      "sha256": "51ae7b7670895314fee56a7603fb5c6c8c7a53242b861d6bcbb44cb57e822a09"
     },
     {
       "file": "chunks.part-004.jsonl",
-      "records": 1374,
-      "bytes": 6626083,
-      "sha256": "db60cf157e796729222d6a61a17d2fc5e15c1d2846b9af86b898d4593a34528a"
+      "records": 1530,
+      "bytes": 8754351,
+      "sha256": "a76a68fc199b4c1699a15279fbeca9f33bb545a8320a649d41f7b516deea0919"
     },
     {
       "file": "tables.part-001.jsonl",
@@ -68,30 +68,30 @@
     },
     {
       "file": "images.jsonl",
-      "records": 2716,
-      "bytes": 1289713,
-      "sha256": "d37823a69d07af2d38798e6976f31666cbf28ecb6d26e154ff4864ed04d431f1"
+      "records": 2793,
+      "bytes": 1603158,
+      "sha256": "1b77b5206282609087a5aa4574d363c153e235ccba3ff34921ca9d71a8d389c5"
     },
     {
       "file": "issues.jsonl",
-      "records": 9485,
-      "bytes": 3056647,
-      "sha256": "9eb2367aee193d4cb1a1657762969d4ddab3e88592549faaa1407db02f03eac0"
+      "records": 10321,
+      "bytes": 3382511,
+      "sha256": "45545090f5c93d07d0669671203bdc0c8c411e98c5a26f295f86fdcca8d972e1"
     },
     {
       "file": "products.jsonl",
-      "records": 655,
-      "bytes": 453690,
-      "sha256": "fbfad9acffbb436133dccf05f4a86d5c0d92cf25f27e02c40e1519efe04876ff"
+      "records": 657,
+      "bytes": 454648,
+      "sha256": "05e909bd7bbf313f27c41cae8ad5891df6e2dd96051cf278afbe6858e80b5c67"
     }
   ],
   "status_counts": {
-    "chunks_unverified": 4640,
+    "chunks_unverified": 5480,
     "chunks_verified": 18396,
     "pages_blank": 6,
-    "pages_failed": 229,
+    "pages_failed": 103,
     "pages_ok": 7305,
-    "pages_partial": 791,
+    "pages_partial": 917,
     "tables_unverified": 2293,
     "tables_verified": 3228
   },
@@ -99,6 +99,7 @@
     "MERGED_CELL_EXPANDED": 4783,
     "TABLE_CELL_MISMATCH": 2293,
     "TABLE_HEADER_NOT_DETECTED": 1284,
+    "OCR_TEXT_ADDED": 836,
     "PAGE_TEXT_SPARSE": 791,
     "PAGE_NO_TEXT_LAYER": 215,
     "IMAGE_BACKED_TEXT_LAYER": 81,
@@ -149,22 +150,22 @@
       "stats": {
         "documents": 620,
         "pages": 8258,
-        "chunks": 22803,
+        "chunks": 23643,
         "tables": 5495,
         "images_useful": 2716,
-        "issues": 9485,
+        "issues": 10321,
         "page_status": {
           "ok": 7232,
-          "partial": 791,
-          "failed": 229,
+          "partial": 917,
+          "failed": 103,
           "blank": 6
         },
         "chunk_status": {
           "verified": 18163,
-          "unverified": 4640
+          "unverified": 5480
         },
         "chunk_content_type": {
-          "text": 13175,
+          "text": 14015,
           "table": 9628
         },
         "table_status": {
@@ -175,6 +176,7 @@
           "TABLE_HEADER_NOT_DETECTED": 1284,
           "MERGED_CELL_EXPANDED": 4783,
           "PAGE_TEXT_SPARSE": 791,
+          "OCR_TEXT_ADDED": 836,
           "IMAGE_BACKED_TEXT_LAYER": 81,
           "TABLE_CELL_MISMATCH": 2293,
           "PAGE_TEXT_GARBLED": 14,
@@ -184,11 +186,11 @@
           "GRAPHICS_LOW_TEXT": 11
         },
         "chunk_tokens": {
-          "n": 22803,
+          "n": 23643,
           "min": 1,
-          "median": 206,
+          "median": 198,
           "max": 16083,
-          "mean": 536.7192
+          "mean": 522.3954
         },
         "text_coverage": {
           "n": 8023,
@@ -197,8 +199,8 @@
           "max": 1.0,
           "mean": 0.9999
         },
-        "chunks_with_products": 96,
-        "chunks_with_product_candidates": 7028,
+        "chunks_with_products": 97,
+        "chunks_with_product_candidates": 7659,
         "docs_with_date": 137,
         "docs_with_version": 85,
         "docs_title_source": {
@@ -235,22 +237,22 @@
           "other": 1
         },
         "chunk_languages": {
-          "EN": 9474,
-          "UNKNOWN": 620,
-          "DE": 2272,
+          "EN": 9652,
+          "UNKNOWN": 1194,
+          "DE": 2349,
           "FR": 1224,
-          "IT": 1487,
+          "IT": 1495,
           "CS": 540,
           "DA": 618,
           "ET": 421,
           "ES": 571,
           "FI": 467,
           "HU": 557,
-          "NL": 685,
+          "NL": 686,
           "NO": 503,
           "PL": 481,
           "PT": 440,
-          "SV": 487,
+          "SV": 488,
           "LT": 420,
           "LV": 423,
           "SL": 414,
@@ -260,7 +262,7 @@
           "EL": 37,
           "TR": 28,
           "SK": 11,
-          "RO": 11,
+          "RO": 12,
           "RU": 81,
           "UK": 10,
           "BG": 10,

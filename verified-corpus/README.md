@@ -17,3 +17,8 @@ No raw documents, original images, caches, logs or review files are included.
 
 Citations: `page` is the physical page, starting at 1, for PDFs. For xlsx it is the sheet index, for pptx the slide number, and 1 for docx/srt/txt. `locator` gives the exact sheet, range, slide or time range.
 Only chunks with `verification_status = verified` passed the automated checks. `unverified` chunks are usable but flagged, and failed pages have no chunks.
+
+OCR: pages whose text layer was missing, sparse or garbled were OCR'd locally with Tesseract 5.4 (deu/eng/fra/ita).
+OCR chunks have `ocr: true`, `chunk_id` suffix `:oNN`, `verification_status: unverified` and the engine/confidence in `locator`.
+Images: `images.jsonl` holds PDF-embedded image metadata (with `page_product_keys`, inferred from the same page) and
+standalone image files (`origin: standalone_file`, `product_associations` only where a file-name token matches a product key found in the documents).

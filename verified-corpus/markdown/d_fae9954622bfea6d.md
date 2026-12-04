@@ -4827,6 +4827,10 @@ T25-49-HEX1/4" Embout T25. Longueur 49 mm 57537
 6
 <!-- image d_fae9954622bfea6d:p0106:i01 | 797x1126 | asset pending (image workstream) -->
 
+<!-- ocr page 106 | tesseract v5.4.0.20240606 | lang fra+eng+deu | mean_conf 59.8 | unverified -->
+AAA A N
+AS
+
 <!-- page 107 | id d_fae9954622bfea6d:p0107 | class text | status partial -->
 SFS | Etanchéité | Catalogue France 2025 107
 Systèmes

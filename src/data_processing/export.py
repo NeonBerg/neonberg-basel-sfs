@@ -121,11 +121,21 @@ def export(shards: list[Path], out: Path) -> dict:
         if vr.exists():
             rep = json.loads(vr.read_text(encoding="utf-8"))
             reports[sh.name] = {k: rep.get(k) for k in ("ok", "error_counts", "warning_counts", "stats")}
+    page_keys = defaultdict(set)                       # PDF images: products named on the same page (inferred context)
+    for c in recs["chunks"]:
+        page_keys[(c["doc_id"], c["page"])].update(c.get("product_keys") or [])
+    for im in recs["images"]:
+        if im.get("doc_id") and im.get("page"):
+            im["page_product_keys"] = sorted(page_keys.get((im["doc_id"], im["page"]), ()))
+            im["page_product_keys_provenance"] = "inferred_same_page"
     tables = {t["table_id"]: t for t in recs["tables"]}
     recs["products"] = _products(recs["chunks"], tables)
+    readme = (out / "README.md").read_bytes() if (out / "README.md").exists() else None
     if out.exists():
         shutil.rmtree(out)
     (out / "markdown").mkdir(parents=True)
+    if readme:
+        (out / "README.md").write_bytes(readme)
     files = []
     for k, v in recs.items():
         files += _write_parts(out, k, v)

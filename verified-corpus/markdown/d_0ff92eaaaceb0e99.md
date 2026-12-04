@@ -28,6 +28,9 @@ Windlasttests
 <!-- image d_0ff92eaaaceb0e99:p0001:i25 | 493x348 | asset pending (image workstream) -->
 <!-- image d_0ff92eaaaceb0e99:p0001:i26 | 493x348 | asset pending (image workstream) -->
 
+<!-- ocr page 1 | tesseract v5.4.0.20240606 | lang deu+eng+deu | mean_conf 93.3 | unverified -->
+SFS intec
+
 <!-- page 2 | label: 2 | id d_0ff92eaaaceb0e99:p0002 | class text | status ok -->
 Turn ideas into reality.
 SFS intec AG / Division Construction / CH-9435 Heerbrugg / construction@sfsintec.biz / www.sfsintec.biz

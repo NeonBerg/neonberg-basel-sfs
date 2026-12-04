@@ -452,6 +452,181 @@ def cmd_extract_office(a):
         f"{folded} plain-text transcripts folded into SRT; {round(time.perf_counter() - t0, 1)} s; records {counts}")
 
 
+def cmd_ocr(a):
+    """Targeted OCR on flagged pages of a PDF shard (parallel per document; aggregate console output)."""
+    from collections import Counter
+    from data_processing.ocr.recover import merge, ocr_pages, plan, tesseract_version
+    dataset, kb = _env("SFS_DATASET_DIR"), _env("SFS_KB_DIR")
+    shard = kb / "shards" / a.shard
+    setup_private_logging(shard / "logs", "ocr")
+    engine = tesseract_version(a.tesseract)
+    tasks = []
+    for f in sorted((shard / "_cache").glob("*.json")):
+        res = json.loads(f.read_text(encoding="utf-8"))
+        need = plan(res)
+        if need:
+            tasks.append({"doc_id": f.stem, "path": str(dataset / res["manifest"][0]["file_path"]), "pages": need,
+                          "exe": a.tesseract, "tessdata": a.tessdata})
+    say(f"ocr: {engine}; {len(tasks)} documents, {sum(len(t['pages']) for t in tasks)} pages, {a.workers} workers")
+    t0, tot, k = time.perf_counter(), Counter(), 0
+    with ProcessPoolExecutor(max_workers=a.workers, initializer=_worker_init, initargs=(str(shard / "logs"),)) as ex:
+        futs = [ex.submit(ocr_pages, t) for t in sorted(tasks, key=lambda t: -len(t["pages"]))]
+        pending = set(futs)
+        while pending:
+            fin, pending = wait(pending, timeout=a.stall_timeout, return_when=FIRST_COMPLETED)
+            if not fin:
+                say("STALL in OCR; finished documents are cached; rerun to resume")
+                os._exit(3)
+            for fu in fin:
+                r = fu.result()
+                p = shard / "_cache" / f"{r['doc_id']}.json"
+                res = json.loads(p.read_text(encoding="utf-8"))
+                tot.update(merge(res, r["pages"], engine))
+                write_doc_cache(shard, r["doc_id"], res)
+                k += 1
+                if k % 20 == 0 or k == len(tasks):
+                    say(f"  {k}/{len(tasks)} documents, {time.perf_counter() - t0:.0f} s")
+    counts = assemble_shard(shard)
+    say(f"ocr done in {time.perf_counter() - t0:.0f} s: {dict(tot)}; records {counts}")
+
+
+DEV_FILES = ["SFS_training_set_10.jsonl", "SFS_extra_training_set_10.jsonl"]   # the 20 permitted questions; never the test set
+
+
+def cmd_dev_coverage(a):
+    """For each permitted development question: are the answer's numbers/product codes present in the KB, on one page,
+    and (training set) on the referenced gold page? Private CSV; console prints aggregates only."""
+    import re
+    from collections import Counter
+    from data_processing.common.contract import find_products, product_key
+    private, kb = _env("SFS_PRIVATE_OUT"), _env("SFS_KB_DIR")
+    num_re = re.compile(r"(?<![\w.,])\d+(?:[.,'’ ]\d+)*(?![\w])")
+
+    def variants(tok):
+        t = tok.strip()
+        out = {t.replace(",", ".")}
+        if re.fullmatch(r"\d{1,3}(?:[ '’.]\d{3})+(?:,\d+)?", t):           # thousands separators
+            out.add(re.sub(r"[ '’.]", "", t).replace(",", "."))
+        out.add(re.sub(r"[ '’]", "", t).replace(",", "."))
+        return out
+
+    def exact_nums(s):
+        return {x.replace(",", ".") for x in re.findall(r"(?<![\w.,])\d+(?:[.,]\d+)?(?![\w])", s or "")}
+
+    def all_nums(s):
+        v = set()
+        for t in num_re.findall(s or ""):
+            v |= variants(t)
+            v |= {x.replace(",", ".") for x in re.split(r"[ '’]", t) if x}
+        return v
+
+    page_txt = defaultdict(list)
+    ocr_pages = set()
+    for s in a.shards:
+        for c in read_jsonl(kb / "shards" / s / "chunks.jsonl"):
+            page_txt[(c["doc_id"], c["page"])].append(c["text"])
+            if c.get("ocr"):
+                ocr_pages.add((c["doc_id"], c["page"]))
+    P_exact = {k: exact_nums(" ".join(v)) for k, v in page_txt.items()}
+    P_all = {k: all_nums(" ".join(v)) for k, v in page_txt.items()}
+    P_codes = {k: {product_key(x) for x in sum(find_products(" ".join(v)), [])} for k, v in page_txt.items()}
+    gold = defaultdict(list)
+    gp = private / "private" / "gold_sources.csv"
+    if gp.exists():
+        for g in csv.DictReader(open(gp, newline="", encoding="utf-8-sig")):
+            if g["sha256"]:
+                gold[g["question_id"]] += [("d_" + g["sha256"][:16], int(p)) for p in g["pages"].split()]
+    rows, agg, miss = [], Counter(), Counter()
+    for fname in DEV_FILES:
+        if "test" in fname.lower():
+            raise SystemExit("refusing to read the held-out test set")
+        for line in open(REPO / "practice_set" / fname, encoding="utf-8"):
+            q = json.loads(line)
+            facts = q.get("Must-have facts") or q.get("Reviewed answer") or q.get("Expected answer") or ""
+            need_n = {n for n in exact_nums(facts) if len(n.replace(".", "")) >= 2}
+            need_c = {product_key(x) for x in sum(find_products(facts), [])}
+            need = len(need_n) + len(need_c)
+            agg["questions"] += 1
+            if not need:
+                agg["questions_without_checkable_facts"] += 1
+                rows.append({"question_id": q.get("ID"), "set": fname, "facts": 0})
+                continue
+            best, bscore = None, -1
+            for k in page_txt:
+                sc = len(need_n & P_exact[k]) + len(need_c & P_codes[k])
+                if sc > bscore:
+                    best, bscore = k, sc
+            corpus_n = set().union(*(need_n & s for s in P_all.values()))
+            corpus_c = set().union(*(need_c & s for s in P_codes.values()))
+            frac_page, frac_corpus = bscore / need, (len(corpus_n) + len(corpus_c)) / need
+            agg["facts_total"] += need
+            agg["facts_found_in_corpus"] += len(corpus_n) + len(corpus_c)
+            agg["questions_all_facts_on_one_page"] += bscore == need
+            agg["questions_all_facts_in_corpus"] += frac_corpus == 1
+            agg["best_page_is_ocr"] += best in ocr_pages
+            gold_pages = gold.get(q.get("ID"), [])
+            missing_gold = []
+            if gold_pages:
+                on_gold = set().union(*(P_exact.get(g, set()) for g in gold_pages))
+                for n in sorted(need_n - on_gold):
+                    gdocs = {g[0] for g in gold_pages}
+                    if any(n in P_all.get(g, set()) for g in gold_pages):
+                        why = "on_gold_page_other_format"
+                    elif any(n in P_exact[k] for k in P_exact if k[0] in gdocs):
+                        why = "other_page_same_doc"
+                    elif any(n in s for s in P_all.values()):
+                        why = "other_document"
+                    else:
+                        why = "not_in_kb_text"
+                    miss[why] += 1
+                    missing_gold.append(f"{n}:{why}")
+            rows.append({"question_id": q.get("ID"), "set": fname, "facts": need, "best_doc": best[0], "best_page": best[1],
+                         "best_page_score": bscore, "frac_best_page": round(frac_page, 3), "frac_corpus": round(frac_corpus, 3),
+                         "best_page_is_ocr": best in ocr_pages,
+                         "gold_pages": " ".join(f"{d}:{p}" for d, p in gold_pages),
+                         "best_is_gold": best in gold_pages, "gold_numbers_missing": " ".join(missing_gold),
+                         "numbers_not_in_corpus": " ".join(sorted(need_n - corpus_n)),
+                         "codes_not_in_corpus": " ".join(sorted(need_c - corpus_c))})
+            agg["best_page_is_gold"] += best in gold_pages
+    out = kb / "shards" / "pdf_core" / "review" / "dev_coverage.csv"
+    out.parent.mkdir(exist_ok=True)
+    with open(out, "w", newline="", encoding="utf-8-sig") as f:
+        w = csv.DictWriter(f, fieldnames=sorted({k for r in rows for k in r}))
+        w.writeheader()
+        w.writerows(rows)
+    say("dev-coverage: " + json.dumps(dict(agg)) + "; gold must-have numbers not on gold page: " + json.dumps(dict(miss))
+        + "; per-question corpus coverage: " + json.dumps(sorted(r.get("frac_corpus", -1) for r in rows))
+        + " -> <shard>/review/dev_coverage.csv")
+
+
+def cmd_extract_images(a):
+    """Standalone image metadata -> <kb>/shards/<shard>/images.jsonl (aggregate console output)."""
+    from collections import Counter
+    from data_processing.common.io import write_jsonl
+    from data_processing.images.standalone import image_record
+    dataset, private, kb = _env("SFS_DATASET_DIR"), _env("SFS_PRIVATE_OUT"), _env("SFS_KB_DIR")
+    shard = kb / "shards" / a.shard
+    shard.mkdir(parents=True, exist_ok=True)
+    index = defaultdict(set)                       # product_key -> doc_ids (strict + candidates) from text shards
+    for s in a.product_shards:
+        for c in read_jsonl(kb / "shards" / s / "chunks.jsonl"):
+            from data_processing.common.contract import product_key
+            for x in (c.get("products") or []) + (c.get("product_candidates") or []):
+                index[product_key(x)].add(c["doc_id"])
+    inv = list(csv.DictReader(open(private / "private" / "inventory.csv", newline="", encoding="utf-8-sig")))
+    groups = defaultdict(list)
+    for r in inv:
+        if r["format"] in ("jpeg", "png", "tiff", "webp"):
+            groups[r["sha256"]].append(r)
+    recs = [image_record(dataset / rs[0]["rel_path"], [r["rel_path"] for r in rs], h, rs[0]["top_dir_label"], index)
+            for h, rs in sorted(groups.items())]
+    write_jsonl(shard / "images.jsonl", recs)
+    say(f"extract-images: {len(recs)} unique images ({sum(len(v) for v in groups.values())} files); "
+        f"status {dict(Counter(r['verification_status'] for r in recs))}; with product association "
+        f"{sum(1 for r in recs if r['product_associations'])}; evidence {dict(Counter(a['evidence'] for r in recs for a in r['product_associations']))}; "
+        f"with EXIF date {sum(1 for r in recs if r['exif_datetime'])}")
+
+
 def cmd_export(a):
     from data_processing.export import cmd_export as run
     run(a, _env("SFS_KB_DIR"), REPO)
@@ -483,12 +658,23 @@ def main():
     o = sub.add_parser("extract-office")
     o.add_argument("--shard", default="office")
     o.add_argument("--force", action="store_true")
+    q = sub.add_parser("ocr", help="targeted Tesseract OCR on partial/failed/garbled pages (TESSDATA_PREFIX for languages)")
+    q.add_argument("--shard", default="pdf_core")
+    q.add_argument("--workers", type=int, default=8)
+    q.add_argument("--tesseract", default=os.environ.get("TESSERACT_EXE", "C:/Program Files/Tesseract-OCR/tesseract.exe"))
+    q.add_argument("--tessdata", default=os.environ.get("TESSDATA_PREFIX", ""))
+    q.add_argument("--stall-timeout", type=int, default=1800)
+    im = sub.add_parser("extract-images")
+    im.add_argument("--shard", default="images")
+    im.add_argument("--product-shards", nargs="+", default=["pdf_core", "office"])
+    dv = sub.add_parser("dev-coverage", help="fact coverage for the 20 permitted development questions")
+    dv.add_argument("--shards", nargs="+", default=["pdf_core", "office"])
     x = sub.add_parser("export", help="publishable merged export (organizer-approved JSON/JSONL/Markdown)")
     x.add_argument("--shards", nargs="+", default=["pdf_core"])
     x.add_argument("--out", default="verified-corpus")
     a = ap.parse_args()
     {"extract": cmd_extract, "verify": cmd_verify, "review-sheet": cmd_review_sheet, "select-gold": cmd_select_gold,
-     "gold-check": cmd_gold_check, "export": cmd_export, "extract-office": cmd_extract_office}[a.cmd](a)
+     "gold-check": cmd_gold_check, "export": cmd_export, "extract-office": cmd_extract_office, "ocr": cmd_ocr, "extract-images": cmd_extract_images, "dev-coverage": cmd_dev_coverage}[a.cmd](a)
 
 
 if __name__ == "__main__":

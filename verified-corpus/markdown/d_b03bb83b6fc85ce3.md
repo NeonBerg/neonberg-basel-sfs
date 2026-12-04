@@ -20,6 +20,9 @@ User manual
 <!-- image d_b03bb83b6fc85ce3:p0001:i01 | 1245x1759 | asset pending (image workstream) -->
 <!-- image d_b03bb83b6fc85ce3:p0001:i02 | 779x649 | asset pending (image workstream) -->
 
+<!-- ocr page 1 | tesseract v5.4.0.20240606 | lang eng+eng+deu | mean_conf 68.6 | unverified -->
+Eurocode EN 1991-1-4
+
 <!-- page 2 | id d_b03bb83b6fc85ce3:p0002 | class text | status ok -->
 RoofCalculator™ is a web based calculation software for mechanically
 attached, bonded or ballasted roof systems. RoofCalculator™ calculates
@@ -599,3 +602,7 @@ NOTES:
 |  | Powered by Constructech Sweden AB info@constructech.se Telefon: 0152 - 33 19 30 www.constructech.se Fax: 0152 - 33 19 39 |  |
 |  |  |  |
 <!-- image d_b03bb83b6fc85ce3:p0024:i01 | 1245x1759 | asset pending (image workstream) -->
+
+<!-- ocr page 24 | tesseract v5.4.0.20240606 | lang eng+eng+deu | mean_conf 83.7 | unverified -->
+Eurocode EN 1991-1-4
+Eurocode EN 1991-1-4 Research and development for the construction industry

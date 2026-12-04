@@ -20,6 +20,9 @@ User manual
 <!-- image d_de4eb4773ff52a0c:p0001:i01 | 1245x1759 | asset pending (image workstream) -->
 <!-- image d_de4eb4773ff52a0c:p0001:i02 | 886x665 | asset pending (image workstream) -->
 
+<!-- ocr page 1 | tesseract v5.4.0.20240606 | lang eng+eng+deu | mean_conf 54.3 | unverified -->
+Eurocode EN 1991-1-4
+
 <!-- page 2 | id d_de4eb4773ff52a0c:p0002 | class text | status ok -->
 RoofCalculator™ is a web based calculation software for mechanically
 attached, bonded or ballasted roof systems. RoofCalculator™ calculates
@@ -259,6 +262,14 @@ PICTURE
 For sites on downwind slopes of hills
 and ridges.
 
+<!-- ocr page 10 | tesseract v5.4.0.20240606 | lang eng+eng+deu | mean_conf 85.6 | unverified -->
+Startpage Calculator Documents Tools Manage Manage Manage customers About
+1.4 Orography
+Orography factor
+Define...
+th the project
+Nextstep ©
+
 <!-- page 11 | id d_de4eb4773ff52a0c:p0011 | class text | status ok -->
 ROOF CALCULATOR USER MANUAL - CALCULATOR 11
 1.4.3
@@ -328,6 +339,40 @@ TYPE OF ROOF
 Choose roof type from the drop
 down list.
 <!-- image d_de4eb4773ff52a0c:p0015:i02 | 827x641 | asset pending (image workstream) -->
+
+<!-- ocr page 15 | tesseract v5.4.0.20240606 | lang eng+eng+deu | mean_conf 75.1 | unverified -->
+2.1.2 Z ROOF Demo account company
+TYPE OF ROOF Eurocode EN 1991-1-4
+St ge Calculator Do ts Tools Manage database A
+Summary
+2.4 Building data
+Eurovode:
+Project name: Stäng
+Typs of Tex
+Root area
+Substrat:
+Wind pressure
+Corner
+Inner
+2.1 Building data
+2.2 Substrate for membrane and thermal insulation
+2.3 Internal pressure coefficient Cpi
+2.1.3 Eurocode EN 1991-1-4
+Documents
+THE RESULT
+Summary
+2.1 Building data
+Euroooas
+Building height (m)
+Projsctnams:
+Typs of T
+Roofarsa
+Wind pressure
+Bald
+Inner
+2.1 Building data
+2.2 Substrate for membrane and thermal insulation
+2.3 Internal pressure coefficient Cpi
 
 <!-- page 16 | id d_de4eb4773ff52a0c:p0016 | class text | status ok -->
 16 ROOF CALCULATOR USER MANUAL - CALCULATOR
@@ -841,3 +886,7 @@ to include in the report.
 |  | Powered by Constructech Sweden AB info@constructech.se Telefon: 0152 - 33 19 30 www.constructech.se Fax: 0152 - 33 19 39 |  |
 |  |  |  |
 <!-- image d_de4eb4773ff52a0c:p0036:i01 | 1245x1759 | asset pending (image workstream) -->
+
+<!-- ocr page 36 | tesseract v5.4.0.20240606 | lang eng+eng+deu | mean_conf 83.7 | unverified -->
+Eurocode EN 1991-1-4
+Eurocode EN 1991-1-4 Research and development for the construction industry
