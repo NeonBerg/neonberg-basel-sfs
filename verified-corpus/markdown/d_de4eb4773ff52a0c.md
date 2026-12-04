@@ -10,7 +10,7 @@ file_path: "FR Infos/2016/2016_022_Roof Calculator User Manual/RoofCalc_UserManu
 file_paths: ["FR Infos/2016/2016_022_Roof Calculator User Manual/RoofCalc_UserManual_Calculator_2016.pdf"]
 category: D07
 pages: 36
-extractor: "neonberg-pdf-engine 0.1.0"
+extractor: "neonberg-pdf-engine 0.2.0"
 ---
 
 <!-- page 1 | id d_de4eb4773ff52a0c:p0001 | class fullpage_image_with_text_layer | status partial -->
@@ -140,7 +140,7 @@ language and English.
 ROOF CALCULATOR USER MANUAL - CALCULATOR 5
 1.2.1
 USER DEFINED QP
-For projects where the QP is predefined by the structural engineer or
+For projects where the QP is pre-defined by the structural engineer or
 the architect, tic the User defined QP
 box and fill in the QP value.
 Press Next step and you will be
@@ -148,7 +148,7 @@ directed to Construction.
 1.2
 PROJECT AND CUSTOMER
 Choose customer, the customers
-that you have entered in the database is shown in the drop down list.
+that you have entered in the data-base is shown in the drop down list.
 Filter by start typing the name of the
 customer (useful if you have a long
 list of customers).
@@ -158,7 +158,7 @@ list of customers).
 1.3
 SITE LOCATION AND TERRAIN
 ROUGHNESS
-For projects where the QP is not predefined you define QP through the
+For projects where the QP is not pre-defined you define QP through the
 site location and terrain roughness.
 Choose terrain category. Press the
 black button Terrain types to get a
@@ -177,7 +177,7 @@ WIND SPEED MAP
 Example Sweden.
 1.3.2
 CHOOSE REGION
-Choose region, this is performed differently for different countries some
+Choose region, this is performed dif-ferently for different countries some
 as for example Sweden have listed
 the wind speed for different cities,
 some countries only have different
@@ -195,7 +195,7 @@ In some countries the altitude of the
 project is taken into account, this is
 automatically set if you have typed
 in a correct project address.
-You can also get the altitude automatically by clicking at the site in the map.
+You can also get the altitude automati-cally by clicking at the site in the map.
 1.3.5
 UK AND IRELAND
 If you choose terrain category town
@@ -213,7 +213,7 @@ For distance to sea you zoom in
 enough to get the closest coast line
 visible and click on the coast, for
 distance in town you zoom in so that
-you can see the city’s outer boundary, click on the boundary to get the
+you can see the city’s outer bound-ary, click on the boundary to get the
 distance.
 For further information, how to
 define these distances see the
@@ -255,7 +255,7 @@ vant for the project.
 1.4.1.1
 OROGRAPHY EXAMPLE A –
 USE EXAMPLE
-Change the values to what is relevant for the actual project.
+Change the values to what is rele-vant for the actual project.
 1.4.2
 OROGRAPHY EXAMPLE B –
 PICTURE
@@ -288,7 +288,7 @@ relevant for the actual project.
 1.4.3.1
 OROGRAPHY EXAMPLE C –
 USE EXAMPLE
-Change the values to what is relevant for the actual project.
+Change the values to what is rele-vant for the actual project.
 1.5
 LOAD STORED DATA
 By using this function you can reload
@@ -300,7 +300,7 @@ reports.
 ROOF CALCULATOR USER MANUAL - CALCULATOR 13
 2
 CONSTRUCTION
-Here you give the construction measures and shapes of the roof such as
+Here you give the construction mea-sures and shapes of the roof such as
 height and type of roof.
 You also draw the roof using the
 Roof editor.
@@ -378,7 +378,7 @@ Inner
 16 ROOF CALCULATOR USER MANUAL - CALCULATOR
 2.1.3.1
 PARAPET HEIGHT
-If you have chosen normal or parapet as the roof eave you can give the
+If you have chosen normal or para-pet as the roof eave you can give the
 parapet height in mm.
 If the eave is without parapet simply
 leave the parapet height empty or
@@ -394,7 +394,7 @@ down list.
 ROOF CALCULATOR USER MANUAL - CALCULATOR 17
 2.1.6
 MANAGE ZONES
-In some cases it is more practical not considering the inner field. In such cases the
+In some cases it is more practical not con-sidering the inner field. In such cases the
 No inner field box under the roof drawing
 is checked.
 In some cases it is more practical to
@@ -508,7 +508,7 @@ tube.
 Choose producer and type of fastener.
 The options you get to choose form
 is based on your database and what
-is valid for the selected type of structural roof deck etc. If you don´t get a
+is valid for the selected type of struc-tural roof deck etc. If you don´t get a
 choice you haven´t got a product for
 that choice in your data base.
 Length and design load are
@@ -561,25 +561,25 @@ Insert values when done.
 NOTE:
 No available choice is most likely due
 to too high windload on the roof to
-match the design load of the systems in your database.
+match the design load of the sys-tems in your database.
 3.1.2.2
 BONDED INSULATION –
 OPTIMIZE PATTERN PER ZONE
 Choose insulation producer and
 insulation.
 Give the insulation thickness.
-Choose type of bonding and substrate.
+Choose type of bonding and sub-strate.
 As information all possible bonding
 patterns available in the database
 are displayed at the bottom right
-corner. RoofCalculator will automatically use the most optimal pattern.
+corner. RoofCalculator will automati-cally use the most optimal pattern.
 The final result is shown in the end
 of the calculation when the result is
 displayed.
 NOTE:
 No available choice is most likely due
 to too high windload on the roof to
-match the design load of the systems in your database.
+match the design load of the sys-tems in your database.
 
 <!-- page 25 | id d_de4eb4773ff52a0c:p0025 | class text | status ok -->
 ROOF CALCULATOR USER MANUAL - CALCULATOR 25
@@ -620,14 +620,14 @@ from the database and the length is given
 according to insulation thickness etc.
 Choose fastener producer and type of
 fastener.
-The design load is taken from the database and the length is given according
+The design load is taken from the data-base and the length is given according
 to insulation thickness etc.
 Choose method, seam fixing in overlap
 or free field fixing.
 For free field fixing you choose between
 giving the distance between rows,
 distance between fasteners or a square
-fixing pattern, write in applicable measure in mm in the fill in field.
+fixing pattern, write in applicable mea-sure in mm in the fill in field.
 Free field fixing pattern can be used for
 electro bonding systems, bar systems or
 two layer bitumen systems.
@@ -643,7 +643,7 @@ membrane.
 membrane
 - Bonded roof membrane
 - Ballasted roof system
-For mechanically attached and bonded systems you can define the same
+For mechanically attached and bond-ed systems you can define the same
 membrane/bonding pattern for all
 zones, define each zone separately
 or use the Optimizer to optimize the
@@ -694,7 +694,7 @@ Insert values when done.
 OPTIMIZE - BONDED
 When using the function optimize
 - pattern per zone the software
-will, based on your choice of membrane, bonding type and substrate,
+will, based on your choice of mem-brane, bonding type and substrate,
 automatically calculate and use the
 optimal bonding pattern in each roof
 zone.
@@ -702,7 +702,7 @@ Insert values when done.
 NOTE:
 No available choice is most likely due
 to too high windload on the roof to
-match the design load of the systems in your database.
+match the design load of the sys-tems in your database.
 3.2.3
 BALLASTED MEMBRANE
 Choose membrane and ballast type
@@ -710,7 +710,7 @@ form the drop down lists.
 The drop down lists are based on the
 database.
 Insert values when done.
-If you choose to define different systems for different zones then you will
+If you choose to define different sys-tems for different zones then you will
 have to do this procedure for all roof
 zones.
 
@@ -718,7 +718,7 @@ zones.
 ROOF CALCULATOR USER MANUAL - CALCULATOR 29
 3.2.4.1
 FASTENER EFFECIENCY
-Press Reload – Eff%. The fastener efficiency in each zone will be displayed.
+Press Reload – Eff%. The fastener efficien-cy in each zone will be displayed.
 Values close to 50 % indicates that it is
 possible by choosing other fasteners/
 plates to increase the efficiency and
@@ -732,7 +732,7 @@ MECHANICALLY ATTACHED
 MEMBRANE ANALYZE TOOL
 When you define a specific zone the
 analyze tool will be activated.
-This tool analyze the fastener efficiency, i.e. how much of the total
+This tool analyze the fastener effi-ciency, i.e. how much of the total
 design capacity that is used based
 on possible fixing pattern due to the
 steel profile.
@@ -748,7 +748,7 @@ Choose between batten bars or spot
 fixing from the drop down list.
 3.4
 FIELD PULL OUT TEST
-If the quality of the substrate is unknown it is essential to perform field
+If the quality of the substrate is un-known it is essential to perform field
 pull out tests to find out the pull out
 value.
 Fill out the form and press Calculate.
@@ -776,7 +776,7 @@ out test will be used instead of the
 values stated in the database
 4
 RESULT
-The result and the report of a calculation is devided in five different sections
+The result and the report of a calcula-tion is devided in five different sections
 and each section can be adapted to fit
 the customer both when it comes to
 language and what is included in the
@@ -788,7 +788,7 @@ ROOF CALCULATOR USER MANUAL - CALCULATOR 33
 4.1
 RESULT WIND LOAD
 CALCULATION
-If you need to changes in the calculation before printing the report you
+If you need to changes in the calcu-lation before printing the report you
 can do so by;
 Change customer by pressing Edit
 Customer.
@@ -836,7 +836,7 @@ this view.
 INSTRUCTIONS
 The database of instructions can be
 used when creating PDF reports for
-wind load calculations. An instruction consists of a picture, title and
+wind load calculations. An instruc-tion consists of a picture, title and
 description of for example a roof
 detail that is helpful for the installer.
 Here you can select one or several

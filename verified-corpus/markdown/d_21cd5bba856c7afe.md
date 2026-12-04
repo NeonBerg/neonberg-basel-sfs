@@ -10,13 +10,13 @@ file_path: "FR Infos/2020/2020_004 Fastener for highly corrosive environments/ET
 file_paths: ["FR Infos/2020/2020_004 Fastener for highly corrosive environments/ETA-10_0198 DE 2019.pdf"]
 category: D07
 pages: 76
-extractor: "neonberg-pdf-engine 0.1.0"
+extractor: "neonberg-pdf-engine 0.2.0"
 ---
 
 <!-- page 1 | id d_21cd5bba856c7afe:p0001 | class text | status ok -->
 Z57896.18 8.06.02-333/17
 # Europäische Technische Bewertung ETA-10/0198 vom 25. Januar 2019
-<!-- table d_21cd5bba856c7afe:p0001:t01 | status verified | method pdfplumber.lines -->
+<!-- table d_21cd5bba856c7afe:p0001:t01 | status unverified | method pdfplumber.lines -->
 **Allgemeiner Teil**
 
 |  | Technische Bewertungsstelle, die |
@@ -46,6 +46,7 @@ Deutsches Institut für Bautechnik
 Handelsname des Bauprodukts SX, SLG, SL, TDA, TDB, TDC, SD, SXW, SW, CDM
 Befestigungsschrauben für Bauteile und Bleche aus
 Metall
+Hersteller SFS intec AG
 Rosenbergsaustraße 10
 9435 Heerbrugg
 SCHWEIZ
@@ -77,7 +78,7 @@ Z57896.18 8.06.02-333/17
 Besonderer Teil
 1 Technische Beschreibung des Produkts
 Die Befestigungsschrauben sind selbstbohrende oder gewindefurchende Schraube aus
-austenitischen nichtrostendem Stahl oder aus Kohlenstoffstahl mit Korrosionsschutzbeschichtung (aufgeführt in Tabelle 1). Die Befestigungsschrauben sind in der Regel mit
+austenitischen nichtrostendem Stahl oder aus Kohlenstoffstahl mit Korrosionsschutz-beschichtung (aufgeführt in Tabelle 1). Die Befestigungsschrauben sind in der Regel mit
 Dichtscheiben komplettiert, bestehend aus Metall-Unterlegscheibe und EPDM-Dichtung.
 <!-- table d_21cd5bba856c7afe:p0003:t01 | status verified | method pdfplumber.lines -->
 **Tabelle 1 Befestigungsschrauben für Bauteile und Bleche aus Metall**
@@ -188,7 +189,7 @@ Nutzungsdauer können nicht als Garantie des Herstellers ausgelegt werden, sonde
 lediglich ein Hilfsmittel zur Auswahl der richtigen Produkte im Hinblick auf die erwartete
 wirtschaftlich angemessene Nutzungsdauer des Bauwerks.
 3 Leistung des Produkts und Angabe der Methoden ihrer Bewertung
-<!-- table d_21cd5bba856c7afe:p0006:t01 | status verified | method pdfplumber.lines -->
+<!-- table d_21cd5bba856c7afe:p0006:t01 | status unverified | method pdfplumber.lines -->
 **3.1 Mechanische Festigkeit und Standsicherheit (BWR 1)**
 
 | Wesentliches Merkmal | Leistung |
@@ -198,7 +199,7 @@ wirtschaftlich angemessene Nutzungsdauer des Bauwerks.
 | Bemessungsbeanspruchbarkeit bei Kombination aus Zug- und Querkräften (Interaktion) | siehe Anhänge zu dieser ETA |
 | Überprüfung der Verformungskapazität im Fall von temperaturbedingten Zwängungskräften | Keine Leistungsbewertung |
 | Dauerhaftigkeit | Keine Leistungsbewertung |
-<!-- table d_21cd5bba856c7afe:p0006:t02 | status verified | method pdfplumber.lines -->
+<!-- table d_21cd5bba856c7afe:p0006:t02 | status unverified | method pdfplumber.lines -->
 **3.2 Brandschutz (BWR 2)**
 
 | Wesentliches Merkmal | Leistung |

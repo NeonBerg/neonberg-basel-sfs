@@ -10,7 +10,7 @@ file_path: "FR Infos/2019/2019_004 isoweld Generator Replacement Concept/2019_01
 file_paths: ["FR Infos/2019/2019_004 isoweld Generator Replacement Concept/2019_01_10_isoweld3000.pdf"]
 category: D07
 pages: 13
-extractor: "neonberg-pdf-engine 0.1.0"
+extractor: "neonberg-pdf-engine 0.2.0"
 ---
 
 <!-- page 1 | id d_a2ae3ded05a65d5a:p0001 | class text | status ok -->

@@ -10,7 +10,7 @@ file_path: "FR Infos/2017/2017_014_Technical data sheets/SFS_Pullout values ETA 
 file_paths: ["FR Infos/2017/2017_014_Technical data sheets/SFS_Pullout values ETA 2017.pdf"]
 category: D07
 pages: 1
-extractor: "neonberg-pdf-engine 0.1.0"
+extractor: "neonberg-pdf-engine 0.2.0"
 ---
 
 <!-- page 1 | id d_3986beede270ff1f:p0001 | class text | status ok -->

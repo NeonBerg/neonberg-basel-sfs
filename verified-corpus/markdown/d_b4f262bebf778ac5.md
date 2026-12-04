@@ -10,7 +10,7 @@ file_path: "FR Infos/2020/2020_002 FM approval for RP48_R48 sleeves/FM_3060559_t
 file_paths: ["FR Infos/2020/2020_002 FM approval for RP48_R48 sleeves/FM_3060559_test_results with design values.pdf"]
 category: D07
 pages: 1
-extractor: "neonberg-pdf-engine 0.1.0"
+extractor: "neonberg-pdf-engine 0.2.0"
 ---
 
 <!-- page 1 | id d_b4f262bebf778ac5:p0001 | class text | status ok -->

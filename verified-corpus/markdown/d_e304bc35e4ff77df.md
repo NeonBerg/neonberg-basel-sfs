@@ -10,7 +10,7 @@ file_path: "FR Infos/2016/2016_018_IP50-B Peel Rivet setting tool/BA_IP50-B_2016
 file_paths: ["FR Infos/2016/2016_018_IP50-B Peel Rivet setting tool/BA_IP50-B_2016-10_sre_low.pdf"]
 category: D07
 pages: 200
-extractor: "neonberg-pdf-engine 0.1.0"
+extractor: "neonberg-pdf-engine 0.2.0"
 ---
 
 <!-- page 1 | printed 1 (candidate) | id d_e304bc35e4ff77df:p0001 | class text | status ok -->
@@ -73,11 +73,11 @@ Dokumentationsverantwortlicher:
 Produkt-Entwicklung
 Vorspann
 Zweck des Dokuments
-Das Dokument richtet sich an Baufachkräfte für den Dachbereich. Es soll den Fachmann im sicheren und effizienten Arbeiten mit den Geräten instruieren (siehe Kapitel
+Das Dokument richtet sich an Baufachkräfte für den Dachbereich. Es soll den Fach-mann im sicheren und effizienten Arbeiten mit den Geräten instruieren (siehe Kapitel
 “Sicherheitshinweise“).
 Aufbau der Dokumentation
 Die Dokumentation beschreibt sämtliche Lebensphasen des Gerätes von Transport,
-Installation, Betrieb, Wartung bis zur Entsorgung. Integraler Bestandteil der Dokumentation ist auch die separate Betriebsanleitung für die Akkumaschine von FEIN.
+Installation, Betrieb, Wartung bis zur Entsorgung. Integraler Bestandteil der Dokumen-tation ist auch die separate Betriebsanleitung für die Akkumaschine von FEIN.
 Das vorliegende Handbuch wurde unter Berücksichtigung der EG-Richtlinie Maschinen
 42/2006, Anhang 1, Nummer 1.7.4 “Betriebsanleitung” verfasst.
 Die Originalbetriebsanleitung wurde in deutscher Sprache verfasst.
@@ -96,11 +96,11 @@ WARNUNG!
 VORSICHT!
 Dieses Symbol markiert Gefahrenhinweise, die im Umgang mit elektrischen
 Einrichtungen zu befolgen sind.
-Dieses Symbol markiert Hinweise, die auf mechanische Gefahren wie Schnittund Quetschverletzungen aufmerksam machen.
-Dieses Symbol signalisiert Gefahren, die beim Arbeiten auf Dächern zu befolgen sind.
+Dieses Symbol markiert Hinweise, die auf mechanische Gefahren wie Schnitt-und Quetschverletzungen aufmerksam machen.
+Dieses Symbol signalisiert Gefahren, die beim Arbeiten auf Dächern zu befol-gen sind.
 Dieses Symbol macht auf das Tragen der persönlichen Schutzausrüstung
-aufmerksam. Zur Schutzausrüstung gehören immer: Schutzbrille, Arbeitshandschuhe, Sicherheitsschuhe, eng anliegende Arbeitskleider sowie Gurt und
-Sicherheitsseil. In jedem Fall die innerbetrieblichen Vorschriften zur Unfallverhütung beachten.
+aufmerksam. Zur Schutzausrüstung gehören immer: Schutzbrille, Arbeitshand-schuhe, Sicherheitsschuhe, eng anliegende Arbeitskleider sowie Gurt und
+Sicherheitsseil. In jedem Fall die innerbetrieblichen Vorschriften zur Unfallver-hütung beachten.
 Dieses Symbol warnt vor dem Laden eines beschädigten Akku‘s.
 Unbedingt Anweisungen in Originaldokumenten von FEIN befolgen.
 Dieses Symbol macht auf die Gefahr aufmerksam, die entsteht wenn der Akku
@@ -123,9 +123,9 @@ Sicherheitshinweise
 <!-- table d_e304bc35e4ff77df:p0006:t01 | status unverified | method pdfplumber.lines -->
 **Leistungsschild**
 
-| IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg | IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg | IP50-B |  |
+| IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. | IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. | IP50-B |  |
 |---|---|---|---|
-| IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg | 580 min. CH-9435 Heerbrugg | IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg | IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg |
+| IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. | CH-9435 Heerbrugg   580 min. | IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. | IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. |
 1 Maschinen-Typ
 2 Baujahr
 3 Serien Nr.
@@ -138,7 +138,7 @@ Bedeutung der allgemeinen Sicherheitshinweise
 Die allgemeinen Sicherheitshinweise in diesem Kapitel informieren über mögliche
 Restgefahren, die trotz bestimmungsgemässer Verwendung des Geräts permanent
 vorhanden sind, oder unerwartet auftreten können.
-Zur Vermeidung von Personen-, Sach- und Umweltschäden sind die Sicherheitshinweise von allen am Gerät tätigen Personen zwingend einzuhalten. Für diese
+Zur Vermeidung von Personen-, Sach- und Umweltschäden sind die Sicherheits-hinweise von allen am Gerät tätigen Personen zwingend einzuhalten. Für diese
 Personen ist deshalb das Lesen, Verstehen und Befolgen dieses Kapitels Pflicht.
 Bedeutung der speziellen Sicherheitshinweise
 Für bestimmte Situationen geltende Sicherheitshinweise sind an der betreffenden
@@ -269,7 +269,7 @@ Setzen Sie den Akku nicht dem Feuer aus. Schützen Sie den Akku vor Hitze.
 Z.B. vor dauernder Sonneneinstrahlung.
 Betrieb des Setzgerätes
 1 2 3.1 3.2
-<!-- table d_e304bc35e4ff77df:p0010:t01 | status verified | method pdfplumber.lines -->
+<!-- table d_e304bc35e4ff77df:p0010:t01 | status unverified | method pdfplumber.lines -->
 |  |  |  |
 |---|---|---|
 | R | R | R |
@@ -294,7 +294,7 @@ Arbeitshub: 50 mm
 Ziehgeschwindigkeit: 0,7 s / Hub
 Die Lärmentwicklung (Schalldruckpegel) am Arbeitsplatz kann 85 dB überschreiten; in
 dem Fall sind Schall- und Gehörschutzmassnahmen für den Bedienenden erforderlich.
-☞ Weitere Informationen und Warnhinweise siehe OriginalBetriebsanleitung von FEIN.
+☞ Weitere Informationen und Warnhinweise siehe Original-Betriebsanleitung von FEIN.
 Standard Lieferumfang
 1 Setzgerät komplett 18V
 1 Vorsatz IP50-B-BASIC 1483660
@@ -370,7 +370,7 @@ wie z.B. Futterbacken, Akku etc.
 (auch bei Transportschäden) anerkannt werden. Durch Ausführung von
 Gewährleistungen wird die Verjährung nicht automatisch verlängert.
 5. Sollten Sie die Gewährleistung einmal in Anspruch nehmen, so senden Sie bitte
-den Originalkaufbeleg, zusammen mit dem Gerät an eine unserer SFSVerkaufsstellen. Diese finden Sie unter www.sfsintec.biz.
+den Originalkaufbeleg, zusammen mit dem Gerät an eine unserer SFS-Verkaufsstellen. Diese finden Sie unter www.sfsintec.biz.
 6. Durch die von uns übernommenen Gewährleistungs-Verpflichtungen werden,
 soweit dies gesetzlich zulässig ist, alle weitergehenden Ansprüche des Käufers -
 insbesondere das Recht auf Wandelung, Minderung oder Geltendmachung von
@@ -416,7 +416,7 @@ Rosenbergsaustr. 10
 CH-9435 Heerbrugg
 Angewendete harmonisierte Normen:
 ISO 12100-1, ISO 12100-2, EN 60204-1, EN 61000-6-2, EN 61000-6-3, EN 61000-6-4
-Bei Veränderung des Gerätes verliert diese Erklärung ihre Gültigkeit und die Gewährleistung.
+Bei Veränderung des Gerätes verliert diese Erklärung ihre Gültigkeit und die Gewähr-leistung.
 Änderungen vorbehalten!
 Leiter Qualitätsmanagement,
 Umwelt und Sicherheit
@@ -467,10 +467,10 @@ Responsible for documentation:
 Product development
 Preface
 Purpose of the document
-This document is written for skilled building operatives working in the roofs. It is intended to instruct skilled operatives in how to work safely and efficiently with the tools
+This document is written for skilled building operatives working in the roofs. It is in-tended to instruct skilled operatives in how to work safely and efficiently with the tools
 (see the section on “Safety instructions”).
 Structure of the documentation
-The documentation describes all the phases in the life of the tool from transport, installation, operation, maintenance and servicing up to disposal. The separate operating
+The documentation describes all the phases in the life of the tool from transport, instal-lation, operation, maintenance and servicing up to disposal. The separate operating
 instructions for the cordless screwgun and its charger also form an integral part of the
 documentation.
 This manual was drawn up taking into account the provisions of the EU Machinery
@@ -502,10 +502,10 @@ be observed.
 This symbol warns about charging a damaged rechargeable battery.
 It is imperative you follow the instructions in the original documents from
 FEIN.
-This symbol highlights the hazard that arises if the rechargeable battery is subjected to naked flames or other sources of heat, e.g. sunlight. It is imperative
+This symbol highlights the hazard that arises if the rechargeable battery is sub-jected to naked flames or other sources of heat, e.g. sunlight. It is imperative
 you follow the instructions in the original documents from FEIN.
 The operating instructions must be read and understood before setting up or
-using the tool. The instructions must be observed. Ask the responsible department if the operating instructions are missing or if you do not understand
+using the tool. The instructions must be observed. Ask the responsible de-partment if the operating instructions are missing or if you do not understand
 sections of the operating instructions.
 Keep this document safe
 The operating instructions are part of the product and must be kept with the
@@ -519,9 +519,9 @@ Safety instructions
 <!-- table d_e304bc35e4ff77df:p0020:t01 | status unverified | method pdfplumber.lines -->
 **Rating plate**
 
-| IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg | IP50-B | IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg |  |
+| IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. | IP50-B | IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. |  |
 |---|---|---|---|
-| IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg | IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg | . erbrugg | IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg |
+| IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. | IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. | erbrugg  . | IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. |
 1 Machine model
 2 Year of manufacture
 3 Serial no.
@@ -661,7 +661,7 @@ We recommend always working with full speed and low contact pressure.
 Do not subject the rechargeable battery to naked flames. Protect the
 rechargeable battery against heat. E.g. continuous exposure to sunlight.
 1 2 3.1 3.2
-<!-- table d_e304bc35e4ff77df:p0024:t01 | status verified | method pdfplumber.lines -->
+<!-- table d_e304bc35e4ff77df:p0024:t01 | status unverified | method pdfplumber.lines -->
 |  |  |  |
 |---|---|---|
 | R | R | R |
@@ -726,6 +726,7 @@ Maintenance, service
 Cut injury hazard
 There is a risk of cuts and crushing on using the setting tool. Carry out
 disassembly carefully and wear personal protective equipment.
+Is only allowed to be
 <!-- table d_e304bc35e4ff77df:p0026:t01 | status unverified | method pdfplumber.lines -->
 | Is only allowed to b opened by the SFS | Is only allowed to b opened by the SFS | Is only allowed to b opened by the SFS | Is only allowed to b opened by the SFS | e |
 |---|---|---|---|---|
@@ -862,7 +863,7 @@ La documentation s’adresse aux spécialistes de la construction de toits. Elle
 instruire le professionnel dans l’utilisation des appareils pour lui permettre de travailler
 de manière sûre et efficace (voir le chapitre «Consignes de sécurité»).
 Structure de la documentation
-La documentation décrit toutes les phases de vie de l’appareil, du transport à l’élimination en passant par l’installation, le fonctionnement et la maintenance. Les instructions
+La documentation décrit toutes les phases de vie de l’appareil, du transport à l’élimina-tion en passant par l’installation, le fonctionnement et la maintenance. Les instructions
 de service séparées pour la visseuse sans fil et son chargeur font partie intégrante de
 la documentation.
 Ce manuel a été rédigé en respectant la directive CE sur les machines 42/2006,
@@ -893,11 +894,11 @@ de protection, de gants de travail, de chaussures de sécurité, de vêtements
 collants ainsi que d‘une sangle et d‘une corde de sécurité. Toujours respecter
 les prescriptions de l‘entreprise sur la prévention des accidents.
 Ce symbole avertit de ne pas charger un accu endommagé.
-Suivre impérativement les instructions données dans la documentation originale FEIN.
+Suivre impérativement les instructions données dans la documentation origi-nale FEIN.
 Ce symbole signale le risque provoqué par un accu exposé au feu ou à toute
 autre source de chaleur telle que les rayons du soleil. Suivre impérativement
 les instructions données dans la documentation originale FEIN.
-Les instructions de service doivent avoir été lues et comprises avant de monter ou d'utiliser l'appareil. Les instructions doivent être suivies. Signaler à son
+Les instructions de service doivent avoir été lues et comprises avant de mon-ter ou d'utiliser l'appareil. Les instructions doivent être suivies. Signaler à son
 supérieur hiérarchique que les instructions de service manquent ou si l'on n'a
 pas compris des passages.
 Conservation
@@ -914,9 +915,9 @@ Consignes de sécurité
 <!-- table d_e304bc35e4ff77df:p0034:t01 | status unverified | method pdfplumber.lines -->
 **Plaque de puissance**
 
-| IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg | IP50-B | IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg |  |
+| IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. | IP50-B | IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. |  |
 |---|---|---|---|
-| IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg | IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg | . erbrugg | IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg |
+| IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. | IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. | erbrugg  . | IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. |
 1 Type de machine
 2 Année de construction
 3 N° de série
@@ -935,9 +936,9 @@ environnemental. La lecture, la compréhension et le respect de ce chapitre sont
 donc obligatoires pour ces personnes.
 Signification des consignes de sécurité spéciales
 Les consignes de sécurité relatives à des situations déterminées sont données à
-l’endroit concerné des instructions de service. Ces consignes doivent être impérativement respectées pour éviter tout dommage corporel, matériel et environnemental.
+l’endroit concerné des instructions de service. Ces consignes doivent être impérative-ment respectées pour éviter tout dommage corporel, matériel et environnemental.
 Prescriptions légales
-Les prescriptions légales de prévention des accidents et de protection de l’environnement en vigueur dans le pays et sur le site d’utilisation de l’appareil doivent être
+Les prescriptions légales de prévention des accidents et de protection de l’environne-ment en vigueur dans le pays et sur le site d’utilisation de l’appareil doivent être
 respectées en plus de celles données dans ces instructions de service. Les règles
 reconnues de sécurité et de travail correct doivent également être respectées.
 Conséquences de la non-observation des consignes de sécurité
@@ -1062,7 +1063,7 @@ et une faible pression d’application.
 Ne pas exposer l‘accu au feu. Protéger l‘accu contre la chaleur, par ex.
 contre l‘ensoleillement.
 1 2 3.1 3.2
-<!-- table d_e304bc35e4ff77df:p0038:t01 | status verified | method pdfplumber.lines -->
+<!-- table d_e304bc35e4ff77df:p0038:t01 | status unverified | method pdfplumber.lines -->
 |  |  |  |
 |---|---|---|
 | R | R | R |
@@ -1137,6 +1138,8 @@ Blessures par coupure
 Le maniement de l’appareil de pose peut occasionner des blessures par
 coupure ou écrasement. Procéder avec précaution au démontage et porter
 un équipement de protection.
+Peut seulement être
+ouvert par le service
 Liste de pièces de rechange
 N° Nom Quantité Pos.
 896 856 Douille en acier 1 1
@@ -1172,7 +1175,7 @@ l’appareil à un de nos points de vente SFS. Vous trouverez ces derniers sur l
 www.sfsintec.biz.
 6. Les obligations de garantie dont nous nous acquittons excluent dans la mesure où
 la loi le permet toutes autres revendications de l’acheteur, notamment le droit à la
-rédhibition, à une réduction du prix de vente ou la revendication de dommagesintérêts.
+rédhibition, à une réduction du prix de vente ou la revendication de dommages-intérêts.
 7. L’acheteur a droit, au choix, à la réduction du prix de vente ou à l’annulation de la
 vente (résiliation du contrat de vente) si nous ne parvenons pas à éliminer les
 défauts dans un délai convenable.
@@ -1270,7 +1273,7 @@ Il presente documento è destinato agli specialisti della costruzione nel settor
 copertura di tetti. Serve a formare gli specialisti per un utilizzo sicuro ed efficiente degli
 apparecchi (vedi il capitolo «Indicazioni di sicurezza»).
 Struttura della documentazione
-La documentazione descrive tutte le fasi di vita dell’apparecchio (trasporto, installazione, funzionamento, manutenzione e smaltimento). Le istruzioni per l’uso separate
+La documentazione descrive tutte le fasi di vita dell’apparecchio (trasporto, installa-zione, funzionamento, manutenzione e smaltimento). Le istruzioni per l’uso separate
 dell’avvitatrice elettrica sono parte integrante della presente documentazione.
 Il presente manuale è stato redatto conformemente alla Direttiva macchine CE 42/2006
 allegato 1 numero 1.7.4 «Istruzioni per l’uso».
@@ -1287,7 +1290,7 @@ Indica una situazione probabilmente pericolosa che, se non evitata, può causare
 moderate ferite irreversibili.
 PERICOLO!
 Simboli utilizzati
-Il simbolo segnala le indicazioni di sicurezza da rispettare in presenza di installazioni elettriche.
+Il simbolo segnala le indicazioni di sicurezza da rispettare in presenza di instal-lazioni elettriche.
 Il simbolo segnala il rischio di ferite da taglio o da schiacciamento in presenza
 di parti meccaniche.
 IIl simbolo segnala i pericoli da considerare quando si lavora sui tetti.
@@ -1295,16 +1298,16 @@ Il simbolo vieta di caricare una batteria danneggiata.
 Attenersi scrupolosamente alle indicazioni contenute nella documentazione
 originale della ditta FEIN.
 Il simbolo mette in guardia dai pericoli nei quali si può incorrere esponendo la
-batteria al fuoco o ad altre fonti di calore, ad esempio la radiazione solare diretta. Attenersi scrupolosamente alle indicazioni contenute nella documentazione
+batteria al fuoco o ad altre fonti di calore, ad esempio la radiazione solare diret-ta. Attenersi scrupolosamente alle indicazioni contenute nella documentazione
 originale della ditta FEIN.
-Il simbolo ricorda di indossare i dispositivi personali di sicurezza (occhiali di protezione, guanti, scarpe di sicurezza, indumenti di lavoro aderenti al corpo, cintura e fune di sicurezza). Rispettare in ogni caso le istruzioni interne all'azienda
+Il simbolo ricorda di indossare i dispositivi personali di sicurezza (occhiali di pro-tezione, guanti, scarpe di sicurezza, indumenti di lavoro aderenti al corpo, cin-tura e fune di sicurezza). Rispettare in ogni caso le istruzioni interne all'azienda
 per la prevenzione degli infortuni.
 Le istruzioni per l'uso devono essere lette e comprese prima dell'installazione
-o dell'utilizzo dell'apparecchio. Le istruzioni devono essere rispettate. Informarsi presso il superiore se mancano le istruzioni per l'uso o se dei paragrafi non
+o dell'utilizzo dell'apparecchio. Le istruzioni devono essere rispettate. Informar-si presso il superiore se mancano le istruzioni per l'uso o se dei paragrafi non
 fossero chiari.
 Conservazione
 Le istruzioni per l'uso sono parte integrante della fornitura e devono sempre
-essere conservate assieme all'apparecchio. L'utilizzatore deve poterle consultare in qualsiasi momento.
+essere conservate assieme all'apparecchio. L'utilizzatore deve poterle consul-tare in qualsiasi momento.
 Documenti supplementari
 - Istruzioni per l'uso originali dell'avvitatore elettrico FEIN.
 
@@ -1314,9 +1317,9 @@ Indicazioni di sicurezza
 <!-- table d_e304bc35e4ff77df:p0048:t01 | status unverified | method pdfplumber.lines -->
 **Targa dei dati**
 
-| IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg | IP50-B | IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg |  |
+| IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. | IP50-B | IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. |  |
 |---|---|---|---|
-| IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg | IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg | . erbrugg | IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg |
+| IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. | IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. | erbrugg  . | IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. |
 1 Tipo di macchina
 2 Anno di fabbricazione
 3 Numero di serie
@@ -1379,14 +1382,14 @@ ambienti umidi o bagnati. Garantire un’ottima illuminazione. Non utilizzare gl
 apparecchi elettrici nelle vicinanze di liquidi o gas infiammabili.
 - Mantenere fuori portata dei bambini. Terzi non autorizzati non possono in
 nessun caso toccare la macchina o i cavi.
-- Indossare in ogni caso i dispositivi di sicurezza adeguati (occhiali protettivi, guanti di lavoro, scarpe di sicurezza e indumenti di lavoro aderenti al
+- Indossare in ogni caso i dispositivi di sicurezza adeguati (occhiali protetti-vi, guanti di lavoro, scarpe di sicurezza e indumenti di lavoro aderenti al
 corpo).
-- Posare in modo adeguato i cavi elettrici. Evitare di fare inciampare e verificare che i cavi non si sfreghino. Verificare periodicamente se i cavi sono
+- Posare in modo adeguato i cavi elettrici. Evitare di fare inciampare e veri-ficare che i cavi non si sfreghino. Verificare periodicamente se i cavi sono
 danneggiati.
 - Togliere in ogni caso la spina durante le pause e i lavori di manutenzione. Non
 lasciare incustodito l’apparecchio.
-- All’aria aperta può essere utilizzata unicamente la prolunga omologata e prevista a tale scopo.
-- Verificare periodicamente se l’apparecchio è danneggiato e se funziona correttamente. Utilizzare solo apparecchi in perfette condizioni di funzionamento.
+- All’aria aperta può essere utilizzata unicamente la prolunga omologata e previ-sta a tale scopo.
+- Verificare periodicamente se l’apparecchio è danneggiato e se funziona corret-tamente. Utilizzare solo apparecchi in perfette condizioni di funzionamento.
 - La caduta dell’apparecchio, anche nella sua borsa da trasporto, può provocare
 gravi ferite alle persone. Garantire quindi il trasporto sicuro.
 - Le riparazioni possono essere effettuate unicamente da elettricisti.
@@ -1457,7 +1460,7 @@ su sinistrorso = L (3.1).
 Non esporre la batteria al fuoco.Proteggere la batteria dal calore, ad es.
 dall'esposizione prolungata ai raggi del sole.
 PERICOLO!
-<!-- table d_e304bc35e4ff77df:p0052:t01 | status verified | method pdfplumber.lines -->
+<!-- table d_e304bc35e4ff77df:p0052:t01 | status unverified | method pdfplumber.lines -->
 |  |  |  |
 |---|---|---|
 | R |  | R |
@@ -1686,13 +1689,13 @@ Este símbolo señaliza posibles peligros al trabajar en tejados.
 Este símbolo advierte de la carga de una batería dañada.
 Es imprescindible el cumplimiento de las instrucciones en los expedientes
 originales de FEIN.
-Este símbolo llama la atención sobre el riesgo que existirá si se expone a la batería al fuego o a otras fuentes de calor, p. ej. irradiación solar. Es imprescindible
+Este símbolo llama la atención sobre el riesgo que existirá si se expone a la ba-tería al fuego o a otras fuentes de calor, p. ej. irradiación solar. Es imprescindible
 el cumplimiento de las instrucciones en los expedientes originales de FEIN.
 Este símbolo llama la atención sobre la necesidad de llevar el equipo de
-protección personal. El equipo de protección incluye siempre: gafas de protección, guantes de trabajo, calzado de seguridad, ropa de trabajo ajustada,
+protección personal. El equipo de protección incluye siempre: gafas de pro-tección, guantes de trabajo, calzado de seguridad, ropa de trabajo ajustada,
 así como cinturón y cable de seguridad. En todo caso deberán observarse las
 especificaciones empresariales referentes a la prevención de accidentes.
-Antes de la instalación y del manejo del equipo se deberá haber leído y entendido el manual de instrucciones. Se deberán obedecer las instrucciones. Consultar a los superiores si falta el manual de instrucciones, o si no se entienden
+Antes de la instalación y del manejo del equipo se deberá haber leído y enten-dido el manual de instrucciones. Se deberán obedecer las instrucciones. Con-sultar a los superiores si falta el manual de instrucciones, o si no se entienden
 pasajes del mismo.
 Almacenamiento
 El manual de instrucciones es componente integral de la entrega y siempre
@@ -1707,9 +1710,9 @@ Instrucciones de seguridad
 <!-- table d_e304bc35e4ff77df:p0062:t01 | status unverified | method pdfplumber.lines -->
 **Placa de características**
 
-| IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg | IP50-B | IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg |  |
+| IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. | IP50-B | IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. |  |
 |---|---|---|---|
-| IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg | IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg | . erbrugg | IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg |
+| IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. | IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. | erbrugg  . | IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. |
 1 Tipo de máquina
 2 Año de fabricación
 3 Nº de serie
@@ -1719,26 +1722,26 @@ Instrucciones de seguridad
 4
 3
 Significado de las instrucciones generales de seguridad
-Las instrucciones generales de seguridad de este capítulo informan sobre posibles peligros residuales que están presentes de forma permanente o que pueden aparecer de
+Las instrucciones generales de seguridad de este capítulo informan sobre posibles peli-gros residuales que están presentes de forma permanente o que pueden aparecer de
 forma inesperada a pesar de un uso debido del aparato.
 Para evitar cualquier tipo de daños personales, materiales y medioambientales, toda
 persona que trabaje en el equipo deberá obedecer obligatoriamente las instrucciones
-de seguridad. Por lo tanto, para estas personas será obligatorio leer, entender y obedecer este capítulo.
+de seguridad. Por lo tanto, para estas personas será obligatorio leer, entender y obede-cer este capítulo.
 Significado de las instrucciones especiales de seguridad
 Las instrucciones de seguridad válidas para determinadas situaciones se encuentran
-especificadas en el lugar correspondiente del manual de instrucciones. Para la prevención de daños personales, materiales y medioambientales, se deberán obedecer obligatoriamente estas instrucciones.
+especificadas en el lugar correspondiente del manual de instrucciones. Para la preven-ción de daños personales, materiales y medioambientales, se deberán obedecer obliga-toriamente estas instrucciones.
 Disposiciones legales
 Además de las instrucciones de seguridad de este manual de instrucciones, deberán
 cumplirse las disposiciones legales para la prevención de accidentes y la protección del
-medio ambiente vigentes en el país de utilización y el emplazamiento. Asimismo, deberán obedecerse las reglas técnicas reconocidas para un trabajo seguro y profesional.
+medio ambiente vigentes en el país de utilización y el emplazamiento. Asimismo, debe-rán obedecerse las reglas técnicas reconocidas para un trabajo seguro y profesional.
 Consecuencias del incumplimiento de las instrucciones de seguridad
 El incumplimiento de las instrucciones de seguridad puede tener como consecuencia
 accidentes con daños personales, materiales y medioambientales graves. El fabricante
 no se responsabiliza de los daños derivados del incumplimiento de las instrucciones de
 seguridad.
 Uso previsto
-Según este manual de instrucciones, el uso previsto del equipo de instalación es la fijación de chapas de distribución de la carga en combinación con el remache ciego tipo
-flor TPR-L en bases críticas. Como por ejemplo, en chapas de aluminio, placas de hormigón delgadas, placas de fibrocemento, así como placas de madera y de plástico.
+Según este manual de instrucciones, el uso previsto del equipo de instalación es la fija-ción de chapas de distribución de la carga en combinación con el remache ciego tipo
+flor TPR-L en bases críticas. Como por ejemplo, en chapas de aluminio, placas de hor-migón delgadas, placas de fibrocemento, así como placas de madera y de plástico.
 1
 5
 
@@ -1773,10 +1776,10 @@ máquina ni el cable.
 - Durante el trabajo, utilice siempre el equipo de protección adecuado. El equipo
 de protección incluye siempre: gafas de protección, guantes de trabajo, calzado
 de seguridad así como ropa de trabajo ajustada.
-- Tienda el cable eléctrico de forma adecuada. Evite puntos donde se pueda tropezar y preste atención a que el cable no se gaste por el roce. Inspeccione el
+- Tienda el cable eléctrico de forma adecuada. Evite puntos donde se pueda tro-pezar y preste atención a que el cable no se gaste por el roce. Inspeccione el
 cable periódicamente con respecto a daños.
-- Durante los descansos y los trabajos de mantenimiento, siempre desconecte el equipo de la red eléctrica. No deje nunca el equipo sin vigilancia.
-- IEn el exterior, emplee únicamente unos cables de prolongación autorizados e identificados para ello.
+- Durante los descansos y los trabajos de mantenimiento, siempre desconecte el equi-po de la red eléctrica. No deje nunca el equipo sin vigilancia.
+- IEn el exterior, emplee únicamente unos cables de prolongación autorizados e identifi-cados para ello.
 - Compruebe el equipo periódicamente con respecto a daños o bien el funcionamiento
 correcto. Emplee únicamente equipos que funcionen perfectamente.
 - Un equipo que se cae, incluso al estar empacado en la bolsa de transporte, podrá
@@ -1850,7 +1853,7 @@ a la izquierda = L (3.1)
 No exponga a la batería al fuego. Proteja a la batería de calor. P. ej. de una
 irradiación solar permanente.
 ¡PELIGRO!
-<!-- table d_e304bc35e4ff77df:p0066:t01 | status verified | method pdfplumber.lines -->
+<!-- table d_e304bc35e4ff77df:p0066:t01 | status unverified | method pdfplumber.lines -->
 |  |  |  |
 |---|---|---|
 | R | R | R |
@@ -1860,7 +1863,7 @@ A B
 
 <!-- page 67 | printed 67 (candidate) | id d_e304bc35e4ff77df:p0067 | class text | status ok -->
 67
-El equipo de instalación por principio funcionará sin fallos. Si no obstante se presentaran fallos, por favor póngase en contacto con el servicio de asistencia para equipos de
+El equipo de instalación por principio funcionará sin fallos. Si no obstante se presenta-ran fallos, por favor póngase en contacto con el servicio de asistencia para equipos de
 SFS intec.
 Infórmese en www.sfsintec.biz
 Solución de problemas
@@ -1920,6 +1923,9 @@ Cortaduras
 Al manejar el equipo de instalación, existe el riesgo de cortaduras y
 aplastamientos. Realice el desmontaje con cuidado y lleve puesto equipo
 de protección.
+¡Únicamente deberá
+ser abierto en algún
+centro de servicio SFS
 <!-- table d_e304bc35e4ff77df:p0068:t01 | status unverified | method pdfplumber.lines -->
 | ¡Únicamente deber ser abierto en algú | ¡Únicamente deber ser abierto en algú | ¡Únicamente deber ser abierto en algú | ¡Únicamente deber ser abierto en algú | á n FS |
 |---|---|---|---|---|
@@ -2062,7 +2068,7 @@ Det skal instruere fagpersonen i sikkert og effektivt arbeid med maskinene
 (se kapittel “Sikkerhetsanvisninger“).
 Dokumentasjonens oppbygging
 Dokumentasjonen beskriver alle livsfasene for maskinen, fra transport, installasjon,
-drift, vedlikehold, ta maskinen ut av drift og fram til avhending. Den separate bruksanvisningen for den elektriske drivenheten er også en integrert del av denne FEIN
+drift, vedlikehold, ta maskinen ut av drift og fram til avhending. Den separate bruks-anvisningen for den elektriske drivenheten er også en integrert del av denne FEIN
 oppladbar elektrisk skruemaskin
 Denne håndboken er utarbeidet i samsvar med EUs Maskindirektiv 42/2006, tillegg 1,
 nummer 1.7.4 "Bruksanvisning".
@@ -2106,9 +2112,9 @@ Ekstra dokumenter
 Sikkerhetsanvisninger
 Merkeskilt
 <!-- table d_e304bc35e4ff77df:p0076:t01 | status unverified | method pdfplumber.lines -->
-| IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg | IP50-B | IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg |  |
+| IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. | IP50-B | IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. |  |
 |---|---|---|---|
-| IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg | IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg | . erbrugg | IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg |
+| IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. | IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. | erbrugg  . | IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. |
 1 Maskintype
 2 Produksjonsår
 3 Serienr.
@@ -2246,7 +2252,7 @@ Vi anbefaler å alltid arbeide med fullt turtall og lavt påpressingstrykk.
 Ikke utsett oppladbare batterier for brann. Beskytt oppladbare batterier mot
 varme, f.eks. fra solinnstråling.
 FARE!
-<!-- table d_e304bc35e4ff77df:p0080:t01 | status verified | method pdfplumber.lines -->
+<!-- table d_e304bc35e4ff77df:p0080:t01 | status unverified | method pdfplumber.lines -->
 |  |  |  |
 |---|---|---|
 | R | R | R |
@@ -2311,6 +2317,7 @@ Kuttskader
 Under håndtering av skrue-/boremaskinen kan det oppstå kutt- og
 klemskader. Demontering av adapteren må utføres forsiktig, bruk
 verneutstyr.
+Må kun åpnes av
 <!-- table d_e304bc35e4ff77df:p0082:t01 | status unverified | method pdfplumber.lines -->
 | Må kun åpnes a | Må kun åpnes a | Må kun åpnes a | Må kun åpnes a | Må kun åpnes a | v |
 |---|---|---|---|---|---|
@@ -2439,9 +2446,9 @@ Wprowadzenie
 Cel dokumentu
 Dokument jest skierowany do specjalistów budowlanych w dziedzinie konstrukcji
 dachów.
-Ma on instruować specjalistów pod kątem bezpiecznej i efektywnej pracy z urządzeniami (patrz rozdział „Wskazówki bezpieczeństwa”).
+Ma on instruować specjalistów pod kątem bezpiecznej i efektywnej pracy z urządzenia-mi (patrz rozdział „Wskazówki bezpieczeństwa”).
 Struktura dokumentacji
-Dokumentacja opisuje wszystkie etapy eksploatacji urządzenia począwszy od transportu, poprzez instalację, pracę, konserwację, aż do utylizacji. Integralną częścią dokumentacji jest również oddzielna instrukcja obsługi do wkrętarki elektrycznej.
+Dokumentacja opisuje wszystkie etapy eksploatacji urządzenia począwszy od transpor-tu, poprzez instalację, pracę, konserwację, aż do utylizacji. Integralną częścią dokumen-tacji jest również oddzielna instrukcja obsługi do wkrętarki elektrycznej.
 Niniejszy podręcznik opracowano z uwzględnieniem Dyrektywy maszynowej WE
 42/2006, załącznik 1, numer 1.7.4 „Instrukcja obsługi”.
 Oryginalna instrukcja obsługi została opracowana w języku niemieckim.
@@ -2467,12 +2474,12 @@ wykonywania prac na dachach.
 Nie wolno ładować uszkodzonych akumulatorów.
 Nie wolno zbliżać akumulatora do ognia. Ak umulatory należy chronić przed
 wysokimi temperaturami, np. przed stałym nasłonecznieniem.
-Symbol ten informuje o obowiązku noszenia osobistego wyposażenia ochronnego. Do wyposażenia ochronnego należą zawsze: okulary ochronne, rękawice
+Symbol ten informuje o obowiązku noszenia osobistego wyposażenia ochron-nego. Do wyposażenia ochronnego należą zawsze: okulary ochronne, rękawice
 robocze, obuwie ochronne, blisko przylegająca odzież robocza oraz pas i lina
-bezpieczeństwa. W każdym przypadku należy przestrzegać przepisów bezpieczeństwa i higieny pracy.
+bezpieczeństwa. W każdym przypadku należy przestrzegać przepisów bezpie-czeństwa i higieny pracy.
 Przed ustawieniem lub obsługą urządzenia należy przeczytać i zrozumieć
 instrukcję obsługi. Należy przestrzegać instrukcji. W przypadku braku instrukcji
-obsługi lub niezrozumienia poszczególnych fragmentów, należy zasięgnąć informacji u przełożonego.
+obsługi lub niezrozumienia poszczególnych fragmentów, należy zasięgnąć infor-macji u przełożonego.
 Przechowywanie
 Instrukcja obsługi jest częścią dostarczonego produktu i powinna być zawsze
 przechowywana z urządzeniem. Powinna być w każdej chwili dostępna dla
@@ -2486,9 +2493,9 @@ Wykorzystane symbole
 Wskazówki bezpieczeństwa
 Tabliczka znamionowa
 <!-- table d_e304bc35e4ff77df:p0090:t01 | status unverified | method pdfplumber.lines -->
-| IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg | IP50-B | IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg |  |
+| IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. | IP50-B | IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. |  |
 |---|---|---|---|
-| IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg | IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg | . erbrugg | IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg |
+| IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. | IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. | erbrugg  . | IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. |
 1 Typ maszyny
 2 Rok produkcji
 3 Nr seryjny
@@ -2637,7 +2644,7 @@ przeciwnym do ruchu wskazówek zegara = L  (3.1).
 Nie wolno zbliżać akumulatora do ognia. Ak umulatory należy chronić przed
 wysokimi temperaturami, np. przed stałym nasłonecznieniem.
 1 2 3.1 3.2
-<!-- table d_e304bc35e4ff77df:p0094:t01 | status verified | method pdfplumber.lines -->
+<!-- table d_e304bc35e4ff77df:p0094:t01 | status unverified | method pdfplumber.lines -->
 |  |  |  |
 |---|---|---|
 | R | R | R |
@@ -2661,7 +2668,7 @@ Prędkość obrotowa:	 580 obr./min.
 Skok roboczy:	 50 mm
 Prędkość wyciągania:	 0,7 s / skok
 Hałas (poziom ciśnienia akustycznego) w miejscu pracy może przekroczyć 85
-dB; osoby obsługujące powinny w każdym przypadku stosować środki tłumiące dźwięk i środki ochrony słuchu.
+dB; osoby obsługujące powinny w każdym przypadku stosować środki tłumią-ce dźwięk i środki ochrony słuchu.
 ☞ Dalsze wskazówki i ostrzeżenia – patrz oryginalna instrukcja obsługi dostarczana
 przez firmę FEIN.
 Standardowy zakres dostawy
@@ -2706,6 +2713,8 @@ Rany cięte
 Kontakt z wkrętarką może skutkować ranami ciętymi i obrażeniami na
 skutek zmiażdżenia. Demontaż powinien być wykonywany w ostrożny
 sposób i należy przy tym nosić wyposażenie ochronne.
+Obudowa może być
+otwierana wyłącznie
 <!-- table d_e304bc35e4ff77df:p0096:t01 | status unverified | method pdfplumber.lines -->
 | Obudowa może by | Obudowa może by | Obudowa może by | Obudowa może by | ć e |
 |---|---|---|---|---|
@@ -2746,7 +2755,7 @@ dowodu zakupu razem z urządzeniem do jednego z punktów sprzedaży firmy SFS.
 Można je znaleźć na stronie www.sfsintec.biz.
 6. 	Na skutek przejętych przez nas zobowiązań z tytułu gwarancji, o ile jest to
 dopuszczalne ustawowo, wyklucza się wszystkie wykraczające poza ten zakres
-roszczenia kupującego – w szczególności prawa do unieważnienia umowy kupnasprzedaży z powodu wad rzeczowych, obniżenia ceny lub dochodzenia roszczeń o
+roszczenia kupującego – w szczególności prawa do unieważnienia umowy kupna-sprzedaży z powodu wad rzeczowych, obniżenia ceny lub dochodzenia roszczeń o
 odszkodowanie.
 7. 	 Kupującemu przysługuje prawo, w zależności od wyboru, do obniżenia
 (zmniejszenia ceny zakupu) lub do unieważnienia umowy kupna-sprzedaży z
@@ -2782,13 +2791,13 @@ są zgodne ze wszystkimi podstawowymi wymogami następujących dyrektyw
 2006/42/WE Dyrektywa maszynowa WE
 2006/95/WE Dyrektywa niskonapięciowa WE
 2004/108/WE Dyrektywa kompatybilności elektromagnetycznej EMC
-Osoba upoważniona do przygotowania dokumentacji technicznej zgodnie z załącznikiem VII A Dyrektywy 2006/42/WE:
+Osoba upoważniona do przygotowania dokumentacji technicznej zgodnie z załączni-kiem VII A Dyrektywy 2006/42/WE:
 SFS intec AG
 Rosenbergsaustr. 10
 CH-9435 Heerbrugg
 Zastosowane zharmonizowane normy:
 ISO 12100-1, ISO 12100-2, EN 60204-1, EN 61000-6-2, EN 61000-6-3, EN 61000-6-4
-W przypadku modyfikacji urządzenia niniejsza deklaracja i gwarancja tracą swoją ważność.
+W przypadku modyfikacji urządzenia niniejsza deklaracja i gwarancja tracą swoją waż-ność.
 Zmiany zastrzeżone!
 Kierownik ds. zarządzania
 jakością,
@@ -2897,9 +2906,9 @@ Veiligheidsinstructies
 <!-- table d_e304bc35e4ff77df:p0104:t01 | status unverified | method pdfplumber.lines -->
 **Kenplaat**
 
-| IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg | IP50-B | IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg |  |
+| IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. | IP50-B | IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. |  |
 |---|---|---|---|
-| IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg | IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg | . erbrugg | IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg |
+| IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. | IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. | erbrugg  . | IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. |
 1 Machinetype
 2 Bouwjaar
 3 Serienr.
@@ -3047,7 +3056,7 @@ Wij adviseren om altijd met maximaal toerental en geringe aandrukkracht te werke
 Stel de accu niet bloot aan het vuur. Bescherm de accu tegen hitte. Bijv.
 tegen continue bezonning.
 GEVAAR!
-<!-- table d_e304bc35e4ff77df:p0108:t01 | status verified | method pdfplumber.lines -->
+<!-- table d_e304bc35e4ff77df:p0108:t01 | status unverified | method pdfplumber.lines -->
 |  |  |  |
 |---|---|---|
 | R | R | R |
@@ -3057,7 +3066,7 @@ A B
 
 <!-- page 109 | printed 109 (candidate) | id d_e304bc35e4ff77df:p0109 | class text | status ok -->
 109
-Het zetapparaat werk in principe storingsvrij. Mochten desondanks storingen optreden, neem dan contact op met de apparaatservice van SFS intec.
+Het zetapparaat werk in principe storingsvrij. Mochten desondanks storingen optre-den, neem dan contact op met de apparaatservice van SFS intec.
 Info op www.sfsintec.biz
 Verhelpen van storingen
 Technische gegevens
@@ -3187,7 +3196,7 @@ aan alle eisen van de volgende richtlijnen voldoet:
 2006/42/EG EG-Machinerichtlijn
 2006/95/EG EG-Laagspanningsrichtlijn
 2004/108/EG EG-EMC-richtlijn
-Gevolmachtigde persoon voor de samenstelling van de technische documentatie conform bijlage VII A van de Richtlijn 2006/42/EG:
+Gevolmachtigde persoon voor de samenstelling van de technische documentatie con-form bijlage VII A van de Richtlijn 2006/42/EG:
 SFS intec AG
 Rosenbergsaustr. 10
 CH-9435 Heerbrugg
@@ -3249,7 +3258,7 @@ Dokumentet henvender sig til faglærte bygningshåndværkere, der arbejder med t
 Formålet med dokumentet er at instruere fagmanden i en sikker og effektiv håndtering
 af apparaterne (se kapitlet “Sikkerhedsanvisninger“).
 Opbygningen af dokumentationen
-Dokumentationen beskriver alle skrueautomatens livsfaser lige fra transport over installation, anvendelse og vedligeholdelse til bortskaffelse. Den separate brugsvejledning til
+Dokumentationen beskriver alle skrueautomatens livsfaser lige fra transport over instal-lation, anvendelse og vedligeholdelse til bortskaffelse. Den separate brugsvejledning til
 den akku-skruemaskine er ligeledes en integreret del af dokumentationen.
 Denne håndbog er udarbejdet under hensyntagen til EF's maskindirektiv 42/2006, bilag
 1, nummer 1.7.5 “Brugsanvisning”.
@@ -3275,9 +3284,9 @@ farer som f.eks. risiko for at skære sig eller komme i klemme.
 Dette piktogram signalerer farer, der kan forekomme under arbejdet på tage.
 Dette piktogram advarer mod opladning af et beskadiget batteri.
 Overhold altid anvisningerne i de originale dokumenter fra FEIN.
-Dette piktogram gør opmærksom på den fare, der opstår, når batteriet udsættes for ild eller andre varmekilder, f.eks. direkte sollys. Overhold altid anvisningerne i de originale dokumenter fra FEIN.
+Dette piktogram gør opmærksom på den fare, der opstår, når batteriet udsæt-tes for ild eller andre varmekilder, f.eks. direkte sollys. Overhold altid anvisnin-gerne i de originale dokumenter fra FEIN.
 Dette piktogram gør opmærksom på nødvendigheden af at bruge personlige
-værnemidler. Til sikkerhedsudstyret hører altid: beskyttelsesbriller, arbejdshandsker, sikkerhedssko, tætsiddende arbejdstøj samt seler og sikkerhedsline.
+værnemidler. Til sikkerhedsudstyret hører altid: beskyttelsesbriller, arbejds-handsker, sikkerhedssko, tætsiddende arbejdstøj samt seler og sikkerhedsline.
 De gældende forskrifter til forebyggelse af ulykker internt på virksomheden
 skal under alle omstændigheder overholdes.
 Inden skrueautomaten stilles op eller betjenes, skal brugsanvisningen først
@@ -3295,9 +3304,9 @@ Sikkerhedsanvisninger
 <!-- table d_e304bc35e4ff77df:p0118:t01 | status unverified | method pdfplumber.lines -->
 **Typeskilt**
 
-| IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg | IP50-B | IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg |  |
+| IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. | IP50-B | IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. |  |
 |---|---|---|---|
-| IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg | IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg | . erbrugg | IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg |
+| IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. | IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. | erbrugg  . | IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. |
 1 Maskintype
 2 Byggeår
 3 Serie-nr.
@@ -3437,7 +3446,7 @@ Vi anbefaler altid at køre med fuld omdrejningstal og arbejde med et let tryk.
 Batteriet må ikke udsættes for ild. Beskyt batteriet mod kraftig varme. For
 eksempel mod konstant direkte sollys.
 1 2 3.1 3.2
-<!-- table d_e304bc35e4ff77df:p0122:t01 | status verified | method pdfplumber.lines -->
+<!-- table d_e304bc35e4ff77df:p0122:t01 | status unverified | method pdfplumber.lines -->
 |  |  |  |
 |---|---|---|
 | R | R | R |
@@ -3500,6 +3509,7 @@ Vedligeholdelse, Service
 Fare for snit-sår
 Ved brug af enheden er der risiko for snit- eller klemmeskader. Udfør
 afmonteringen forsigtigt, og bær beskyttelsesudstyr.
+Må kun åbnes af SFS
 <!-- table d_e304bc35e4ff77df:p0124:t01 | status unverified | method pdfplumber.lines -->
 | Må kun åbnes af SF serviceværksted! | Må kun åbnes af SF serviceværksted! | Må kun åbnes af SF serviceværksted! | Må kun åbnes af SF serviceværksted! | S |
 |---|---|---|---|---|
@@ -3523,7 +3533,7 @@ streng kvalitetskontrol.
 slutforbrugeren i løbet af 24 måneder fra salgsdato, og som beviseligt skyldes en
 materiale- eller produktionsfejl. forbeholder os retten til at udbedre defekte dele
 eller skifte dem ud med nye. Udskiftede dele er vores ejendom.
-3. Ukorrekt anvendelse eller behandling samt åbning af apparatet på et ikkeautoriseret værksted medfører, at garantien ophører. Ikke omfattet af garantien er:
+3. Ukorrekt anvendelse eller behandling samt åbning af apparatet på et ikke-autoriseret værksted medfører, at garantien ophører. Ikke omfattet af garantien er:
 skader på grund af indtrængende vand eller anden væske, afskårne og
 beskadigede kabler, motorskade samt mekaniske skader på grund af
 overbelastning. Også sliddele som f.eks. batteri, føringsbakke osv.
@@ -3682,9 +3692,9 @@ Veiligheidsinstructies
 <!-- table d_e304bc35e4ff77df:p0132:t01 | status unverified | method pdfplumber.lines -->
 **Kenplaat**
 
-| IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg | IP50-B | IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg |  |
+| IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. | IP50-B | IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. |  |
 |---|---|---|---|
-| IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg | IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg | . erbrugg | IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg |
+| IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. | IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. | erbrugg  . | IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. |
 1 Machinetype
 2 Bouwjaar
 3 Serienr.
@@ -3809,7 +3819,7 @@ Versnelling •• is af fabriek geblokkeerd!
 Draairichting omschakelen
 Met de draairichtingschakelaar A wordt geschakeld naar
 rechtsdraaiend R (hendel naar rechts plaatst = klinknagel trekken)
-<!-- table d_e304bc35e4ff77df:p0136:t01 | status verified | method pdfplumber.lines -->
+<!-- table d_e304bc35e4ff77df:p0136:t01 | status unverified | method pdfplumber.lines -->
 **of naar linksdraaiend L (hendel naar links geplaatst = klinknageldoorn uitstoten).**
 
 | R | R |
@@ -3836,7 +3846,7 @@ aandrukkracht te werken.
 Stel de accu niet bloot aan het vuur. Bescherm de accu tegen hitte. Bijv.
 tegen continue bezonning.
 A B
-<!-- table d_e304bc35e4ff77df:p0136:t02 | status verified | method pdfplumber.lines -->
+<!-- table d_e304bc35e4ff77df:p0136:t02 | status unverified | method pdfplumber.lines -->
 |  |  |
 |---|---|
 |  |  |
@@ -3845,7 +3855,7 @@ GEVAAR!
 
 <!-- page 137 | printed 137 (candidate) | id d_e304bc35e4ff77df:p0137 | class text | status ok -->
 137
-Het zetapparaat werk in principe storingsvrij. Mochten desondanks storingen optreden, neem dan contact op met de apparaatservice van SFS intec.
+Het zetapparaat werk in principe storingsvrij. Mochten desondanks storingen optre-den, neem dan contact op met de apparaatservice van SFS intec.
 Info op www.sfsintec.biz
 Verhelpen van storingen
 Technische gegevens
@@ -3900,6 +3910,7 @@ Onderhoud, service
 Snijwonden
 Bij de omgang met het zetapparaat kunnen snijwonden en kneuzingen
 ontstaan. Voer de demontage voorzichtig uit en draag veiligheidsuitrusting.
+Mag alleen door de SFS
 <!-- table d_e304bc35e4ff77df:p0138:t01 | status unverified | method pdfplumber.lines -->
 | Mag alleen door de SF servicewerkplaats geopend worden! | Mag alleen door de SF servicewerkplaats geopend worden! | Mag alleen door de SF servicewerkplaats geopend worden! | Mag alleen door de SF servicewerkplaats geopend worden! | Mag alleen door de SF servicewerkplaats geopend worden! | S |
 |---|---|---|---|---|---|
@@ -3974,7 +3985,7 @@ aan alle eisen van de volgende richtlijnen voldoet:
 2006/42/EG EG-Machinerichtlijn
 2006/95/EG EG-Laagspanningsrichtlijn
 2004/108/EG EG-EMC-richtlijn
-Gevolmachtigde persoon voor de samenstelling van de technische documentatie conform bijlage VII A van de Richtlijn 2006/42/EG:
+Gevolmachtigde persoon voor de samenstelling van de technische documentatie con-form bijlage VII A van de Richtlijn 2006/42/EG:
 SFS intec AG
 Rosenbergsaustr. 10
 CH-9435 Heerbrugg
@@ -4036,10 +4047,10 @@ www.sfsintec.biz
 Назначение документа
 Документ предназначен для специалистов-строителей в области крыш. Он
 должен
-инструктировать специалиста по безопасной и эффективной работе с оборудованием
+инструктировать специалиста по безопасной и эффективной работе с оборудо-ванием
 (см. главу “Безопасность“).
 Структура документации
-Документация описывает весь жизненный цикл устройства, начиная с транспортировки, до монтажа, эксплуатации, технического обслуживания, и заканчивая утилизацией.
+Документация описывает весь жизненный цикл устройства, начиная с транс-портировки, до монтажа, эксплуатации, технического обслуживания, и закан-чивая утилизацией.
 Неотъемлемой частью документации также является отдельное руководство
 по эксплуатации электровинтоверта.
 Настоящее руководство составлено с учетом директивы ЕС по машинам
@@ -4052,8 +4063,8 @@ www.sfsintec.biz
 145
 Обозначает опасную ситуацию. Если не предпринять меры предосторожности, может
 привести к смерти или тяжелейшим травмам.
-Обозначает, возможно, опасную ситуацию. Если не предпринять меры предосторожности, может привести к смерти или тяжелейшим травмам.
-Обозначает, возможно, опасную ситуацию. Если не предпринять меры предосторожности, может привести к легким или незначительным травмам.
+Обозначает, возможно, опасную ситуацию. Если не предпринять меры предосторожно-сти, может привести к смерти или тяжелейшим травмам.
+Обозначает, возможно, опасную ситуацию. Если не предпринять меры предосторожно-сти, может привести к легким или незначительным травмам.
 ОПАСНОСТЬ!
 ПРЕДУПРЕЖДЕНИЕ!
 ОСТОРОЖНО!
@@ -4099,9 +4110,9 @@ www.sfsintec.biz
 <!-- table d_e304bc35e4ff77df:p0146:t01 | status unverified | method pdfplumber.lines -->
 **Заводская табличка**
 
-| IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg | IP50-B | IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg |  |
+| IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. | IP50-B | IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. |  |
 |---|---|---|---|
-| IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg | IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg | . erbrugg | IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg |
+| IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. | IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. | erbrugg  . | IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. |
 1. Тип машины
 2. Год изготовления
 3. Серийный №
@@ -4165,17 +4176,17 @@ www.sfsintec.biz
 - Содержите свое рабочее место в чистоте. Отсутствие порядка на рабочем месте
 приводит к несчастным случаям.
 - Учитывайте влияние окружающей среды. Не оставляйте электроинструменты
-под дождем. Не используйте электроинструменты во влажном или сыром окружении. Обеспечивайте хорошее освещение. Не используйте электроинструменты вблизи горючих жидкостей или газов.
-- Держите в недоступном для детей месте. Посторонним лицам запрещается прикасаться к оборудованию или кабелю.
+под дождем. Не используйте электроинструменты во влажном или сыром окру-жении. Обеспечивайте хорошее освещение. Не используйте электроинструмен-ты вблизи горючих жидкостей или газов.
+- Держите в недоступном для детей месте. Посторонним лицам запрещается при-касаться к оборудованию или кабелю.
 - Во время работы всегда носить соответствующие средства индивидуальной
 защиты. К средствам индивидуальной защиты всегда относятся: защитные
 очки, защитные перчатки, защитная обувь, а также плотно прилегающая
 рабочая одежда.
-- Прокладывайте электрокабель надлежащим образом. Избегайте образования мест, о которые можно споткнуться, и следите за тем, чтобы кабель
+- Прокладывайте электрокабель надлежащим образом. Избегайте образо-вания мест, о которые можно споткнуться, и следите за тем, чтобы кабель
 не протирался. Регулярно проверяйте кабель на повреждения.
 - При перерывах в работе и при работах по техническому обслуживанию всегда
 вынимайте сетевой штекер. Не оставляйте устройство без надзора.
-- На открытом воздухе используйте только разрешенные для этого и маркированные удлинительные кабели.
+- На открытом воздухе используйте только разрешенные для этого и маркирован-ные удлинительные кабели.
 - Регулярно проверяйте инструмент на отсутствие повреждений и правильное
 функционирование. Используйте только безупречно работающие устройства.
 - Падающее устройство, даже уложенное в чехол, может тяжело травмировать
@@ -4252,7 +4263,7 @@ www.sfsintec.biz
 Не подвергайте аккумулятор воздействию огня. Беречь аккумулятор
 от жары. Например, от длительного воздействия солнечных лучей.
 1 2 3.1 3.2
-<!-- table d_e304bc35e4ff77df:p0150:t01 | status verified | method pdfplumber.lines -->
+<!-- table d_e304bc35e4ff77df:p0150:t01 | status unverified | method pdfplumber.lines -->
 |  |  |  |
 |---|---|---|
 | R | R | R |
@@ -4263,7 +4274,7 @@ A B
 
 <!-- page 151 | printed 151 (candidate) | id d_e304bc35e4ff77df:p0151 | class text | status ok -->
 151
-Монтажное устройство работает в основном безотказно. Если же будут все равно происходить сбои, свяжитесь, пожалуйста, с сервисным отделом компании SFS intec.
+Монтажное устройство работает в основном безотказно. Если же будут все равно про-исходить сбои, свяжитесь, пожалуйста, с сервисным отделом компании SFS intec.
 Информация на сайте www.sfsintec.biz
 Устранение неисправностей
 Технические характеристики
@@ -4329,6 +4340,7 @@ SFS intec. Информация на сайте www.sfsintec.biz
 При обращении с монтажным устройством возможны травмы от порезов и
 защемления. Демонтаж производить аккуратно и носить средства
 индивидуальной защиты.
+только SFS сервисной
 Ведомость запчастей
 Идентиф.№ Название Количество Поз.
 896 856 Стальная гильза 1 1
@@ -4370,7 +4382,7 @@ SFS intec. Информация на сайте www.sfsintec.biz
 предъявление претензий о возмещении ущерба, исключаются.
 7. Если в течение соразмерного периода времени нам не удается устранить возможно
 возникший дефект, то покупателю предоставляется право выбрать уценку
-(снижение цены купли-продажи) или отмену (аннулирование) договора куплипродажи.
+(снижение цены купли-продажи) или отмену (аннулирование) договора купли-продажи.
 Гарантии
 
 <!-- page 154 | printed 154 (candidate) | id d_e304bc35e4ff77df:p0154 | class text | status ok -->
@@ -4403,7 +4415,7 @@ CH-9435 Heerbrugg
 2006/42/ЕС директива ЕС по машинам
 2006/95/ЕС директива ЕС по низкому напряжению
 2004/108/ЕС директива ЕС по ЭМС
-Лицо, уполномоченное за составление технической документации, согласно приложению VII A директивы 2006/42/EG:
+Лицо, уполномоченное за составление технической документации, согласно приложе-нию VII A директивы 2006/42/EG:
 Даниель Гассер
 SFS intec AG
 Rosenbergsaustr. 10
@@ -4465,7 +4477,7 @@ Dokumentációfelelős:
 Termékfejlesztés
 Bevezető
 A dokumentum célja
-A dokumentum a tetőtérséggel foglalkozó építészeti szakemberekhez fordul. Tájékoztatja akarja a szakembert a készülékekkel való biztonságos és hatékony munkavégzésnél (lásd a “Biztonsági utasítások“ fejezetet).
+A dokumentum a tetőtérséggel foglalkozó építészeti szakemberekhez fordul. Tájékoz-tatja akarja a szakembert a készülékekkel való biztonságos és hatékony munkavégzés-nél (lásd a “Biztonsági utasítások“ fejezetet).
 A dokumentáció felépítése
 A dokumentáció leírja a készülék minden egyes állapotát a szállítástól kezdve, mint a
 beszerelés, üzemeltetés, karbantartás, egészen az ártalmatlanításig. A dokumentáció
@@ -4487,8 +4499,8 @@ VESZÉLY!
 FIGYELMEZTETÉS!
 VIGYÁZAT!
 Alkalmazott szimbólumok
-Ez a szimbólum veszélyutalásokat jelez, melyeket elektromos berendezésekkel történő bánásmódnál követni kell.
-Ez a szimbólum utalásokat jelez, melyek mechanikus veszélyekre mint vágásiés zúzódási sérülésekre figyelmeztet.
+Ez a szimbólum veszélyutalásokat jelez, melyeket elektromos berendezések-kel történő bánásmódnál követni kell.
+Ez a szimbólum utalásokat jelez, melyek mechanikus veszélyekre mint vágási-és zúzódási sérülésekre figyelmeztet.
 Ez a szimbólum veszélyeket jelez, melyek a tetőn való munkavégzés folyamán
 előfordulhatnak.
 Ez a szimbólum figyelmeztet egy megsérült akkumulátor feltöltése előtt.
@@ -4498,7 +4510,7 @@ az akkumulátor tűznek vagy más hőforrásnak van kitéve, pl. napsugárzásna
 FEIN eredeti dokumentumának az utasításait feltétlenül követni kell.
 Ez a szimbólum az egyéni védőfelszerelés hordására figyelmeztet. A
 védőfelszereléshez mindig: védőszemüveg, munkakesztyű, biztonsági lábbeli,
-szorosan testhez simuló munkaruházat, valamint öv és biztonsági kötél tartozik. Az üzemen belüli balesetvédelmi előírásokat minden esetre be kell tartani.
+szorosan testhez simuló munkaruházat, valamint öv és biztonsági kötél tarto-zik. Az üzemen belüli balesetvédelmi előírásokat minden esetre be kell tartani.
 A kezelési útmutatót a készülék felállítása vagy kezelése előtt kell elolvasni és
 meg kell érteni. Az utasításokat követni kell. Kérdezzék meg felettesüket, ha a
 kezelési útmutató hiányzik, vagy abban bizonyos részeket nem értenek.
@@ -4552,7 +4564,7 @@ semmibevételének következményeként jönnek létre, nem vállal a gyártó f
 Rendeltetésszerű alkalmazás
 A tűzőkészülék ennek a Kezelési útmutatónak megfelelően a teherelosztó tányér
 rögzítésére szolgál, kombinálva a TPR-L levonó-szegecsekkel kritikus aljzatokban. Így
-például alumíniumlapokba, vékony betonlapokba, szálascement lapokba, valamint faés műanyaglapokba.
+például alumíniumlapokba, vékony betonlapokba, szálascement lapokba, valamint fa-és műanyaglapokba.
 1
 5
 
@@ -4665,7 +4677,7 @@ rányomással dolgozni.
 1 2 3.1 3.2
 Ne tegyék ki az akkumulátort tűzveszélynek. Védjék az akkumulátort
 a hőségtől. Pl. tartós napsugárzás elől.
-<!-- table d_e304bc35e4ff77df:p0164:t01 | status verified | method pdfplumber.lines -->
+<!-- table d_e304bc35e4ff77df:p0164:t01 | status unverified | method pdfplumber.lines -->
 |  |  |  |
 |---|---|---|
 | R | R | R |
@@ -4787,7 +4799,7 @@ A készüléket nem szabad a háztartási hulladékokkal együtt
 gyűjtőhelyen. A készülék az európai 2002/96/EK (WEEE) irányelvnek
 megfelelően egy megjelöléssel van ellátva.
 Ez az irányelv szabályozza a régi készülékek visszaadását és az
-újrahasznosítását az EU-n belül. Kérjük, vegyék figyelembe a hajtógépgyártó együtt szállított eredeti dokumentumait.
+újrahasznosítását az EU-n belül. Kérjük, vegyék figyelembe a hajtógép-gyártó együtt szállított eredeti dokumentumait.
 Üzemen kívül helyezés
 Az üzemen kívül helyezésre mindazon biztonsági utasítások és intézkedések
 érvényesek, amelyek a fúrógép üzembevételének és üzemeltetésének idejére is
@@ -4805,13 +4817,13 @@ a következő irányelvek minden alapvető követelményének megfelel
 2006/42/EK EK-gépekről szóló irányelv
 2006/95/EK EK-kisfeszültségről szóló irányelv
 2004/108/EK EK-EMV-irányelv
-Felhatalmazott személy a műszaki dokumentumok összeállítására a 2006/42/EK irányelv VII. A függelékének megfelelően:
+Felhatalmazott személy a műszaki dokumentumok összeállítására a 2006/42/EK irány-elv VII. A függelékének megfelelően:
 SFS intec AG
 Rosenbergsaustr. 10
 CH-9435 Heerbrugg
 Alkalmazott harmonizált szabványok:
 ISO 12100-1, ISO 12100-2, EN 60204-1, EN 61000-6-2, EN 61000-6-3, EN 61000-6-4
-A készülék megváltoztatásával ez a nyilatkozat elveszíti érvényességét és a szavatosságot.
+A készülék megváltoztatásával ez a nyilatkozat elveszíti érvényességét és a szavatossá-got.
 Változtatások jogát fenntartjuk!
 A minőségi menedzsment
 vezetője,
@@ -4867,7 +4879,7 @@ Dokument je určen pro odborníky ve stavebnictví v oblasti střech. Slouží k
 odborníka za účelem bezpečné a efektivní práce s nářadím (viz kapitola „Bezpečnostní
 pokyny“).
 Struktura dokumentace
-Tato dokumentace popisuje všechny fáze životnosti nářadí od přepravy, instalace, provozu, údržby až po likvidaci. Nedílnou součástí této dokumentace je také samostatný
+Tato dokumentace popisuje všechny fáze životnosti nářadí od přepravy, instalace, pro-vozu, údržby až po likvidaci. Nedílnou součástí této dokumentace je také samostatný
 návod k použití pro elektrický šroubovák.
 Tato příručka byla vyhotovena s ohledem na směrnici ES Stroje 42/2006, příloha 1, číslo
 1.7.4 „Návod k použití“.
@@ -4916,9 +4928,9 @@ Bezpečnostní pokyny
 <!-- table d_e304bc35e4ff77df:p0174:t01 | status unverified | method pdfplumber.lines -->
 **Typový štítek**
 
-| IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg | IP50-B | IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg |  |
+| IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. | IP50-B | IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. |  |
 |---|---|---|---|
-| IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg | IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg | . erbrugg | IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg |
+| IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. | IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. | erbrugg  . | IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. |
 1 Typ stroje
 2 Rok výroby
 3 Sériové č.
@@ -5061,7 +5073,7 @@ Doporučujeme vždy pracovat s plným počtem otáček a nízkým přítlačným
 Nevystavujte akumulátor ohni. Chraňte akumulátor před horkem, např. před
 trvalým slunečním zářením.
 NEBEZPEČÍ!
-<!-- table d_e304bc35e4ff77df:p0178:t01 | status verified | method pdfplumber.lines -->
+<!-- table d_e304bc35e4ff77df:p0178:t01 | status unverified | method pdfplumber.lines -->
 |  |  |  |
 |---|---|---|
 | R | R | R |
@@ -5071,7 +5083,7 @@ A B
 
 <!-- page 179 | printed 179 (candidate) | id d_e304bc35e4ff77df:p0179 | class text | status ok -->
 179
-Nýtovačka funguje v zásadě bez poruch. Pokud by přece jen k poruše došlo, kontaktujte prosím servis společnosti SFS intec. Informace na www.sfsintec.biz
+Nýtovačka funguje v zásadě bez poruch. Pokud by přece jen k poruše došlo, kontak-tujte prosím servis společnosti SFS intec. Informace na www.sfsintec.biz
 Odstranění závad
 Technické údaje
 S IP50-B elektrickou nýtovačkou se smějí zpracovávat jen produkty SFS intec.
@@ -5205,7 +5217,7 @@ ISO 12100-1, ISO 12100-2, EN 60204-1, EN 61000-6-2, EN 61000-6-3, EN 61000-6-4
 V případě změn na přístroji toto prohlášení pozbývá platnosti a zaniká záruka.
 Změny vyhrazeny!
 Vedoucí řízení kvality,
-Životní prostředí a bezpečnost, SFS intec AG
+Životní prostředí a bezpeč-nost, SFS intec AG
 Vedoucí vývoje
 Division Construction
 SFS intec AG
@@ -5252,7 +5264,7 @@ Dokumentationsansvarig:
 Produktutveckling
 Inledning
 Dokumentets syfte
-Detta dokument är avsett för byggpersonal för takkonstruktioner. Fackmannen informeras och instrueras om ett säkert och effektivt arbetssätt (se kapitel “Säkerhetsanvisningar“).
+Detta dokument är avsett för byggpersonal för takkonstruktioner. Fackmannen infor-meras och instrueras om ett säkert och effektivt arbetssätt (se kapitel “Säkerhetsanvis-ningar“).
 Dokumentationens struktur
 Dokumentationen beskriver enhetens samtliga livsfaser från transport, installation,
 användning, underhåll, urdrifttagning till avfallshantering. En integrerad beståndsdel i
@@ -5273,7 +5285,7 @@ skador om den inte undviks.
 FARA!
 VARNING!
 OBSERVERA!
-Denna symbol markerar faroanvisningar som kan uppstå i samband med elektriska system.
+Denna symbol markerar faroanvisningar som kan uppstå i samband med elek-triska system.
 Denna symbol markerar anvisningar som uppmärksammar mekaniska risker,
 t.ex.skär- och klämskador.
 Denna symbol signaliserar risker i samband med takarbeten.
@@ -5281,8 +5293,8 @@ Ladda inte batterier av främmande fabrikat.
 Utsätt inte batteriet för eld. Skydda batteriet mot hög värme som t. ex. långtids
 solbestrålning.
 Denna symbol uppmärksammar användning av personlig skyddsutrustning.
-Skyddsutrustning innebär alltid: Skyddsglasögon, arbetshandskar, säkerhetsskodon, åtsittande arbetsklädsel samt bälte och säkerhetslina. Följ olycksfallsförebyggande föreskrifter.
-Driftsinstruktionen skall läsas och förstås innan maskinen ställs upp eller används. Följ alla anvisningar. Informera Dig hos ansvarig person om driftsinstruktion saknas eller om avsnitt i driftsinstruktionen är oklara.
+Skyddsutrustning innebär alltid: Skyddsglasögon, arbetshandskar, säkerhets-skodon, åtsittande arbetsklädsel samt bälte och säkerhetslina. Följ olycksfalls-förebyggande föreskrifter.
+Driftsinstruktionen skall läsas och förstås innan maskinen ställs upp eller an-vänds. Följ alla anvisningar. Informera Dig hos ansvarig person om driftsinstruk-tion saknas eller om avsnitt i driftsinstruktionen är oklara.
 Förvaring
 Driftsiinstruktionen är en beståndsdel i leveransen och skall alltid förvaras
 tillsammans med maskinen. Driftsinstruktionen måste alltid finnas tillgänglig
@@ -5297,9 +5309,9 @@ Säkerhetsanvisningar
 <!-- table d_e304bc35e4ff77df:p0188:t01 | status unverified | method pdfplumber.lines -->
 **Typskylt**
 
-| IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg | IP50-B | IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg |  |
+| IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. | IP50-B | IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. |  |
 |---|---|---|---|
-| IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg | IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg | . erbrugg | IP50-B Built/Serial No. 2016/44 Made in Switzerland Power Unit 18 V d.c. 580 min. SFS intec AG CH-9435 Heerbrugg |
+| IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. | IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. | erbrugg  . | IP50-B Built/Serial No. Power Unit  Made in Switzerland  SFS intec AG CH-9435 Heerbrugg  2016/44 18 V d.c. 580 min. |
 1 Maskintyp
 2 Tillverkningsår
 3 Serienr.
@@ -5432,7 +5444,7 @@ Utsätt inte batteriet för eld. Skydda batteriet mot hög värme som t. ex. lå
 tids solbestrålning.
 1 2 3.1 3.2
 FARA!
-<!-- table d_e304bc35e4ff77df:p0192:t01 | status verified | method pdfplumber.lines -->
+<!-- table d_e304bc35e4ff77df:p0192:t01 | status unverified | method pdfplumber.lines -->
 |  |  |  |
 |---|---|---|
 | R | R | R |

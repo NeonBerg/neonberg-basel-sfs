@@ -60,12 +60,15 @@ _SURR = re.compile("[\ud800-\udfff]")
 
 
 def fix_surrogates(obj):
-    """Join UTF-16 surrogate pairs emitted per code unit by PDF text layers; replace lone ones with U+FFFD."""
+    """Join UTF-16 surrogate pairs emitted per code unit by PDF text layers; replace lone ones with U+FFFD.
+    pdfium's line-break hyphen marker (U+0002 / U+FFFE) becomes the printed hyphen."""
     if isinstance(obj, str):
+        if "\x02" in obj or "\ufffe" in obj:
+            obj = obj.replace("\x02", "-").replace("\ufffe", "-")
         if not _SURR.search(obj):
             return obj
         s = obj.encode("utf-16-le", "surrogatepass").decode("utf-16-le", "replace")
-        return _SURR.sub("�", s)
+        return _SURR.sub("\ufffd", s)
     if isinstance(obj, list):
         return [fix_surrogates(v) for v in obj]
     if isinstance(obj, dict):

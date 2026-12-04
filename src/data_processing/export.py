@@ -102,12 +102,13 @@ def _products(chunks: list[dict], tables: dict) -> list[dict]:
 
 def export(shards: list[Path], out: Path) -> dict:
     counter = Counter()
-    recs = {k: [] for k in RECORD_FILES}
+    KINDS = RECORD_FILES + ["variants"]
+    recs = {k: [] for k in KINDS}
     seen_docs = set()
     md_src = {}
     reports = {}
     for sh in shards:
-        for k in RECORD_FILES:
+        for k in KINDS:
             for r in read_jsonl(sh / f"{k}.jsonl"):
                 if k == "manifest":
                     if r["doc_id"] in seen_docs:
@@ -130,6 +131,13 @@ def export(shards: list[Path], out: Path) -> dict:
             im["page_product_keys_provenance"] = "inferred_same_page"
     tables = {t["table_id"]: t for t in recs["tables"]}
     recs["products"] = _products(recs["chunks"], tables)
+    vids = defaultdict(list)
+    for v in recs["variants"]:
+        for key in (v.get("product_key"), "pk_" + v["article_number"] if v.get("article_number") else None):
+            if key:
+                vids[key].append(v["variant_id"])
+    for pr in recs["products"]:
+        pr["variant_ids"] = sorted(set(vids.get(pr["product_key"], [])))
     readme = (out / "README.md").read_bytes() if (out / "README.md").exists() else None
     if out.exists():
         shutil.rmtree(out)

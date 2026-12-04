@@ -10,7 +10,7 @@ file_path: "Product Sheets/02 Fasteners/DT-6.3_Product Sheet_EN_V3.01.pdf"
 file_paths: ["Product Sheets/02 Fasteners/DT-6.3_Product Sheet_EN_V3.01.pdf"]
 category: D12
 pages: 4
-extractor: "neonberg-pdf-engine 0.1.0"
+extractor: "neonberg-pdf-engine 0.2.0"
 ---
 
 <!-- page 1 | id d_05aaea4d1feda941:p0001 | class text | status ok -->
@@ -115,7 +115,7 @@ be checked by a suitably qualified person and local regulations must be observed
 We reserve the right to make technical changes.
 Products to combine with
 Product code Description
-IRD-82×40 82×40 mm metal stress plate for use on non-rigid surfaces and the securement of waterproof membranes
+IRD-82×40 82×40 mm metal stress plate for use on non-rigid sur-faces and the securement of waterproof membranes
 and insulation boards.
 IF/IG-C-82×40 Convex, 82×40 mm metal stress plate for use on
 rigid surfaces and the securement of waterproof
@@ -125,7 +125,7 @@ surfaces and the securement of insulation boards.
 FI-P-6,8 Ø 80 mm metal stress plate for the securement of
 approved PVC, TPO/FPO and EPDM waterproof
 membranes and insulation boards in combination
-with fasteners. For isoweld® field fastening applications.
+with fasteners. For isoweld® field fastening appli-cations.
 Tools and Accessories
 Product code Description
 SDS-6,3×L/L-SP Drill bit with SDS-plus shank. For structural concrete,

@@ -10,7 +10,7 @@ file_path: "Product Sheets/06 Sika Private Label/Sarnabar Tube SBT-20_Product Sh
 file_paths: ["Product Sheets/06 Sika Private Label/Sarnabar Tube SBT-20_Product Sheet_EN_V3.01.pdf"]
 category: D12
 pages: 4
-extractor: "neonberg-pdf-engine 0.1.0"
+extractor: "neonberg-pdf-engine 0.2.0"
 ---
 
 <!-- page 1 | printed 1 (candidate) | id d_dfb685c7cdd5b4be:p0001 | class text | status ok -->
@@ -90,13 +90,13 @@ BS3-4,8 Self-drilling carbon steel fastener with T25 drive for
 thick steel substrates. To be combined with sleeves
 or stress plates.
 BS-6,1 Large diameter, self-drilling carbon steel fastener with
-T25 drive for steel and timber substrates. To be combined with sleeves or stress plates.
+T25 drive for steel and timber substrates. To be com-bined with sleeves or stress plates.
 BS-S-6,1 Large diameter, self-drilling stainless steel fastener
 with T25 drive for steel and timber substrates. To be
 combined with sleeves or stress plates.
 BSA-N-4,8 Self-drilling carbon steel fastener with T25 drive and
-pre-assembled nut for steel substrates. To be combined with sleeves. Telescopic, height adjustable solution optimized for tapered insulation boards or uneven
-substrates. Available as loose fasteners or in preassembled variants.
+pre-assembled nut for steel substrates. To be combi-ned with sleeves. Telescopic, height adjustable solu-tion optimized for tapered insulation boards or uneven
+substrates. Available as loose fasteners or in pre-assembled variants.
 DT-4,8 Carbon steel impact anchor with mushroom head for
 structural concrete substrates. To be combined with
 sleeves or stress plates.
@@ -111,7 +111,7 @@ structural concrete substrates. To be combined with
 sleeves. Treadfast, height adjustable solution optimized
 for tapered insulation boards or uneven substrates.
 TS-6,0 Self-threading carbon steel fastener with T25 drive for
-timber, structural concrete and aerated concrete substrates. To be combined with sleeves or stress plates.
+timber, structural concrete and aerated concrete sub-strates. To be combined with sleeves or stress plates.
 
 <!-- page 4 | printed 4 (candidate) | id d_dfb685c7cdd5b4be:p0004 | class text | status ok -->
 4/4

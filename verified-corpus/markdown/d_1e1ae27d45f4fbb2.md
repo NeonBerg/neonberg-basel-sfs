@@ -10,7 +10,7 @@ file_path: "DoPs/Fasteners/IR3-4,8_Declaration of Performance.pdf"
 file_paths: ["DoPs/Fasteners/IR3-4,8_Declaration of Performance.pdf"]
 category: D02
 pages: 21
-extractor: "neonberg-pdf-engine 0.1.0"
+extractor: "neonberg-pdf-engine 0.2.0"
 ---
 
 <!-- page 1 | id d_1e1ae27d45f4fbb2:p0001 | class scanned_image_no_text | status failed -->

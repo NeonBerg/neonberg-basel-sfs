@@ -10,7 +10,7 @@ file_path: "FR Infos/2017/2017_015_isoweld3000m/FR Info_2017-015_isoweld3000m.pd
 file_paths: ["FR Infos/2017/2017_015_isoweld3000m/FR Info_2017-015_isoweld3000m.pdf"]
 category: D07
 pages: 2
-extractor: "neonberg-pdf-engine 0.1.0"
+extractor: "neonberg-pdf-engine 0.2.0"
 ---
 
 <!-- page 1 | id d_ac76baeeb0fc7451:p0001 | class text | status ok -->

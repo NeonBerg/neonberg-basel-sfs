@@ -20,8 +20,21 @@ def _ws(s: str) -> str:
     return re.sub(r"\s+", " ", s or "").strip()
 
 
+def _read(shard: Path, kind: str) -> list[dict]:
+    """<kind>.jsonl, or the numbered parts <kind>.part-NNN.jsonl of a published export."""
+    if (shard / f"{kind}.jsonl").exists():
+        return read_jsonl(shard / f"{kind}.jsonl")
+    out = []
+    for p in sorted(shard.glob(f"{kind}.part-*.jsonl")):
+        out += read_jsonl(p)
+    return out
+
+
+MAX_TOKENS = 768
+
+
 def verify_shard(shard: Path, dataset: Path | None = None, check_hash: bool = False) -> dict:
-    R = {k: read_jsonl(shard / f"{k}.jsonl") for k in ("manifest", "pages", "chunks", "tables", "images", "issues")}
+    R = {k: _read(shard, k) for k in ("manifest", "pages", "chunks", "tables", "images", "issues")}
     errors: dict[str, list] = defaultdict(list)
     warns: dict[str, list] = defaultdict(list)
     docs = {d["doc_id"]: d for d in R["manifest"]}
@@ -48,6 +61,8 @@ def verify_shard(shard: Path, dataset: Path | None = None, check_hash: bool = Fa
             errors["GENERATED_MARKED_VERIFIED"].append(cid)
         if not str(c.get("text", "")).strip():
             errors["EMPTY_CHUNK"].append(cid)
+        if (c.get("tokens") or 0) > MAX_TOKENS or len(c.get("text") or "") > 4 * MAX_TOKENS:
+            errors["CHUNK_OVER_MAX_TOKENS"].append(cid)
         if any(not isinstance(p, str) or not p for p in c.get("products", [])):
             errors["PRODUCTS_NOT_STRINGS"].append(cid)
     for p in R["pages"]:
@@ -123,22 +138,46 @@ def verify_shard(shard: Path, dataset: Path | None = None, check_hash: bool = Fa
         did = c["doc_id"]
         if did not in md_cache:
             f = shard / "markdown" / f"{did}.md"
-            md_cache[did] = f.read_text(encoding="utf-8") if f.exists() else None
-        md = md_cache[did]
+            raw = f.read_text(encoding="utf-8") if f.exists() else None
+            md_cache[did] = (raw, _ws(raw), {ln.strip() for ln in raw.splitlines()}) if raw is not None else (None, None, None)
+        md, wmd, md_lines = md_cache[did]
         if md is None:
             errors["MARKDOWN_MISSING"].append(did)
             continue
-        if c["content_type"] == "table":
-            md_lines = {ln.strip() for ln in md.splitlines()}
+        if c["content_type"] == "product_variant":
+            continue                                           # imported structured record; validated in its own record
+        if c.get("table_format") in ("record", "conditions"):
+            for ln in c["text"].splitlines():
+                ln = ln.strip()
+                if not ln or ln.startswith("Table row ") or (ln.startswith("**") and _ws(ln) in wmd):
+                    continue
+                if ln.startswith("- ") and ": " in ln:
+                    cands = [ln[i + 2:] for i in range(len(ln)) if ln.startswith(": ", i)]
+                    if not any(_ws(v) in wmd for v in cands):
+                        errors["TABLE_RECORD_VALUE_NOT_IN_MARKDOWN"].append(c["chunk_id"])
+                        break
+                elif _ws(ln) not in wmd:
+                    errors["TABLE_RECORD_VALUE_NOT_IN_MARKDOWN"].append(c["chunk_id"])
+                    break
+        elif c["content_type"] == "table":
             if any(ln.strip() and ln.strip() not in md_lines for ln in c["text"].splitlines()):
                 errors["TABLE_CHUNK_NOT_IN_MARKDOWN"].append(c["chunk_id"])
-        elif _ws(c["text"]) not in _ws(md):
+        elif _ws(c["text"]) not in wmd:
             errors["TEXT_CHUNK_NOT_IN_MARKDOWN"].append(c["chunk_id"])
+
+    tstat = {t["table_id"]: t["verification_status"] for t in R["tables"]}
+    for c in R["chunks"]:
+        if c["verification_status"] == "verified" and any(tstat.get(t) != "verified" for t in c.get("table_ids", [])):
+            errors["CHUNK_VERIFIED_BUT_TABLE_NOT"].append(c["chunk_id"])
+        if "\x02" in c["text"]:
+            errors["CONTROL_CHAR_IN_TEXT"].append(c["chunk_id"])
 
     # 6 tables: verified only with full independent cell agreement
     for t in R["tables"]:
         v = t.get("verification", {})
         native = v.get("method") == "native_structured_cells"          # xlsx/docx/pptx cells read directly
+        if t["verification_status"] == "verified" and not t.get("header_rows"):
+            errors["TABLE_VERIFIED_WITHOUT_HEADER"].append(t["table_id"])
         if t["verification_status"] == "verified" and not native and not (v.get("cells_compared_with_pdfium", 0) > 0
                                                           and v.get("cells_agree") == v.get("cells_compared_with_pdfium")):
             errors["TABLE_VERIFIED_WITHOUT_EVIDENCE"].append(t["table_id"])

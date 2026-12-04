@@ -18,7 +18,7 @@ Dynamische Prüfung für mechanisch
 befestigte Flachdachabdichtungen
 Einzigartig!
 Akkreditierte
-Windlasttests
+Windlast-tests
 <!-- image d_0ff92eaaaceb0e99:p0001:i01 | 1041x891 | asset pending (image workstream) -->
 <!-- image d_0ff92eaaaceb0e99:p0001:i02 | 1041x891 | asset pending (image workstream) -->
 <!-- image d_0ff92eaaaceb0e99:p0001:i03 | 447x1631 | asset pending (image workstream) -->
@@ -43,14 +43,14 @@ lokalen oder nationalen gesetzlichen Vorschriften verantwortlich.
 Weitere Informationen?
 Benötigen Sie weitere Informationen, dann nehmen Sie Kontakt mit uns auf. Wir beraten Sie gerne!
 Umfassende Dokumentation
-Die Testresultate werden umfassend dokumentiert. Auf Wunsch
-werden Rückstellmuster aufbewahrt oder dem Kunden ausgehändigt.
+Die Testresultate werden umfas-send dokumentiert. Auf Wunsch
+werden Rückstellmuster aufbe-wahrt oder dem Kunden ausge-händigt.
 SFS intec der Entwicklungspartner
 Seit über 30 Jahren forscht und entwickelt
-SFS intec im Bereich der Flachdachbefestigungssysteme. Ebenso lange wird ein
+SFS intec im Bereich der Flachdachbefesti-gungssysteme. Ebenso lange wird ein
 eigener Windlastprüfstand betrieben.
 Dieser wurde im Jahre 2014 durch eine neue,
-hochmoderne Anlage ersetzt. Mit einzigartigen Funktionen gehört sie zu den neuesten
+hochmoderne Anlage ersetzt. Mit einzigarti-gen Funktionen gehört sie zu den neuesten
 und modernsten ihrer Art weltweit.
 Ideale Anlagengrösse
 Die gewählte Anlagengrösse
@@ -60,11 +60,11 @@ Bemessungswerten.
 Neueste Technologie
 Der Windlastprüfstand wurde mit
 neuester Hard- und Software
-geplant und gebaut. Durch moderne Technologien wird die Anlage
+geplant und gebaut. Durch moder-ne Technologien wird die Anlage
 präzise, stufenlos und flexibel
 angesteuert.
 Windlastprüfungen nach ETAG 006
-Der Windlastprüfstand ist Teil des akkreditierten Prüflabors von SFS intec. Es können
+Der Windlastprüfstand ist Teil des akkredi-tierten Prüflabors von SFS intec. Es können
 Tests gemäss der Richtlinie für Europäische
 Technische Zulassungen ETAG 006 sowie nach
 der Europäischen Norm EN 16002 durchgeführt
@@ -79,11 +79,11 @@ Akkreditierte Prüfung von mechanisch befestigten Flachdachabdichtungen
 Merkmale des neuen Windlastprüfstandes
 Einzigartig! Akkreditierung (STS 0545)
 Die Akkreditierung stellt sicher, dass
-das Verfahren hinsichtlich Qualität und Sicherheit verlässlich ist sowie technisch den entsprechenden
+das Verfahren hinsichtlich Quali-tät und Sicherheit verlässlich ist so-wie technisch den entsprechenden
 Normen, Richtlinien und Gesetzen
 entspricht. Sie bestätigt zudem die
 Unabhängigkeit des Prüflabors. Dadurch sind die
-Windlasttests neutral und die Ergebnisse international anerkannt.
+Windlasttests neutral und die Ergebnisse internatio-nal anerkannt.
 <!-- image d_0ff92eaaaceb0e99:p0002:i01 | 1696x1363 | asset pending (image workstream) -->
 <!-- image d_0ff92eaaaceb0e99:p0002:i05 | 247x244 | asset pending (image workstream) -->
 <!-- image d_0ff92eaaaceb0e99:p0002:i06 | 265x265 | asset pending (image workstream) -->

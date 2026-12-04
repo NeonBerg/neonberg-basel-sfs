@@ -28,7 +28,7 @@ from data_processing.common.contract import (
 from data_processing.common.categories import CATEGORY_DOC_TYPES
 
 log = logging.getLogger("pdf_engine")
-ENGINE_VERSION = "neonberg-pdf-engine 0.1.0"
+ENGINE_VERSION = "neonberg-pdf-engine 0.2.0"
 
 PRINTED_RE = re.compile(r"^(?:(?:page|seite|p\.|pag\.?|pagina|página)\s*)?(\d{1,4})(?:\s*(?:/|of|von|de|di|sur)\s*\d{1,4})?$",
                         re.IGNORECASE)
@@ -59,6 +59,21 @@ class EngineConfig:
 # ============================================================================ helpers
 def _alnum(s: str) -> str:
     return "".join(c for c in (s or "").lower() if c.isalnum())
+
+
+# pdfium marks a hyphen at a line break as U+0002 (or U+FFFE); the printed glyph is a hyphen
+_PDFIUM_HYPHEN = {0x02: "-", 0xFFFE: "-"}
+_DASH_TRANS = str.maketrans({c: "-" for c in "\u2010\u2011\u2012\u2013\u2014\u2212\x02\ufffe\u00ad"})
+
+
+def _strict(s: str) -> str:
+    """Strict cell comparison key: keeps digits, letters, decimal separators, signs, ranges, units and symbols;
+    only whitespace is ignored and dash glyph variants (incl. pdfium's line-break hyphen marker) are unified."""
+    return re.sub(r"\s+", "", unicodedata.normalize("NFC", s or "").translate(_DASH_TRANS))
+
+
+def _clean_pdfium(s: str) -> str:
+    return (s or "").replace("\x02", "-").replace("\ufffe", "-").replace("\r\n", "\n").replace("\r", "\n")
 
 
 def _bad_ratio(text: str) -> float:
@@ -142,7 +157,7 @@ def _lines(tp, raw, mb) -> list[dict]:
 
     for i in range(n):
         u = raw.FPDFText_GetUnicode(tp.raw, i)
-        ch = chr(u) if u else ""
+        ch = _PDFIUM_HYPHEN.get(u) or (chr(u) if u else "")
         if ch in ("\r", "\n"):
             flush()
             continue
@@ -157,13 +172,14 @@ def _lines(tp, raw, mb) -> list[dict]:
 def _tables(plumb_page, tp, mb, H, cfg) -> list[dict]:
     l_mb, _b, _r, t_mb = mb
     out = []
+    page_strict = None
     for t in plumb_page.find_tables():
         data = t.extract()
         if len(data) < 2 or max((len(r) for r in data), default=0) < 2:
             continue                                     # degenerate box, not a data table: text stays in flow
         if not any(v and str(v).strip() for r in data for v in r):
             continue                                     # ruled frame without any cell text: not a data table
-        cells, agree, compared = [], 0, 0
+        cells, agree, compared, corrected = [], 0, 0, 0
         for ri, row in enumerate(t.rows):
             for ci, cb in enumerate(row.cells):
                 txt = data[ri][ci] if ci < len(data[ri]) else None
@@ -171,9 +187,25 @@ def _tables(plumb_page, tp, mb, H, cfg) -> list[dict]:
                        "pdfium_text": None, "agrees": None}
                 if cb and txt and txt.strip():
                     x0, top, x1, bottom = cb
-                    other = tp.get_text_bounded(left=x0 + l_mb, bottom=t_mb - bottom, right=x1 + l_mb, top=t_mb - top)
+                    other = _clean_pdfium(tp.get_text_bounded(left=x0 + l_mb, bottom=t_mb - bottom, right=x1 + l_mb,
+                                                              top=t_mb - top))
                     rec["pdfium_text"] = other
-                    rec["agrees"] = _alnum(other) == _alnum(txt)
+                    a, b = _strict(txt), _strict(other)
+                    if a != b and a and sorted(a) == sorted(b):
+                        # same characters, different order: pdfplumber sorts characters by position inside the cell;
+                        # pdfium keeps the content-stream (reading) order -> take pdfium's text, keep the original
+                        rec["pdfplumber_text"] = txt
+                        rec["correction"] = "reading_order_from_pdfium"
+                        rec["text"] = txt = other.strip()
+                        data[ri][ci] = txt
+                        corrected += 1
+                        # evidence: every line of the corrected cell occurs in the page's own text layer
+                        if page_strict is None:
+                            page_strict = _strict(_clean_pdfium(tp.get_text_range()))
+                        rec["correction_in_page_text"] = all(_strict(ln) in page_strict
+                                                             for ln in txt.split("\n") if ln.strip())
+                        a = b if rec["correction_in_page_text"] else None
+                    rec["agrees"] = a == b
                     compared += 1
                     agree += rec["agrees"]
                 cells.append(rec)
@@ -186,7 +218,8 @@ def _tables(plumb_page, tp, mb, H, cfg) -> list[dict]:
             except Exception:
                 log.exception("external header failed")
         out.append({"bbox": [round(v, 1) for v in t.bbox], "rows": data, "rows_expanded": expanded, "merged": merged,
-                    "cells": cells, "cells_compared": compared, "cells_agree": agree, "external_header": ext})
+                    "cells": cells, "cells_compared": compared, "cells_agree": agree, "cells_corrected": corrected,
+                    "external_header": ext})
     return out
 
 
@@ -339,16 +372,16 @@ def _assign_table_lines(rp, cfg):
             top = t["external_header"]["top"]                 # header band above the grid belongs to the table
         inside = [ln for ln in lines if "table" not in ln and x0 - 1 <= (ln["x0"] + ln["x1"]) / 2 <= x1 + 1
                   and top - 1 <= (ln["top"] + ln["bottom"]) / 2 <= bottom + 1]
-        # A line is represented by the table only if (>=95% of) its characters are present in the table's cells.
-        # Otherwise it stays in the text flow, so text the cell grid misses (or text beside the table) is never lost.
-        ext_text = " ".join(t["external_header"]["cells"]) if t.get("external_header") else ""
-        budget = Counter(_alnum(" ".join(str(v) for r in t["rows"] for v in r if v) + " " + ext_text))
+        # A line is represented by the table only if EVERY word of it is a word of the table's cells (whole-word
+        # multiset budget). Otherwise it stays in the text flow, so text the cell grid misses (an article number no
+        # cell contains, text beside the table) is never lost; at worst a line appears both as text and in the table.
+        ext_cells = t["external_header"]["cells"] if t.get("external_header") else []
+        budget = Counter(x for v in [v for r in t["rows"] for v in r if v] + list(ext_cells)
+                         for x in (_alnum(w) for w in re.findall(r"\w+", str(v))) if x)
         kept_inside = []
         for ln in sorted(inside, key=lambda l: l["idx"]):
-            need = Counter(_alnum(ln["text"]))
-            total = sum(need.values())
-            covered = sum(min(v, budget[k]) for k, v in need.items())
-            if total == 0 or covered / total >= 0.95:
+            need = Counter(x for x in (_alnum(w) for w in re.findall(r"\w+", ln["text"])) if x)
+            if all(budget[k] >= v for k, v in need.items()):
                 budget.subtract(need)
                 ln["table"] = ti
                 kept_inside.append(ln)
@@ -494,7 +527,14 @@ def _split_long(md: str, tok, max_tokens: int) -> list[str]:
             cur = cand
         while tok(cur) > max_tokens:                      # a single unit longer than max: hard split by words
             words = cur.split()
+            if len(words) == 1 or tok(words[0]) > max_tokens:     # one very long word (no spaces): split by characters
+                n = max(1, max_tokens * 4 - 4)
+                head, cur = (words[0][:n], words[0][n:] + (" " + " ".join(words[1:]) if len(words) > 1 else ""))
+                pieces.append(head)
+                continue
             k = max(1, int(len(words) * max_tokens / max(tok(cur), 1)))
+            while k > 1 and tok(" ".join(words[:k])) > max_tokens:
+                k -= 1
             pieces.append(" ".join(words[:k]))
             cur = " ".join(words[k:])
     if cur:
@@ -687,7 +727,9 @@ def extract_document(path: str, *, sha256: str, file_paths: list[str], category:
                 t = rp["tables"][el["ti"]]
                 tid = f"{pid}:t{k:02d}"
                 el["table_id"] = tid
-                ok = t["cells_compared"] > 0 and t["cells_agree"] == t["cells_compared"] and not page_unverified
+                cells_ok = t["cells_compared"] > 0 and t["cells_agree"] == t["cells_compared"]
+                header_ok = bool(el["header_rows"])
+                ok = cells_ok and header_ok and not page_unverified
                 rows_x = t["rows_expanded"]
                 ncol = max(len(r) for r in rows_x)
                 hn = el["data_start"]
@@ -710,6 +752,8 @@ def extract_document(path: str, *, sha256: str, file_paths: list[str], category:
                 role, role_rule = table_role(el["caption"], " ".join(col["header_raw"] or "" for col in columns),
                                              local_sp[-1] if local_sp else None, doc_type, bool(id_cols))
                 el["row_role"] = role
+                el["columns"] = columns
+                el["data_rows"] = [[_md_cell(r[c]) if c < len(r) else "" for c in range(ncol)] for r in rows_x[hn:]]
                 trec = {"schema_version": SCHEMA_VERSION, "record_type": "table", "table_id": tid, "doc_id": did,
                         "page_id": pid, "page": p, "bbox": t["bbox"], "caption": el["caption"],
                         "caption_provenance": "extracted" if el["caption"] else None, "n_rows": len(t["rows"]), "n_cols": ncol,
@@ -721,10 +765,18 @@ def extract_document(path: str, *, sha256: str, file_paths: list[str], category:
                         "cells": [{k2: v for k2, v in c.items() if k2 != "pdfium_text"} for c in t["cells"]],
                         "rows": t["rows"], "rows_expanded": rows_x, "merged_cells": t["merged"], "markdown": el["full"],
                         "footnotes": el["foot"], "method": "pdfplumber.lines",
-                        "verification": {"cells_compared_with_pdfium": t["cells_compared"], "cells_agree": t["cells_agree"],
+                        "verification": {"method": "strict_symbols_v2", "cell_text": "verified" if cells_ok else "unverified",
+                                         "structure": "header_detected" if header_ok else "header_not_detected",
+                                         "semantics": "not_checked",
+                                         "cells_corrected_reading_order": t.get("cells_corrected", 0),
+                                         "cells_compared_with_pdfium": t["cells_compared"], "cells_agree": t["cells_agree"],
                                          "empty_or_merged_cells": sum(1 for c in t["cells"] if not (c["text"] or "").strip())},
                         "provenance": "extracted", "verification_status": "verified" if ok else "unverified", "warnings": []}
-                if not ok:
+                if t.get("cells_corrected"):
+                    trec["warnings"].append(issue("TABLE_CELL_READING_ORDER_CORRECTED", "info", page=p, record_ids=[tid],
+                                                  detail=f"{t['cells_corrected']} cells: pdfium reading order used",
+                                                  fallback="none"))
+                if not cells_ok:
                     trec["warnings"].append(issue("TABLE_CELL_MISMATCH" if t["cells_compared"] else "TABLE_NOT_CHECKABLE",
                                                   "warning", page=p, record_ids=[tid],
                                                   detail=f"{t['cells_compared'] - t['cells_agree']} of {t['cells_compared']} cells disagree",
@@ -748,12 +800,14 @@ def extract_document(path: str, *, sha256: str, file_paths: list[str], category:
 
             # chunks
             chunks = _page_chunks(elements, section_path, cfg, tok)
-            page_text_cov = Counter(_alnum(rp["text"]))
-            got = Counter()
-            for c in chunks:
-                got.update(_alnum(c["text"]))
-            total = sum(page_text_cov.values())
-            coverage = (sum(min(v, got[k]) for k, v in page_text_cov.items()) / total) if total else 1.0
+            # token coverage: every word of the page text layer must occur contiguously in some chunk
+            # (a character-count measure cannot see a lost number whose digits occur elsewhere on the page)
+            src_toks = [x for x in (_alnum(w) for w in re.findall(r"\w+", rp["text"])) if x]
+            got_toks = [_alnum(w) for c in chunks for w in re.findall(r"\w+", c["text"])]
+            got_set = set(got_toks)
+            got_txt = "".join(got_toks)        # same characters in the same order, word boundaries may differ (hyphenation)
+            total = sum(len(x) for x in src_toks)
+            coverage = (sum(len(x) for x in src_toks if x in got_set or x in got_txt) / total) if total else 1.0
             cov_list.append(coverage)
             prec["text_coverage"] = round(coverage, 4)
             if coverage < cfg.coverage_ok:
@@ -791,7 +845,8 @@ def extract_document(path: str, *, sha256: str, file_paths: list[str], category:
                     "product_keys": [product_key(x) for x in prods], "products_provenance": "derived",
                     "product_candidates": cands, "table_ids": c.get("table_ids", []), "image_ids": [], "fact_ids": [],
                     "row_role": c.get("row_role"),
-                    "part": c.get("part"), "tokens": tok(c["text"]), "overlap_tokens": c.get("overlap", 0),
+                    "part": c.get("part"), "table_format": c.get("table_format"),
+                    "tokens": tok(c["text"]), "overlap_tokens": c.get("overlap", 0),
                     "ocr": False, "provenance": "extracted", "verification_status": status, "warnings": [],
                     "schema_version": SCHEMA_VERSION, "record_type": "chunk"}
                 assert list(rec)[:11] == NITISH_KEYS
@@ -834,6 +889,89 @@ def extract_document(path: str, *, sha256: str, file_paths: list[str], category:
     return res
 
 
+def _table_chunks(el, tok, max_tokens) -> list[dict]:
+    """Split one table into chunks <= max_tokens without dropping anything.
+    Row mode: caption + header repeated, whole rows, footnotes (conditions) attached when they fit.
+    Record mode (row or header too large): one row as 'header [unit]: value' lines, prefixed with the caption and
+    the row's subject (identifier columns or first cell); long values continue in further parts ('(cont.)').
+    Footnotes that do not fit are emitted as their own chunk(s) with the caption + header."""
+    budget = max_tokens - 4
+    cap = f"**{el['caption']}**" if el.get("caption") else ""
+    foot_txt = "\n".join(el["foot"])
+    header_md = el["header_md"]
+    out = []
+    attach_foot = bool(foot_txt) and tok(foot_txt) <= budget // 4
+    foot = ("\n\n" + foot_txt) if attach_foot else ""
+    if foot_txt and not attach_foot:
+        head = header_md if tok(header_md) <= budget // 3 else cap
+        for piece in _split_long(foot_txt, tok, budget - tok(head) - 4):
+            out.append({"text": (head + "\n\n" if head else "") + piece, "table_format": "conditions", "id_values": []})
+    ids = el.get("id_values") or []
+    rows = el.get("data_rows") or []
+    if tok(el["full"]) <= budget and (attach_foot or not foot_txt):
+        out.insert(0, {"text": el["full"], "table_format": "rows", "id_values": [v for r in ids for v in r]})
+        return _number(out)
+    row_mode = bool(el["body"]) and tok(header_md + foot) <= budget // 2
+    grp = []
+
+    def emit_rows():
+        if grp:
+            out.append({"text": header_md + "\n" + "\n".join(el["body"][j] for j in grp) + foot, "table_format": "rows",
+                        "id_values": [v for j in grp for v in (ids[j] if j < len(ids) else [])]})
+            grp.clear()
+
+    labels = [" › ".join(col["header_path"]) if col.get("header_path") else f"Column {col['col'] + 1}"
+              for col in el.get("columns") or []]
+    for ri, row_md in enumerate(el["body"]):
+        if row_mode and tok(header_md + "\n" + row_md + foot) <= budget:
+            if grp and tok(header_md + "\n" + "\n".join(el["body"][j] for j in grp + [ri]) + foot) > budget:
+                emit_rows()
+            grp.append(ri)
+            continue
+        emit_rows()
+        out.extend(_record_chunks(rows[ri] if ri < len(rows) else [], labels, ids[ri] if ri < len(ids) else [],
+                                  ri, cap, foot, tok, budget))
+    emit_rows()
+    if not el["body"]:                                   # header-only table that is too large
+        for piece in _split_long(header_md, tok, budget):
+            out.append({"text": piece, "table_format": "conditions", "id_values": []})
+    return _number(out)
+
+
+def _record_chunks(cells, labels, id_vals, ri, cap, foot, tok, budget) -> list[dict]:
+    subject = " / ".join(v for v in id_vals if v) or next((v for v in cells if v), "")
+    head = (cap + "\n" if cap else "") + f"Table row {ri + 1}" + (f" — {subject[:120]}" if subject else "")
+    room = budget - tok(head) - tok(foot) - 12
+    lines = []
+    for c, v in enumerate(cells):
+        if not v:
+            continue
+        lab = labels[c] if c < len(labels) else f"Column {c + 1}"
+        line = f"- {lab}: {v}"
+        if tok(line) <= room:
+            lines.append(line)
+        else:                                            # a very long cell or label: continue it, never truncate
+            lab_s = lab if tok(lab) <= room // 4 else lab[: room]          # label repeated in full on the first piece
+            for k, piece in enumerate(_split_long(v, tok, max(room - tok(lab_s) - 8, 16))):
+                lines.append(f"- {lab if k == 0 and tok(lab) <= room // 2 else lab_s}{' (cont.)' if k else ''}: {piece}")
+    parts, cur = [], []
+    for ln in lines:
+        if cur and tok(head + "\n" + "\n".join(cur + [ln]) + foot) > budget:
+            parts.append(cur)
+            cur = []
+        cur.append(ln)
+    if cur:
+        parts.append(cur)
+    return [{"text": head + (f" (part {k}/{len(parts)})" if len(parts) > 1 else "") + "\n" + "\n".join(p) + foot,
+             "table_format": "record", "id_values": [v for v in id_vals if v]} for k, p in enumerate(parts, 1)]
+
+
+def _number(parts: list[dict]) -> list[dict]:
+    for k, p in enumerate(parts, 1):
+        p["part"] = {"index": k, "of": len(parts)}
+    return parts
+
+
 def _page_chunks(elements, section_path, cfg, tok) -> list[dict]:
     """Page-bounded chunks. Text: 512–768 tokens target, ~80-token overlap on size splits. Tables: own chunks,
     split by whole rows with caption + header repeated and footnotes (conditions) attached to every part."""
@@ -858,8 +996,10 @@ def _page_chunks(elements, section_path, cfg, tok) -> list[dict]:
         cur, cur_tok, cur_sp = ([overlap] if overlap else []), (tok(overlap) if overlap else 0), list(section_path)
 
     for el in elements:
+        if el["kind"] == "heading" and tok(el["md"]) > 150:
+            el = {"kind": "para", "md": el["md"]}
         if el["kind"] == "heading":
-            if cur_tok >= cc.heading_break_min_tokens:
+            if cur_tok >= cc.heading_break_min_tokens or (cur and cur_tok + tok(el["md"]) > cc.max_tokens):
                 flush("heading")
                 cur, cur_tok, overlap = [], 0, ""
             del section_path[el["level"] - 1:]
@@ -884,26 +1024,17 @@ def _page_chunks(elements, section_path, cfg, tok) -> list[dict]:
         if cur and not (overlap and len(cur) == 1):
             flush("table")
         cur, cur_tok, overlap = [], 0, ""
-        foot = ("\n\n" + "\n".join(el["foot"])) if el["foot"] else ""
-        if tok(el["full"]) <= cc.max_tokens or not el["body"]:
-            parts = [el["full"]]
-            row_groups = [list(range(len(el["body"])))]
-        else:
-            parts, row_groups, grp = [], [], []
-            for ri, row in enumerate(el["body"]):
-                trial = el["header_md"] + "\n" + "\n".join(el["body"][j] for j in grp + [ri]) + foot
-                if grp and tok(trial) > cc.max_tokens:
-                    row_groups.append(grp)
-                    grp = []
-                grp.append(ri)
-            if grp:
-                row_groups.append(grp)
-            parts = [el["header_md"] + "\n" + "\n".join(el["body"][j] for j in g) + foot for g in row_groups]
-        for k, (text, g) in enumerate(zip(parts, row_groups), 1):
-            out.append({"text": text, "content_type": "table", "section_path": list(section_path),
-                        "table_ids": [el["table_id"]], "status": el["status"], "row_role": el.get("row_role"),
-                        "part": {"index": k, "of": len(parts)},
-                        "id_values": [v for j in g for v in (el["id_values"][j] if j < len(el["id_values"]) else [])]})
+        for part in _table_chunks(el, tok, cc.max_tokens):
+            part.update({"content_type": "table", "section_path": list(section_path), "table_ids": [el["table_id"]],
+                         "status": el["status"], "row_role": el.get("row_role")})
+            out.append(part)
         cur_sp = list(section_path)
     flush("page_end")
-    return [c for c in out if c["text"].strip()]
+    final = []
+    for c in out:                                      # size guard: never emit a text chunk above max_tokens
+        if c["content_type"] == "text" and tok(c["text"]) > cc.max_tokens:
+            for k, piece in enumerate(_split_long(c["text"], tok, cc.max_tokens - 4)):
+                final.append({**c, "text": piece, "overlap": c.get("overlap", 0) if k == 0 else 0})
+        else:
+            final.append(c)
+    return [c for c in final if c["text"].strip()]

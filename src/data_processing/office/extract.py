@@ -298,8 +298,10 @@ def extract_office(path: str, *, sha256: str, file_paths: list[str], category: s
                     "table_role": role, "table_role_rule": role_rule, "row_role_provenance": "derived",
                     "row_roles": [role] * (len(rows) - hn), "cells": [], "rows": rows, "rows_expanded": rows,
                     "merged_cells": b.get("merged", []), "markdown": full, "footnotes": [], "method": b["method"],
-                    "verification": {"method": "native_structured_cells", "cells_compared_with_pdfium": 0, "cells_agree": 0},
-                    "provenance": "extracted", "verification_status": "verified", "warnings": []})
+                    "verification": {"method": "native_structured_cells", "cell_text": "verified",
+                                     "structure": "header_detected" if hn else "header_not_detected",
+                                     "semantics": "not_checked", "cells_compared_with_pdfium": 0, "cells_agree": 0},
+                    "provenance": "extracted", "verification_status": "verified" if hn else "unverified", "warnings": []})
                 prec["table_ids"].append(tid)
                 unit_text.append(full)
                 pieces.append(("table", None, {"section": section, "tid": tid, "cap": cap, "head": head_md, "body": body_md,
@@ -378,7 +380,8 @@ def extract_office(path: str, *, sha256: str, file_paths: list[str], category: s
                    "product_candidates": cands, "table_ids": [c["tid"]] if c.get("tid") else [], "image_ids": [],
                    "fact_ids": [], "row_role": c.get("role"), "part": c.get("part"), "tokens": tok(c["text"]),
                    "overlap_tokens": c.get("overlap", 0), "ocr": False, "provenance": "extracted",
-                   "verification_status": "verified", "warnings": [], "schema_version": SCHEMA_VERSION,
+                   "verification_status": next((t["verification_status"] for t in res["tables"] if t["table_id"] == c.get("tid")), "verified"),
+                   "warnings": [], "schema_version": SCHEMA_VERSION,
                    "record_type": "chunk"}
             assert list(rec)[:11] == NITISH_KEYS
             res["chunks"].append(rec)

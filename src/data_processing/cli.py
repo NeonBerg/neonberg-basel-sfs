@@ -108,9 +108,17 @@ def cmd_extract(a):
     for r in sorted(rows, key=lambda r: r["rel_path"]):
         uniq.setdefault(r["sha256"], r)
     done = set() if a.force else cached_doc_ids(shard)
+    only = set(json.loads(Path(a.doc_ids_file).read_text())) if a.doc_ids_file else None
+    if only is not None:
+        done = set()
     tasks = [{"path": str(dataset / r["rel_path"]), "sha256": h, "file_paths": sorted(aliases[h]),
               "category": r["top_dir_label"], "shard": a.shard}
-             for h, r in sorted(uniq.items(), key=lambda kv: -int(kv[1]["size"])) if f"d_{h[:16]}" not in done]
+             for h, r in sorted(uniq.items(), key=lambda kv: -int(kv[1]["size"]))
+             if f"d_{h[:16]}" not in done and (only is None or f"d_{h[:16]}" in only)]
+    ocr_store = {}
+    if a.reuse_ocr and (shard / "ocr_store.json").exists():         # saved OCR results: merged again, no re-OCR
+        from data_processing.ocr.recover import merge as ocr_merge
+        ocr_store = json.loads((shard / "ocr_store.json").read_text(encoding="utf-8"))
     say(f"extract: {len(rows)} PDF files (categories {sorted(set(a.categories))}{' + gold sources' if a.gold else ''}), {len(uniq)} unique, "
         f"{len(uniq) - len(tasks)} cached, {len(tasks)} to process, {a.workers} workers")
     t0 = time.perf_counter()
@@ -130,6 +138,8 @@ def cmd_extract(a):
                 res = fu.result()
                 did = res["manifest"][0]["doc_id"]
                 timings.append({**res.pop("_timing"), "pages": res["manifest"][0].get("pages")})
+                if did in ocr_store:
+                    ocr_merge(res, ocr_store[did], a.ocr_engine)
                 try:
                     write_doc_cache(shard, did, res)
                 except Exception:
@@ -642,6 +652,9 @@ def main():
     e.add_argument("--workers", type=int, default=3)
     e.add_argument("--force", action="store_true", help="re-extract cached documents")
     e.add_argument("--stall-timeout", type=int, default=900)
+    e.add_argument("--doc-ids-file", help="JSON list of doc_ids to re-extract (targeted rerun; others stay cached)")
+    e.add_argument("--reuse-ocr", action="store_true", help="merge saved OCR results (<shard>/ocr_store.json) again")
+    e.add_argument("--ocr-engine", default="tesseract v5.4.0.20240606")
     v = sub.add_parser("verify")
     v.add_argument("--shard", default="pdf_core")
     v.add_argument("--hash", action="store_true", help="also re-hash source files")

@@ -88,7 +88,7 @@ In the overview (Excel file) the fasteners have the ending N.g. which means
 "New generation".
 ETA 2017
 As you know we will update our ETA-08/0262 for flat roof fasteners this year.
-Amongst others also the new fastener versions of IR2-4,8; IR2-C-4,8 and BS4,8 will be included with new and high characteristic values. We expect the
+Amongst others also the new fastener versions of IR2-4,8; IR2-C-4,8 and BS-4,8 will be included with new and high characteristic values. We expect the
 updated ETA in Q3/2017.
 Also the Expert`s report (Gutachten) from IPU Karlsruhe, which is the basis
 document for the ETA will follow soon. In the Expert`s report the new

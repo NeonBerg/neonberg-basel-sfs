@@ -160,6 +160,49 @@ class PilotTests(unittest.TestCase):
         self.assertIn("XF-100", cands)
         self.assertNotIn("EN-14592", cands)
 
+    # ---------------- v0.2 corrections
+    def test_strict_cell_comparison(self):
+        from data_processing.pdf_engine.engine import _strict
+        self.assertEqual(_strict("4,8 – 5"), _strict("4,8-5"))           # dash glyph variants are the same symbol
+        self.assertEqual(_strict("Befes-\ntigung"), _strict("Befes\x02tigung"))   # pdfium line-break hyphen marker
+        self.assertNotEqual(_strict("4,8"), _strict("4.8"))             # decimal separator kept
+        self.assertNotEqual(_strict("-5"), _strict("5"))                 # sign kept
+        self.assertNotEqual(_strict("1234567"), _strict("1243567"))     # character order kept
+
+    def _big_table(self, n_cols, cell, foot=()):
+        from data_processing.pdf_engine.engine import _table_markdown
+        rows = [[f"H{c} [mm]" for c in range(n_cols)], [f"99001{c:02d}" if c == 0 else cell for c in range(n_cols)],
+                ["9900200"] + ["7"] * (n_cols - 1)]
+        full, header_md, body, ft, hr, ds, src = _table_markdown({"rows": rows}, {"text": "Spec table"},
+                                                                 [{"text": f} for f in foot])
+        cols = [{"col": c, "header_path": [rows[0][c]]} for c in range(n_cols)]
+        return {"full": full, "header_md": header_md, "body": body, "foot": ft, "caption": "Spec table",
+                "columns": cols, "data_rows": rows[1:], "id_values": [[rows[1][0]], ["9900200"]]}
+
+    def test_oversized_row_split_into_records_without_loss(self):
+        from data_processing.common.contract import TokenCounter
+        from data_processing.pdf_engine.engine import _table_chunks
+        tok = TokenCounter()
+        el = self._big_table(6, "lorem ipsum dolor sit amet. " * 150, foot=["1) valid for steel"])
+        parts = _table_chunks(el, tok, 768)
+        self.assertTrue(all(tok(p["text"]) <= 768 for p in parts))
+        rec = [p for p in parts if p["table_format"] == "record"]
+        self.assertTrue(rec and all("Table row 1 — 9900100" in p["text"] for p in rec))   # subject kept in every part
+        self.assertTrue(all("1) valid for steel" in p["text"] for p in parts))           # condition kept
+        joined = " ".join(p["text"] for p in rec)
+        self.assertEqual(joined.count("lorem"), 150 * 5)                                     # nothing truncated
+        self.assertIn("H3 [mm]", joined)                                                     # header + unit kept
+        self.assertTrue(any(p["table_format"] == "rows" and "| 9900200 |" in p["text"] for p in parts))
+
+    def test_oversized_header_and_footnotes(self):
+        from data_processing.common.contract import TokenCounter
+        from data_processing.pdf_engine.engine import _table_chunks
+        tok = TokenCounter()
+        el = self._big_table(3, "12", foot=["2) " + "condition text " * 400])
+        parts = _table_chunks(el, tok, 768)
+        self.assertTrue(all(tok(p["text"]) <= 768 for p in parts))
+        self.assertEqual(" ".join(p["text"] for p in parts if p["table_format"] == "conditions").count("condition text"), 400)
+
     # ---------------- verification gates
     def test_verify_clean(self):
         rep = verify_shard(self.shard, self.dataset, check_hash=True)

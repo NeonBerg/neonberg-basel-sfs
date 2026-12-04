@@ -10,7 +10,7 @@ file_path: "Catalogues/FR/catalogue etanch├®it├® 2025 final.pdf"
 file_paths: ["Catalogues/FR/catalogue etanch├®it├® 2025 final.pdf"]
 category: D01
 pages: 136
-extractor: "neonberg-pdf-engine 0.1.0"
+extractor: "neonberg-pdf-engine 0.2.0"
 ---
 
 <!-- page 1 | id d_fae9954622bfea6d:p0001 | class fullpage_image_with_text_layer | status partial -->
@@ -136,6 +136,7 @@ bac acier plein IRF-4.8
 bac acier perforé ou
 crevé
 bois IWF-5.2
+béton TI-6.3 90 TI-T25-6,3 / RP50 / RP75
 béton cellulaire - - LBS-S-T25-8.0 104 - - - -
 supports critiques Alu : TPR-L-6.3 108 - - - - - -
 
@@ -143,7 +144,7 @@ supports critiques Alu : TPR-L-6.3 108 - - - - - -
 SFS | Etanchéité | Catalogue France 2025 7
 Une gamme complète
 Toutes les fixations pour la pose de vos
-supports d’étanchéité sur différents supports (acier épais, mince, bois...)
+supports d’étanchéité sur différents sup-ports (acier épais, mince, bois...)
 Fixation de bacs Outillage
 Nous vous proposons tous les outils et
 accessoires nécessaires à la pose des
@@ -156,7 +157,7 @@ vos isolants sur différents supports.
 <!-- page 8 | id d_fae9954622bfea6d:p0008 | class text | status ok -->
 8 SFS | Etanchéité | Catalogue France 2025
 ETA – Agrément Technique Européen
-Les ETA (Agrément Technique Européen) sont une appréciation technique de l’aptitude à l’emploi d’un produit pour une fin déterminée, basée sur la satisfaction des exigences essentielles pour la construction, selon les caractéristiques intrinséques de ce produit
+Les ETA (Agrément Technique Européen) sont une appréciation technique de l’aptitude à l’emploi d’un produit pour une fin détermi-née, basée sur la satisfaction des exigences essentielles pour la construction, selon les caractéristiques intrinséques de ce produit
 et les conditions établies de mise en œuvre et d’utilisation. Les ETA sont délivrés par un organisme agréé à cet effet par l’Etat
 membre.
 Un aperçu des Agréments Techniques Européens
@@ -173,10 +174,10 @@ l’exclusion des garanties offertes par votre contrat d’assurance.
 Un aperçu des Agréments
 DTU-43.1 Etanchéité des toitures-terrasses et toitures inclinées avec éléments
 porteurs en maçonnerie en climat de plaine
-DTU-43.3 Mise en œuvre des toitures en tôles d’acier nervurées avec revêtement d’étanchéité
+DTU-43.3 Mise en œuvre des toitures en tôles d’acier nervurées avec revête-ment d’étanchéité
 DTU-43.4 Toitures en éléments porteurs en bois et panneaux dérivés du bois
 avec revêtements d’étanchéité
-DTU-43.5 Réfection des ouvrages d’étanchéité des toitures-terrasses ou inclinés
+DTU-43.5 Réfection des ouvrages d’étanchéité des toitures-terrasses ou incli-nés
 Autres normes
 Autres normes européennes.
 Un aperçu
@@ -346,7 +347,7 @@ support d'étanchéité
 A2 Acier inoxydable
 austénitique A2 A4 T Acier cémenté A Aluminium Acier inoxydable
 austénitique A4
-<!-- table d_fae9954622bfea6d:p0017:t01 | status verified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0017:t01 | status unverified | method pdfplumber.lines -->
 **Acier Page  Inox Page  Accessoires Page**
 
 | A2 | T | Plaquette |
@@ -370,30 +371,10 @@ austénitique A4
 |  |  |  |
 |  |  |  |
 T SD3-H15-6.3 18 1 A2 SX3-S16-6.0 22 8 A2 T Plaquette 32
-<!-- table d_fae9954622bfea6d:p0017:t02 | status verified | method pdfplumber.lines -->
-|  | Inox |  | Page |  |
-|---|---|---|---|---|
-| A2 |  | SX3-S16-6.0 | 22 | 8 |
-| A2 |  | SX5-S16-5.5 | 23 | 9 |
-| A2 |  | SX14-S16-5.5 | 24 | 10 |
-| A2 |  | SXW-S16-5.5 | 25 | 11 |
-| A2 |  | SL2-S-S14-5.5 | 27 | 12 |
-| A2 | A4 | ASC-D-48125 | 28 | 13 |
-| A | T | Polygrip | 29 | 14 |
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
+T SD6-H15-5.5 19 2 A2 SX5-S16-5.5 23 9
 T SD14-H15-5.5 20 3 A2 SX14-S16-5.5 24 10
 T SW3-H15-6.5 21 4 A2 SXW-S16-5.5 25 11
+T SL2-4.8 26 5 A2 SL2-S-S14-5.5 27 12
 T SD2-6.3 30 6 A2 A4 ASC-D-48125 28 13
 T SD2-D13/T25-4.8 31 7 A T Polygrip 29 14
 3
@@ -411,7 +392,7 @@ T SD2-D13/T25-4.8 31 7 A T Polygrip 29 14
 1
 6
 7
-<!-- table d_fae9954622bfea6d:p0017:t03 | status verified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0017:t02 | status verified | method pdfplumber.lines -->
 | Acier |  | Page |  |
 |---|---|---|---|
 | T | SD3-H15-6.3 | 18 | 1 |
@@ -433,6 +414,28 @@ T SD2-D13/T25-4.8 31 7 A T Polygrip 29 14
 |  |  |  |  |
 |  |  |  |  |
 |  |  |  |  |
+<!-- table d_fae9954622bfea6d:p0017:t03 | status verified | method pdfplumber.lines -->
+|  | Inox |  | Page |  |
+|---|---|---|---|---|
+| A2 |  | SX3-S16-6.0 | 22 | 8 |
+| A2 |  | SX5-S16-5.5 | 23 | 9 |
+| A2 |  | SX14-S16-5.5 | 24 | 10 |
+| A2 |  | SXW-S16-5.5 | 25 | 11 |
+| A2 |  | SL2-S-S14-5.5 | 27 | 12 |
+| A2 | A4 | ASC-D-48125 | 28 | 13 |
+| A | T | Polygrip | 29 | 14 |
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
+|  |  |  |  |  |
 <!-- image d_fae9954622bfea6d:p0017:i01 | 562x412 | asset pending (image workstream) -->
 
 <!-- page 18 | id d_fae9954622bfea6d:p0018 | class text | status ok -->
@@ -580,7 +583,7 @@ Fixation de bac support d'étanchéité sur ossatures acier mince.
 Matière
 Fixation bi-métal en acier austénitique inoxydable A2/A4.
 Rondelle d'étanchéité en acier inoxydable A2/A4 avec joint
-EPDM vulcanisé. Pointe foret en acier trempé traitée anticorrosion.
+EPDM vulcanisé. Pointe foret en acier trempé traitée anti-corrosion.
 Conformité
 Caractéristiques et avantages
 - Pointe autoperceuse pour une installation rapide
@@ -615,7 +618,7 @@ Fixation de bac support d'étanchéité sur ossatures acier mince.
 Matière
 Fixation bi-métal en acier austénitique inoxydable A2/A4.
 Rondelle d'étanchéité en acier inoxydable A2/A4 avec joint
-EPDM vulcanisé. Pointe foret en acier trempé traitée anticorrosion.
+EPDM vulcanisé. Pointe foret en acier trempé traitée anti-corrosion.
 Conformité
 Caractéristiques et avantages
 - Pointe autoperceuse pour une installation rapide
@@ -686,9 +689,9 @@ SX14-S16/A4-5,5×40-A4 500 40 0–12 1585191
 SX14-S16/A4-5,5×55-A4 250 55 0–27 1585194
 APPROVED
 <!-- table d_fae9954622bfea6d:p0024:t02 | status unverified | method pdfplumber.lines -->
-| CLmax 17 5.5 L HEX8 | CLmax 17 5.5 L HEX8 |
+| L HEX8 5.5 CLmax 17 | L HEX8 5.5 CLmax 17 |
 |---|---|
-| CLmax 17 5.5 L HEX8 | CLmax 17 5.5 L HEX8 |
+| L HEX8 5.5 CLmax 17 | L HEX8 5.5 CLmax 17 |
 <!-- table d_fae9954622bfea6d:p0024:t03 | status verified | method pdfplumber.lines -->
 | Cond. | L | CL |
 |---|---|---|
@@ -826,7 +829,7 @@ D
 <!-- page 29 | id d_fae9954622bfea6d:p0029 | class text | status ok -->
 Toutes les dimensions sont en mm SFS | Etanchéité | Catalogue France 2025 29
 1
-<!-- table d_fae9954622bfea6d:p0029:t01 | status verified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0029:t01 | status unverified | method pdfplumber.lines -->
 **Désignation Cond. D L dk dm CLmet Pré-perçage Ø**
 
 | 500 | 4.8 | 10 | 9.5 | 2.7 | 0.5-6.5 | 4.9 |
@@ -945,7 +948,7 @@ sur bac acier plein
 A2 Acier inoxydable
 austénitique A2 A4 T Acier cémenté PA Polyamide Acier inoxydable
 austénitique A4 PP Polypropylène
-<!-- table d_fae9954622bfea6d:p0033:t01 | status verified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0033:t01 | status unverified | method pdfplumber.lines -->
 **isofast® isotak®**
 
 | A | IR2-S-4.8 |
@@ -968,7 +971,7 @@ austénitique A4 PP Polypropylène
 |  |  |
 |  |  |
 |  |  |
-<!-- table d_fae9954622bfea6d:p0033:t02 | status verified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0033:t02 | status unverified | method pdfplumber.lines -->
 **Acier Page Inox Page Acier Page Inox Page**
 
 | T | IRF-4.8 |
@@ -994,7 +997,7 @@ austénitique A4 PP Polypropylène
 T IRF-4.8 34 A IR2-S-4.8 38 T BS-4.8 / RP50-RP75 40 A BS-S-4.8 / RP50-RP75 46
 T IR2-4.8 36 T BS-4.8 / TPA50 - TPA-P-70 42 A BS-S-4.8/TPA50 - TPA-P-70 48
 T BS-4.8 / TSU - RP75 44 A BS-S-4.8 / TSU - RP75 50
-<!-- table d_fae9954622bfea6d:p0033:t03 | status verified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0033:t03 | status unverified | method pdfplumber.lines -->
 | T | BS-4.8 / RP50-RP75 |
 |---|---|
 | T | BS-4.8 / TPA50 - TPA-P-70 |
@@ -1015,7 +1018,7 @@ T BS-4.8 / TSU - RP75 44 A BS-S-4.8 / TSU - RP75 50
 |  |  |
 |  |  |
 |  |  |
-<!-- table d_fae9954622bfea6d:p0033:t04 | status verified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0033:t04 | status unverified | method pdfplumber.lines -->
 | A | BS-S-4.8 / RP50-RP75 |
 |---|---|
 | A | BS-S-4.8/TPA50 - TPA-P-70 |
@@ -1107,17 +1110,18 @@ Acier galvanisé - Revêtement anticorrosion 15 cycles Kesternich
 | 1 000 | Pour revêtement bitumineux |  |  |  |  |  |  |  | 1637507 |
 | 1 000 | Pour revêtement bitumineux |  |  |  |  |  |  |  | 1637507 |
 | 500 | Pour revêtement synthétique |  |  |  |  | 8.5 | 8.5 |  | 1637507 |
-| 500 | Pour revêtement synthétique |  |  | 04 |  | 28 | 5.4 |  |  |
-| 500 | Pour revêtement synthétique |  |  |  |  | 40 0.8 | 40 0.8 |  |  |
-| 500 | Pour isolant |  | 03 |  | 03 |  |  |  |  |
-| 500 | Pour isolant |  | 03 | 03 | 03 | 8.3 46 5.4 0.8 | 8.3 46 5.4 0.8 | 1637506 | 1637506 |
+| 500 | Pour revêtement synthétique |  |  | 40 |  | 82 | 4.5 |  |  |
+| 500 | Pour revêtement synthétique |  |  |  |  | 0.8 40 | 0.8 40 |  |  |
+| 500 | Pour isolant |  | 30 |  | 30 |  |  |  |  |
+| 500 | Pour isolant |  | 30 | 30 | 30 | 0.8 64 8.34.5 | 0.8 64 8.34.5 | 1637506 | 1637506 |
 |  |  |  |  |  |  |  |  |  |  |
+IRF-40 1 000 Pour revêtement
+1637508
 IRF-40X40 1 000 Pour revêtement
 IRF-82X40 500 Pour revêtement
 IRF-64X64 500 Pour isolant
-1637506
 Outils et accessoires
-<!-- table d_fae9954622bfea6d:p0035:t02 | status verified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0035:t02 | status unverified | method pdfplumber.lines -->
 **Désignation Description Code**
 
 | Porte embout 1/4 |  |
@@ -1127,6 +1131,10 @@ Outils et accessoires
 Bit holder ZA-1/4"-58 Porte embout 1/4 1162306
 T25-25-HEX1/4" Embout T25. Longueur 25 mm 24008
 T25-49-HEX1/4" Embout T25. Longueur 49 mm 57537
+8.44.5
+40
+8.54.5
+40
 8.54.5
 
 <!-- page 36 | id d_fae9954622bfea6d:p0036 | class text | status ok -->
@@ -1206,35 +1214,33 @@ IR2-M-4,8X200 750 200 75 1614908
 IR2-M-4,8X220 750 220 75 1614898
 IR2-M-4,8X240 750 240 75 1614899
 2
-<!-- table d_fae9954622bfea6d:p0037:t01 | status unverified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0037:t01 | status verified | method pdfplumber.lines -->
 **Plaquettes de répartition**
 
 | evêtement Cond. | anticorrosion 15 cycles Description | Kesternich |  |
 |---|---|---|---|
-| 500 | Pour revêtement d'étanchéité bitumineux |  | 7.2 04 1.5 1 |
-| 100 | Pour revêtement synthétique |  | 8 28 1.5 40 1 |
-| 100 | Pour isolant |  | 7.2 07 1.5 1 |
+| 500 | Pour revêtement d'étanchéité bitumineux |  | 1 40 7.25.1 |
+| 100 | Pour revêtement synthétique |  | 82 40 1 85.1 |
+| 100 | Pour isolant |  | 1 70 7.25.1 |
 Matière :
+Acier galvanisé - Revêtement anticorrosion 15 cycles Kesternich
 Désignation Cond. Description Code
-d'étanchéité
-bitumineux
-40
+IR-40X40 500 Pour revêtement
 1795130
 IR-82X40 100 Pour revêtement
-40 1
 9479858
 IF-70X70 100 Pour isolant
 25605
 Outils et accessoires
-<!-- table d_fae9954622bfea6d:p0037:t02 | status verified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0037:t02 | status unverified | method pdfplumber.lines -->
 **Désignation Description Code**
 
 | Machine de pose automatique pour la mise en œuvre de fixations magasinées IR2-M-4,8 et IR2-S-M-4,8 et plaquettes de répartition IR-82×40, IF/IG-C-82×40 et IF-70×70. | Voir page 124 |
 |---|---|
 | Douille pour la mise en œuvre des vis IR2-4.8xL |  |
-IF-70×70.
+IF240-B-M Machine de pose automatique pour la mise en œuvre
 Voir page 124 1750262
-DOUILLE 1/4-8MM-MAGNETIQUE
+DOUILLE 1/4-8MM-MA-GNETIQUE
 Douille pour la mise en œuvre des vis IR2-4.8xL 1638833
 <!-- table d_fae9954622bfea6d:p0037:t03 | status verified | method pdfplumber.lines -->
 | Cond. | L | TL |
@@ -1333,34 +1339,32 @@ IR2-S-M-4,8×220 750 220 75 1614903
 IR2-S-M-4,8×240 750 240 75 1614904
 Installation possible seulement avec IF240, IF240-B
 Outils et accessoires
-<!-- table d_fae9954622bfea6d:p0039:t02 | status verified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0039:t02 | status unverified | method pdfplumber.lines -->
 **Désignation Description Code**
 
 | Machine de pose automatique pour la mise en œuvre de fixations magasinées IR2-M-4,8 et IR2-S-M-4,8 et plaquettes de répartition IR-82×40, IF/IG-C-82×40 et IF-70×70. | Voir page 124 |
 |---|---|
 | Porte douille. Entrée 1/4 - Pour douille 3/8" |  |
 | Douille pour la mise en œuvre de vis avec tête hexagonale |  |
-IF-70×70.
+IF240-B-M Machine de pose automatique pour la mise en œuvre
 Voir page 124 1750262
 ZA-1/4"-50 Porte douille. Entrée 1/4 - Pour douille 3/8" 7645
 E380-3/8"-34 Douille pour la mise en œuvre de vis avec tête
 8018
-<!-- table d_fae9954622bfea6d:p0039:t03 | status unverified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0039:t03 | status verified | method pdfplumber.lines -->
 **Plaquettes de répartition**
 
 | evêtement Cond. | anticorrosion 15 cycles Description | Kesternich |  |
 |---|---|---|---|
-| 500 | Pour revêtement d'étanchéité bitumineux |  | 7.2 04 1.5 1 |
-| 100 | Pour revêtement synthétique |  | 8 28 1.5 40 1 |
-| 100 | Pour isolant |  | 7.2 07 1.5 1 |
+| 500 | Pour revêtement d'étanchéité bitumineux |  | 1 40 7.25.1 |
+| 100 | Pour revêtement synthétique |  | 82 40 1 85.1 |
+| 100 | Pour isolant |  | 1 70 7.25.1 |
 Matière :
+Acier galvanisé - Revêtement anticorrosion 15 cycles Kesternich
 Désignation Cond. Description Code
-d'étanchéité
-bitumineux
-40
+IR-40X40 500 Pour revêtement
 1795130
 IR-82X40 100 Pour revêtement
-40 1
 9479858
 IF-70X70 100 Pour isolant
 25605
@@ -1473,17 +1477,21 @@ Lg de vis
 Code
 Cond. Code
 Cond.
+140 120 60 1828333 250 1841191 250
+160 120 80 1828336 250 1841509 250
+170 150 60 1828340 250 1841513 250
+190 150 80 1828353 250 1841522 250
+200 180 60 1828410 250 1841533 250
 220 180 80 1828444 250 1841537 250
 230 210 60 1828447 250 1841539 250
 240 210 70 1828449 250 1841553 250
-250 210 80 1828450 250 1841592 250
 260 210 90 1828451 250 1841593 250
 270 210 100 1828472 250 1841595 250
 280 210 110 1841182 250 1841596 250
 290 210 120 1841183 250 1841605 250
 300 210 130 1841184 250 1841612 250
 Outils et accessoires
-<!-- table d_fae9954622bfea6d:p0041:t02 | status verified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0041:t02 | status unverified | method pdfplumber.lines -->
 **Désignation Description Code**
 
 | Arbre d'entrainement pour la pose isotak® |  |
@@ -1611,6 +1619,9 @@ Lg de vis
 Code
 prémonté
 Cond.
+90 70 60 1632746 250
+100 70 70 1632747 250
+110 70 80 1632748 250
 120 100 60 1632780 250
 130 100 70 1632781 250
 140 100 80 1632782 250
@@ -1632,7 +1643,7 @@ Cond.
 300 230 110 1632914 250
 2
 Outils et accessoires
-<!-- table d_fae9954622bfea6d:p0043:t02 | status verified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0043:t02 | status unverified | method pdfplumber.lines -->
 **Désignation Description Code**
 
 | Arbre d'entrainement pour la pose isotak® |  |
@@ -1761,10 +1772,14 @@ Lg de vis
 Code
 Cond. Code
 Cond.
+140 120 60 1841626 250 1841191 250
+160 120 80 1841922 250 1841509 250
+170 150 60 1841932 250 1841513 250
+190 150 80 1841943 250 1841522 250
+200 180 60 1841944 250 1841533 250
 220 180 80 1841948 250 1841537 250
 230 210 60 1841949 250 1841539 250
 240 210 70 1841950 250 1841553 250
-250 210 80 1841951 250 1841592 250
 260 210 90 1841952 250 1841593 250
 270 210 100 1841953 250 1841595 250
 280 210 110 1841954 250 1841596 250
@@ -1772,7 +1787,7 @@ Cond.
 300 210 130 1841956 250 1841612 250
 2
 Outils et accessoires
-<!-- table d_fae9954622bfea6d:p0045:t02 | status verified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0045:t02 | status unverified | method pdfplumber.lines -->
 **Désignation Description Code**
 
 | Arbre d'entrainement pour la pose isotak® |  |
@@ -1785,7 +1800,7 @@ Arbre d'entrainement pour la pose isotak® 1379406
 1379407
 ZA¼"-M6-EXT100 Extension arbre d'entrainement pour la pose
 1368677
-T25-32-M6-RING Embout T25 pour arbre d'entrainement. Avec bague de maintien des fûts RP50/RP75/tsu.
+T25-32-M6-RING Embout T25 pour arbre d'entrainement. Avec ba-gue de maintien des fûts RP50/RP75/tsu.
 1712465
 Informations complémentaires
 TSU : CF page 116
@@ -1877,6 +1892,15 @@ Isolant Lg de fût
 | 210 | 1814916 | 1713511 | 140 |
 Code
 BS-S-4.8
+80 60 1713459 1713491 60 1747540
+90 60 1713459 1713491 80 1747541
+100 60 1713459 1713491 80 1747541
+110 90 1814915 1713492 60 1747540
+120 90 1814915 1713492 80 1747541
+130 90 1814915 1713492 80 1747541
+140 120 1713463 1713494 60 1747540
+150 120 1713463 1713494 80 1747541
+160 120 1713463 1713494 80 1747541
 170 150 1713471 1713498 60 1747540
 180 150 1713471 1713498 80 1747541
 190 150 1713471 1713498 80 1747541
@@ -1894,7 +1918,7 @@ BS-S-4.8
 Prémontage à la demande
 2
 Outils et accessoires
-<!-- table d_fae9954622bfea6d:p0047:t02 | status verified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0047:t02 | status unverified | method pdfplumber.lines -->
 **Désignation Description Code**
 
 | Arbre d'entrainement pour la pose isotak® |  |
@@ -1907,7 +1931,7 @@ Arbre d'entrainement pour la pose isotak® 1379406
 1379407
 ZA¼"-M6-EXT100 Extension arbre d'entrainement pour la pose
 1368677
-T25-32-M6-RING Embout T25 pour arbre d'entrainement. Avec bague de maintien des fûts RP50/RP75/TSU.
+T25-32-M6-RING Embout T25 pour arbre d'entrainement. Avec ba-gue de maintien des fûts RP50/RP75/TSU.
 1712465
 Informations complémentaires
 RP50 : CF page 112
@@ -2003,6 +2027,11 @@ sont à ajouter à l'épaisseur d'isolant
 Isolant Lg de fût
 Code
 BS-S-4.8
+90 70 1587374 60 1747540
+100 70 1587374 80 1747541
+110 70 1587374 80 1747541
+120 100 1587642 60 1747540
+130 100 1587642 80 1747541
 140 100 1587642 80 1747541
 150 130 1587648 60 1747540
 160 130 1587648 80 1747541
@@ -2025,7 +2054,7 @@ BS-S-4.8
 330 230 1587662 140 1747544
 2
 Outils et accessoires
-<!-- table d_fae9954622bfea6d:p0049:t02 | status verified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0049:t02 | status unverified | method pdfplumber.lines -->
 **Désignation Description Code**
 
 | Arbre d'entrainement pour la pose isotak® |  |
@@ -2132,6 +2161,12 @@ Isolant Lg de fût
 | 210 | 1713521 | 1713511 | 140 |
 Code
 BS-S-4.8
+80 60 1713516 1713491 60 1747540
+90 60 1713516 1713491 80 1747541
+100 60 1713516 1713491 80 1747541
+110 90 1913517 1713492 60 1747540
+120 90 1913517 1713492 80 1747541
+130 90 1913517 1713492 80 1747541
 140 120 1713518 1713494 60 1747540
 150 120 1713518 1713494 80 1747541
 160 120 1713518 1713494 80 1747541
@@ -2141,6 +2176,7 @@ BS-S-4.8
 200 180 1713520 1713499 60 1747540
 210 180 1713520 1713499 80 1747541
 220 180 1713520 1713499 80 1747541
+230 210 1713521 1713511 60 1747540
 240 210 1713521 1713511 80 1747541
 250 210 1713521 1713511 80 1747541
 260 210 1713521 1713511 100 1747542
@@ -2151,7 +2187,7 @@ BS-S-4.8
 Prémontage sur demande
 2
 Outils et accessoires
-<!-- table d_fae9954622bfea6d:p0051:t02 | status verified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0051:t02 | status unverified | method pdfplumber.lines -->
 **Désignation Description Code**
 
 | Arbre d'entrainement pour la pose isotak® |  |
@@ -2183,7 +2219,7 @@ sur bac acier perforé ou crevé
 A2 Acier inoxydable
 austénitique A2 A4 T Acier cémenté PA Polyamide Acier inoxydable
 austénitique A4 PP Polypropylène
-<!-- table d_fae9954622bfea6d:p0053:t01 | status verified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0053:t01 | status unverified | method pdfplumber.lines -->
 **isofast® isotak®**
 
 | T | BS-6.7 / RP50 - RP75 |
@@ -2206,7 +2242,7 @@ austénitique A4 PP Polypropylène
 |  |  |
 |  |  |
 |  |  |
-<!-- table d_fae9954622bfea6d:p0053:t02 | status verified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0053:t02 | status unverified | method pdfplumber.lines -->
 **Acier Page Inox Page Acier Page Inox Page**
 
 | T | IRFP-6,3 |
@@ -2250,7 +2286,7 @@ IRFP-6,3X220 100 220 50 1639122
 IRFP-6,3X240 100 240 50 1639123
 Application
 Fixation d'isolant et de revêtement d'étanchéité sur bac acier
-perforé ou crevé. Y compris sur isolant de classe de compressibilité < 100 kPa.
+perforé ou crevé. Y compris sur isolant de classe de compressi-bilité < 100 kPa.
 Matière
 Acier cémenté.
 Revêtement anticorrosion résistant à 15 cycles Kesternich.
@@ -2287,31 +2323,29 @@ L
 <!-- page 55 | id d_fae9954622bfea6d:p0055 | class text | status ok -->
 SFS | Etanchéité | Catalogue France 2025 55
 3
-<!-- table d_fae9954622bfea6d:p0055:t01 | status unverified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0055:t01 | status verified | method pdfplumber.lines -->
 **Plaquettes de répartition**
 
 | evêtement Cond. | anticorrosion 15 cycles Description | Kesternich |  |  |  |
 |---|---|---|---|---|---|
-| 1 000 | Pour revêtement bitumineux |  |  | 7.9 04 2.6 |  |
+| 1 000 | Pour revêtement bitumineux |  |  | 40 7.96.2 |  |
 | 1 000 | Pour revêtement bitumineux |  |  | 0.8 | 1637512 1637511 |
-| 1 000 | Pour revêtement bitumineux |  |  | 8 04 2.6 0.8 | 1637512 1637511 |
+| 1 000 | Pour revêtement bitumineux |  |  | 0.8 40 86.2 | 1637512 1637511 |
 | 500 | Pour revêtement synthétique |  |  | 7.9 | 1637512 1637511 |
-| 500 | Pour revêtement synthétique |  |  | 28 2.6 0.8 40 |  |
-| 500 | Pour isolant |  |  | 7.8 46 2.6 0.8 |  |
+| 500 | Pour revêtement synthétique |  |  | 0.8 82 40 6.2 |  |
+| 500 | Pour isolant |  |  | 0.8 64 7.86.2 |  |
 Matière :
 Acier galvanisé - Revêtement anticorrosion 15 cycles Kesternich
 Désignation Cond. Description Code
+IRFP-40x40 1 000 Pour revêtement
+1637509
 IRFP-40 1 000 Pour revêtement
-bitumineux
 IRFP-82x40 500 Pour revêtement
-40
 7.96.2
-1637511
 IRFP-64x64 500 Pour isolant
-64
 1637510
 Outils et accessoires
-<!-- table d_fae9954622bfea6d:p0055:t02 | status verified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0055:t02 | status unverified | method pdfplumber.lines -->
 **Désignation Description Code**
 
 | Porte embout 1/4 |  |
@@ -2372,24 +2406,22 @@ L
 <!-- page 57 | id d_fae9954622bfea6d:p0057 | class text | status ok -->
 SFS | Etanchéité | Catalogue France 2025 57
 3
-<!-- table d_fae9954622bfea6d:p0057:t01 | status unverified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0057:t01 | status verified | method pdfplumber.lines -->
 **Plaquettes de répartition**
 
 | evêtement Cond. | anticorrosion 15 cycles Description | Kesternich |  |
 |---|---|---|---|
-| 100 | Pour revêtement bitumineux et synthétique |  | 7.5 28 8.6 1 40 |
-| 100 | Pour isolant |  | 6.6 07 7 1 |
+| 100 | Pour revêtement bitumineux et synthétique |  | 1 82 40 7.56.8 |
+| 100 | Pour isolant |  | 1 70 6.6 7 |
 Matière :
 Acier galvanisé - Revêtement anticorrosion 15 cycles Kesternich
 Désignation Cond. Description Code
-bitumineux et
-82
-40
+IRP-82X40 100 Pour revêtement
 1192320
 ID-70x70 100 Pour isolant
 1756722
 Outils et accessoires
-<!-- table d_fae9954622bfea6d:p0057:t02 | status verified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0057:t02 | status unverified | method pdfplumber.lines -->
 **Désignation Description Code**
 
 | Porte embout 1/4 |  |
@@ -2477,19 +2509,23 @@ Lg de vis
 Code
 Cond. Code
 Cond.
+110 90 60 1842035 250 1842122 250
+130 90 80 1842036 250 1842124 250
+140 120 60 1842011 250 1842037 250
+160 120 80 1842022 250 1842042 250
+170 150 60 1842023 250 1842052 250
+190 150 80 1842024 250 1842056 250
 200 180 60 1842025 250 1842057 250
-210 180 80 1842028 250 1842062 250
 220 180 80 1842028 250 1842062 250
 230 210 60 1842031 250 1842108 250
 240 210 80 1842032 250 1842112 250
-250 210 80 1842032 250 1842112 250
 260 210 100 1842029 250 1842106 250
 270 210 100 1842029 250 1842106 250
 280 210 120 1842030 250 1842107 250
 290 210 120 1842030 250 1842107 250
 3
 Outils et accessoires
-<!-- table d_fae9954622bfea6d:p0059:t02 | status verified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0059:t02 | status unverified | method pdfplumber.lines -->
 **Désignation Description Code**
 
 | Arbre d'entrainement pour la pose isotak® |  |
@@ -2502,7 +2538,7 @@ Arbre d'entrainement pour la pose isotak® 1379406
 1379407
 ZA¼"-M6-EXT100 Extension arbre d'entrainement pour la pose
 1368677
-T25-32-M6-RING Embout T25 pour arbre d'entrainement. Avec bague de maintien des fûts RP50/RP75/NPP.
+T25-32-M6-RING Embout T25 pour arbre d'entrainement. Avec ba-gue de maintien des fûts RP50/RP75/NPP.
 1712465
 Informations complémentaires
 RP50 : CF page 112
@@ -2587,6 +2623,13 @@ Lg de vis
 Code
 prémonté
 Cond.
+90 70 60 1665468 1000
+100 70 80 1665469 1000
+110 70 80 1665469 1000
+120 100 60 1665470 1000
+130 100 80 1665471 1000
+140 100 80 1665471 1000
+150 130 60 1660693 1000
 160 130 80 1665472 1000
 170 130 80 1665472 1000
 180 160 60 1665473 500
@@ -2603,7 +2646,7 @@ Cond.
 290 230 100 1665496 500
 3
 Outils et accessoires
-<!-- table d_fae9954622bfea6d:p0061:t02 | status verified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0061:t02 | status unverified | method pdfplumber.lines -->
 **Désignation Description Code**
 
 | Arbre d'entrainement pour la pose isotak® |  |
@@ -2703,18 +2746,23 @@ Lg de vis
 Code
 Cond. Code
 Cond.
+110 90 60 1842166 250 1842122 250
+130 90 80 1842168 250 1842124 250
+140 120 60 1842134 250 1842037 250
+160 120 80 1842135 250 1842042 250
+170 150 60 1842136 250 1842052 250
 190 150 80 1842137 250 1842056 250
+200 180 60 1842142 250 1842057 250
 220 180 80 1842143 250 1842062 250
 230 210 60 1842150 250 1842108 250
 240 210 80 1842151 250 1842112 250
-250 210 80 1842151 250 1842112 250
 260 210 100 1842144 250 1842106 250
 270 210 100 1842144 250 1842106 250
 280 210 120 1842146 250 1842107 250
 290 210 120 1842146 250 1842107 250
 3
 Outils et accessoires
-<!-- table d_fae9954622bfea6d:p0063:t02 | status verified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0063:t02 | status unverified | method pdfplumber.lines -->
 **Désignation Description Code**
 
 | Arbre d'entrainement pour la pose isotak® |  |
@@ -2727,7 +2775,7 @@ Arbre d'entrainement pour la pose isotak® 1379406
 1379407
 ZA¼"-M6-EXT100 Extension arbre d'entrainement pour la pose
 1368677
-T25-32-M6-RING Embout T25 pour arbre d'entrainement. Avec bague de maintien des fûts RP50/RP75/NPP.
+T25-32-M6-RING Embout T25 pour arbre d'entrainement. Avec ba-gue de maintien des fûts RP50/RP75/NPP.
 1712465
 Informations complémentaires
 TSU : CF page 116
@@ -2746,7 +2794,7 @@ sur bois
 A2 Acier inoxydable
 austénitique A2 A4 T Acier cémenté PA Polyamide Acier inoxydable
 austénitique A4 PP Polypropylène
-<!-- table d_fae9954622bfea6d:p0065:t01 | status verified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0065:t01 | status unverified | method pdfplumber.lines -->
 **isofast® isotak®**
 
 | A4 | IW-S-5,0 |
@@ -2769,7 +2817,7 @@ austénitique A4 PP Polypropylène
 |  |  |
 |  |  |
 |  |  |
-<!-- table d_fae9954622bfea6d:p0065:t02 | status verified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0065:t02 | status unverified | method pdfplumber.lines -->
 **Acier Page Inox Page Acier Page Inox Page**
 
 | T | SP-40-FD/TS-5,2 |
@@ -2796,7 +2844,8 @@ T SP-40-FD/TS-5,2 66 A4 IW-S-5,0 70 T BS-4.8 / RP50 - RP75 78
 T IWF-5,2 68 A4 IR2-S-4.8 74 T BS-4.8 / TPA50 - TPA-P-70 80
 T IR2-4,8 72 T BS-4.8 / TSU - RP75 82
 T TS-T25-6.0 76 T TS-T25-6.0 / RP50-RP75 84
-<!-- table d_fae9954622bfea6d:p0065:t03 | status verified | method pdfplumber.lines -->
+T TS-T25-6.0 / TSU - RP75 86
+<!-- table d_fae9954622bfea6d:p0065:t03 | status unverified | method pdfplumber.lines -->
 | T | BS-4.8 / RP50 - RP75 |
 |---|---|
 | T | BS-4.8 / TPA50 - TPA-P-70 |
@@ -2845,7 +2894,7 @@ EAD
 <!-- page 67 | id d_fae9954622bfea6d:p0067 | class text | status ok -->
 Toutes les dimensions sont en mm SFS | Etanchéité | Catalogue France 2025 67
 4
-<!-- table d_fae9954622bfea6d:p0067:t01 | status verified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0067:t01 | status unverified | method pdfplumber.lines -->
 | Outils et accessoires Désignation Description Code Bit holder ZA-1/4"-58 Porte embout HEX 1162306 | Outils et accessoires Désignation Description Code Bit holder ZA-1/4"-58 Porte embout HEX 1162306 | Outils et accessoires Désignation Description Code Bit holder ZA-1/4"-58 Porte embout HEX 1162306 |
 |---|---|---|
 | Bit holder ZA-1/4"-58 | Porte embout HEX |  |
@@ -2909,21 +2958,21 @@ Toutes les dimensions sont en mm SFS | Etanchéité | Catalogue France 2025 69
 |---|---|---|---|
 | 100 | Pour revêtement |  | 3.8 |
 |  |  |  | 28 5.5 1 40 |
-| 100 | Pour revêtement |  | 3.8 28 5.5 40 1 |
-| 100 | Pour revêtement sur support rigide |  | 5.8 28 7 1 40 |
-| 1000 | Pour revêtement d'étanchéité sur élé- ment porteur en bois |  | 2.8 04 6 1 |
+| 100 | Pour revêtement |  | 82 40 1 3.85.5 |
+| 100 | Pour revêtement sur support rigide |  | 1 82 5.8 7 40 |
+| 1000 | Pour revêtement d'étanchéité sur élé- ment porteur en bois |  | 1 40 2.8 6 |
 Matière :
+Acier galvanisé - Revêtement anticorrosion 15 cycles Kesternich
 Désignation Cond. Description Code
+IRC/W-82×40 100 Pour revêtement
 9479940
 IW-82x40 100 Pour revêtement
+3.85.5
 920999
 IF/IG-C-82×40 100 Pour revêtement sur
-support rigide
+82
 1756723
 MW-40-F 1000 Pour revêtement
-d'étanchéité sur élément porteur en bois
-40
-2.8
 1192324
 Outils et accessoires
 Désignation Description Code
@@ -2968,27 +3017,25 @@ TL
 <!-- page 71 | id d_fae9954622bfea6d:p0071 | class text | status ok -->
 SFS | Etanchéité | Catalogue France 2025 71
 4
-<!-- table d_fae9954622bfea6d:p0071:t01 | status unverified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0071:t01 | status verified | method pdfplumber.lines -->
 **Plaquettes de répartion**
 
 | evêtement Cond. | anticorrosion 15 cycles Description | Kesternich |  |
 |---|---|---|---|
-| 100 | Pour revêtement |  | 3.8 28 5.5 1 40 |
-| 100 | Pour revêtement sur support rigide |  | 5.8 28 7 1 40 |
-| 1000 | Pour revêtement d'étanchéité sur élé- ment porteur en bois |  | 2.8 04 6 1 |
+| 100 | Pour revêtement |  | 1 82 3.85.5 40 |
+| 100 | Pour revêtement sur support rigide |  | 1 82 5.8 7 40 |
+| 1000 | Pour revêtement d'étanchéité sur élé- ment porteur en bois |  | 1 40 2.8 6 |
 Matière :
+Acier galvanisé - Revêtement anticorrosion 15 cycles Kesternich
 Désignation Cond. Description Code
+IRC/W-82×40 100 Pour revêtement
 9479940
 IF/IG-C-82×40 100 Pour revêtement sur
-support rigide
 1756723
 MW-40-F 1000 Pour revêtement
-d'étanchéité sur élément porteur en bois
-40
-2.8
 1192324
 Outils et accessoires
-<!-- table d_fae9954622bfea6d:p0071:t02 | status verified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0071:t02 | status unverified | method pdfplumber.lines -->
 **Désignation Description Code**
 
 | Porte embout 1/4 |  |
@@ -3062,35 +3109,33 @@ L
 <!-- page 73 | id d_fae9954622bfea6d:p0073 | class text | status ok -->
 SFS | Etanchéité | Catalogue France 2025 73
 4
-<!-- table d_fae9954622bfea6d:p0073:t01 | status unverified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0073:t01 | status verified | method pdfplumber.lines -->
 **Plaquettes de répartition**
 
 | evêtement Cond. | anticorrosion 15 cycles Description | Kesternich |  |
 |---|---|---|---|
-| 500 | Pour revêtement d'étanchéité bitumineux |  | 7.2 04 1.5 1 |
-| 100 | Pour revêtement synthétique |  | 8 28 1.5 40 1 |
-| 100 | Pour isolant |  | 7.2 07 1.5 1 |
+| 500 | Pour revêtement d'étanchéité bitumineux |  | 1 40 7.25.1 |
+| 100 | Pour revêtement synthétique |  | 82 40 1 85.1 |
+| 100 | Pour isolant |  | 1 70 7.25.1 |
 Matière :
+Acier galvanisé - Revêtement anticorrosion 15 cycles Kesternich
 Désignation Cond. Description Code
-d'étanchéité
-bitumineux
-40
+IR-40X40 500 Pour revêtement
 1795130
 IR-82X40 100 Pour revêtement
-40 1
 9479858
 IF-70X70 100 Pour isolant
 25605
 Outils et accessoires
-<!-- table d_fae9954622bfea6d:p0073:t02 | status verified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0073:t02 | status unverified | method pdfplumber.lines -->
 **Désignation Description**
 
 | Machine de pose automatique pour la mise en œuvre de fixations magasinées IR2-M-4,8 et IR2-S-M-4,8 et plaquettes de répartition IR-82×40, IF/IG-C-82×40 et IF-70×70. | Voir page 124 |
 |---|---|
 | Douille pour la mise en œuvre des vis IR2-4.8xL |  |
-IF-70×70.
+IF240-B Machine de pose automatique pour la mise en œuvre
 Voir page 124 1750262
-DOUILLE 1/4-8MM-MAGNETIQUE
+DOUILLE 1/4-8MM-MA-GNETIQUE
 Douille pour la mise en œuvre des vis IR2-4.8xL 1638833
 Vis magasinées
 Désignation Cond. L TL mm Code
@@ -3140,7 +3185,7 @@ IR2-S-4,8X240 100 240 75 1258209
 IR2-S-4,8X260 100 260 75 1258221
 Application
 Fixation de revêtement d'étanchéité et d'isolant sur éléments
-porteurs en bois et panneaux dérivés du bois. Y compris sur isolant de classe de compressibilité < 100 kPa.
+porteurs en bois et panneaux dérivés du bois. Y compris sur iso-lant de classe de compressibilité < 100 kPa.
 Matière
 Fixation bi-métal en acier inoxydable austénitique A4.
 Pointe en acier trempé traitée anticorrosion.
@@ -3193,33 +3238,31 @@ IR2-S-M-4,8×200 750 200 75 1614909
 IR2-S-M-4,8×220 750 220 75 1614903
 IR2-S-M-4,8×240 750 240 75 1614904
 Installation possible seulement avec IF240-B
-<!-- table d_fae9954622bfea6d:p0075:t01 | status unverified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0075:t01 | status verified | method pdfplumber.lines -->
 **Plaquettes de répartition**
 
 | alvanisé - Cond. | Revêtement anticorrosion Description | 15 cycles Kesternich |  |
 |---|---|---|---|
-| 500 | Pour revêtement d'étanchéité bitumineux |  | 7.2 04 1.5 1 |
-| 100 | Pour revêtement synthétique |  | 8 28 1.5 40 1 |
-| 100 | Pour isolant |  | 7.2 07 1.5 1 |
+| 500 | Pour revêtement d'étanchéité bitumineux |  | 1 40 7.25.1 |
+| 100 | Pour revêtement synthétique |  | 82 40 1 85.1 |
+| 100 | Pour isolant |  | 1 70 7.25.1 |
+Matière : Acier galvanisé - Revêtement anticorrosion 15 cycles Kesternich
 Désignation Cond. Description Code
-d'étanchéité
-bitumineux
-40
+IR-40X40 500 Pour revêtement
 1795130
 IR-82X40 100 Pour revêtement
-40 1
 9479858
 IF-70X70 100 Pour isolant
 25605
 Outils et accessoires
-<!-- table d_fae9954622bfea6d:p0075:t02 | status verified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0075:t02 | status unverified | method pdfplumber.lines -->
 **Désignation Description Code**
 
 | Machine de pose automatique pour la mise en œuvre de fixations magasinées IR2-M-4,8 et IR2-S-M-4,8 et plaquettes de répartition IR-82×40, IF/IG-C-82×40 et IF-70×70. | Voir page 124 |
 |---|---|
 | Porte douille. Entrée 1/4 - Pour douille 3/8" |  |
 | Douille pour la mise en œuvre de vis avec tête hexagonale |  |
-IF-70×70.
+IF240-B-M Machine de pose automatique pour la mise en œuvre
 Voir page 124 1750262
 ZA-1/4"-50 Porte douille. Entrée 1/4 - Pour douille 3/8" 7645
 E380-3/8"-34 Douille pour la mise en œuvre de vis avec tête
@@ -3301,24 +3344,22 @@ TL
 <!-- page 77 | id d_fae9954622bfea6d:p0077 | class text | status ok -->
 SFS | Etanchéité | Catalogue France 2025 77
 4
-<!-- table d_fae9954622bfea6d:p0077:t01 | status unverified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0077:t01 | status verified | method pdfplumber.lines -->
 **Plaquettes de répartition**
 
 | evêtement Cond. | anticorrosion 15 cycles Description | Kesternich |  |
 |---|---|---|---|
-| 100 | Pour revêtement. |  | 7.5 28 7 1 40 |
-| 100 | Pour revêtement sur support rigide. |  | 5.8 28 7 1 40 |
-| 100 | Pour isolant. |  | 6.6 07 7 1 |
+| 100 | Pour revêtement. |  | 1 82 7.5 7 40 |
+| 100 | Pour revêtement sur support rigide. |  | 1 82 5.8 7 40 |
+| 100 | Pour isolant. |  | 1 70 6.6 7 |
 Matière :
 Acier galvanisé - Revêtement anticorrosion 15 cycles Kesternich
 Désignation Cond. Description Code
+IRD-82×40 100 Pour revêtement.
 1756711
 IF/IG-C-82×40 100 Pour revêtement sur
-82
-40
 1756723
-70
-7
+ID-70×70 100 Pour isolant.
 1756722
 
 <!-- page 78 | id d_fae9954622bfea6d:p0078 | class text | status ok -->
@@ -3429,11 +3470,14 @@ Lg de vis
 Code
 Cond. Code
 Cond.
-210 180 80 1828444 250 1841537 250
+140 120 70 1828334 250 1841506 250
+160 120 90 - 250 - 250
+170 150 70 1828352 250 1841515 250
+190 150 90 1828354 250 - 250
+200 180 70 1828443 250 1841535 250
 220 180 90 1828445 250 - 250
 230 210 70 1828449 250 1841553 250
 240 210 80 1828450 250 1841592 250
-250 210 90 1828451 250 1841593 250
 260 210 100 1828472 250 1841595 250
 270 210 110 1841182 250 1841596 250
 280 210 120 1841183 250 1841605 250
@@ -3443,7 +3487,7 @@ RP50 : CF page 112
 RP75 : CF page 114
 4
 Outils et accessoires
-<!-- table d_fae9954622bfea6d:p0079:t02 | status verified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0079:t02 | status unverified | method pdfplumber.lines -->
 **Désignation Description Code**
 
 | Arbre d'entrainement pour la pose isotak® |  |
@@ -3571,6 +3615,10 @@ Lg de vis
 Code
 prémonté
 Cond.
+90 70 70 1632747 250
+100 70 80 1632748 250
+110 70 90 1744674 250
+120 100 70 1632781 250
 130 100 80 1632782 250
 140 100 90 1744675 250
 150 130 70 1632784 250
@@ -3588,6 +3636,7 @@ Cond.
 270 230 90 1632913 250
 280 230 100 1632915 250
 290 230 110 1632914 250
+300 230 120 Sur demande 250
 310 230 130 Sur demande 250
 320 230 140 1771173 250
 330 230 150 Sur demande 250
@@ -3595,7 +3644,7 @@ Informations complémentaires
 TPA50 : CF page 118
 4
 Outils et accessoires
-<!-- table d_fae9954622bfea6d:p0081:t02 | status verified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0081:t02 | status unverified | method pdfplumber.lines -->
 **Désignation Description Code**
 
 | Arbre d'entrainement pour la pose isotak® |  |
@@ -3720,11 +3769,14 @@ Lg de vis
 Code
 Cond. Code
 Cond.
-210 180 80 1841948 250 1841537 250
+140 120 70 1841627 250 1841506 250
+160 120 90 - 250 - 250
+170 150 70 1841942 250 1841515 250
+190 150 90 - 250 - 250
+200 180 70 1841946 250 1841535 250
 220 180 90 - 250 - 250
 230 210 70 1841950 250 - 250
 240 210 80 1841951 250 1841592 250
-250 210 90 1841952 250 1841593 250
 260 210 100 1841953 250 1841595 250
 270 210 110 1841954 250 1841596 250
 280 210 120 1841955 250 1841605 250
@@ -3734,7 +3786,7 @@ TSU : CF page 116
 RP75 : CF page 114
 4
 Outils et accessoires
-<!-- table d_fae9954622bfea6d:p0083:t02 | status verified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0083:t02 | status unverified | method pdfplumber.lines -->
 **Désignation Description Code**
 
 | Arbre d'entrainement pour la pose isotak® |  |
@@ -3850,7 +3902,7 @@ RP50 : CF page 112
 RP75 : CF page 114
 4
 Outils et accessoires
-<!-- table d_fae9954622bfea6d:p0085:t01 | status verified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0085:t01 | status unverified | method pdfplumber.lines -->
 **Désignation Description Code**
 
 | Arbre d'entrainement pour la pose isotak® |  |
@@ -3965,7 +4017,7 @@ TSU : CF page 116
 RP75 : CF page 114
 4
 Outils et accessoires
-<!-- table d_fae9954622bfea6d:p0087:t01 | status verified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0087:t01 | status unverified | method pdfplumber.lines -->
 **Désignation Description Code**
 
 | Arbre d'entrainement pour la pose isotak® |  |
@@ -3994,7 +4046,7 @@ sur béton
 A2 Acier inoxydable
 austénitique A2 A4 T Acier cémenté PA Polyamide Acier inoxydable
 austénitique A4 PP Polypropylène
-<!-- table d_fae9954622bfea6d:p0089:t01 | status verified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0089:t01 | status unverified | method pdfplumber.lines -->
 **isofast® isotak®**
 
 | T | TI-T25-6.3 / RP50 - RP75 |
@@ -4017,7 +4069,7 @@ austénitique A4 PP Polypropylène
 |  |  |
 |  |  |
 |  |  |
-<!-- table d_fae9954622bfea6d:p0089:t02 | status verified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0089:t02 | status unverified | method pdfplumber.lines -->
 **Acier Page Inox Page Acier Page Inox Page**
 
 | T | TI-6.3 |
@@ -4044,6 +4096,7 @@ T TI-6.3 90 T TI-T25-6.3 / RP50 - RP75 92
 T TI-T25-6.3 / TPA50 - TPA 94
 T TI-T25-6.3 / TSU - RP75 96
 T TIA-T25-6.3 / RP50 - RP75 98
+T TIA-T25-6.3 /TPA50 - TPA 100
 <!-- image d_fae9954622bfea6d:p0089:i01 | 585x360 | asset pending (image workstream) -->
 
 <!-- page 90 | id d_fae9954622bfea6d:p0090 | class text | status ok -->
@@ -4066,7 +4119,7 @@ Caractéristiques et avantages
 Support Ancrage
 Béton ≥ 20 mm
 Outils et accessoires
-<!-- table d_fae9954622bfea6d:p0090:t01 | status verified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0090:t01 | status unverified | method pdfplumber.lines -->
 **Product Code Description Code**
 
 | Foret SDS |  |
@@ -4115,24 +4168,22 @@ TI-6,3x215 100 215 50 1261029
 TI-6,3x235 100 235 50 1261030
 TI-6,3x255 100 255 50 1261032
 TI-6,3x275 100 275 50 1261033
-<!-- table d_fae9954622bfea6d:p0091:t01 | status unverified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0091:t01 | status verified | method pdfplumber.lines -->
 **5 Plaquettes de répartition**
 
 | evêtement Cond. | anticorrosion 15 cycles Description | Kesternich |  |
 |---|---|---|---|
-| 100 | Pour revêtement. |  | 7.5 28 7 1 40 |
-| 100 | Pour revêtement sur support rigide. |  | 5.8 28 7 1 40 |
-| 100 | Pour isolant. |  | 6.6 07 7 1 |
+| 100 | Pour revêtement. |  | 1 82 7.5 7 40 |
+| 100 | Pour revêtement sur support rigide. |  | 1 82 5.8 7 40 |
+| 100 | Pour isolant. |  | 1 70 6.6 7 |
 Matière :
 Acier galvanisé - Revêtement anticorrosion 15 cycles Kesternich
 Désignation Cond. Description Code
+IRD-82×40 100 Pour revêtement.
 1756711
 IF/IG-C-82×40 100 Pour revêtement sur
-82
-40
 1756723
-70
-7
+ID-70×70 100 Pour isolant.
 1756722
 <!-- table d_fae9954622bfea6d:p0091:t02 | status verified | method pdfplumber.lines -->
 | Cond. | L | TL |
@@ -4255,7 +4306,7 @@ RP50 : CF page 112
 RP75 : CF page 114
 5
 Outils et accessoires
-<!-- table d_fae9954622bfea6d:p0093:t01 | status verified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0093:t01 | status unverified | method pdfplumber.lines -->
 **Désignation Description Code**
 
 | Arbre d'entrainement pour la pose isotak® |  |
@@ -4329,7 +4380,7 @@ T25
 <!-- page 95 | id d_fae9954622bfea6d:p0095 | class text | status ok -->
 SFS | Etanchéité | Catalogue France 2025 95
 Outils et accessoires
-<!-- table d_fae9954622bfea6d:p0095:t01 | status verified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0095:t01 | status unverified | method pdfplumber.lines -->
 **Désignation Description Code**
 
 | Foret SDS |  |
@@ -4386,7 +4437,7 @@ TI-T25
 Autres combinaisons
 Longueur de fût ≤ Epaisseur d'isolant - 15 mm
 Longueur du fût + Longueur de vis ≥ Epaisseur d'isolant + 40 mm.
-Le cas échéant, les épaisseurs de pare-vapeur >1 mm, membranes existantes conservées ou autre épaisseur supplémentaire sont à ajouter à l'épaisseur d'isolant
+Le cas échéant, les épaisseurs de pare-vapeur >1 mm, membranes existantes con-servées ou autre épaisseur supplémentaire sont à ajouter à l'épaisseur d'isolant
 5
 Informations complémentaires
 TPA50 : CF page 118
@@ -4485,7 +4536,7 @@ Informations complémentaires
 TSU : CF page 116
 RP75 : CF page 114
 Outils et accessoires
-<!-- table d_fae9954622bfea6d:p0097:t01 | status verified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0097:t01 | status unverified | method pdfplumber.lines -->
 **Désignation Description Code**
 
 | Arbre d'entrainement pour la pose isotak® |  |
@@ -4569,10 +4620,13 @@ ajouter à l'épaisseur d'isolant
 | 330 | 340 | 355 | 340 | 375 | 340 | 405 | 340 |
 Type de fût Longueur fût min. max. min. max. min. max. min. max.
 RP50, RP75 40 60 65 80 85 110 115 140 145
-270 280 295 280 315 280 345 280 375
+80 90 105 90 125 110 155 140 185
+120 130 145 130 165 130 195 140 225
+180 190 205 190 225 190 255 190 285
+240 250 265 250 285 250 315 250 345
 330 340 355 340 375 340 405 340 435
 Outils et accessoires
-<!-- table d_fae9954622bfea6d:p0099:t02 | status verified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0099:t02 | status unverified | method pdfplumber.lines -->
 **Désignation Description Code**
 
 | Foret avec butée |  |
@@ -4662,6 +4716,7 @@ ajouter à l'épaisseur d'isolant
 | 190 | 200 | 220 | 200 | 240 | 200 | 270 | 200 |
 | 230 | 240 | 260 | 240 | 280 | 240 | 310 | 240 |
 Type de fût Longueur fût min. max. min. max. min. max. min. max.
+TPA50 70 80 100 85 120 115 150 145 180
 TPA50 100 110 130 110 150 115 180 145 210
 TPA50 130 140 160 140 180 140 210 145 240
 TPA50 160 180 190 170 210 170 240 170 270
@@ -4669,7 +4724,7 @@ TPA50 190 200 220 200 240 200 270 200 300
 TPA50 230 240 260 240 280 240 310 240 340
 5
 Outils et accessoires
-<!-- table d_fae9954622bfea6d:p0101:t02 | status verified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0101:t02 | status unverified | method pdfplumber.lines -->
 **Désignation Description Code**
 
 | Foret avec butée |  |
@@ -4694,6 +4749,7 @@ ZA¼"-M6-750
 Arbre d'entrainement pour la pose isotak® 1379406
 1379407
 T25-32-M6 Embout T25 pour arbre d'entrainement 1822294
+ZH-12-RING Adaptateur avec bague de maintien des fûts
 1614178
 AJ-M6 Embout de réglage à monter sur l'arbre
 1812296
@@ -4715,7 +4771,7 @@ A2 Acier inoxydable
 austénitique A2 A4 T Acier cémenté PA Polyamide Acier inoxydable
 austénitique A4 PP Polypropylène
 isofast®
-<!-- table d_fae9954622bfea6d:p0103:t01 | status verified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0103:t01 | status unverified | method pdfplumber.lines -->
 **Acier Page Inox Page**
 
 | A2 | LBS-S-T25-8.0 |
@@ -4787,30 +4843,28 @@ L
 
 <!-- page 105 | id d_fae9954622bfea6d:p0105 | class text | status ok -->
 SFS | Etanchéité | Catalogue France 2025 105
-<!-- table d_fae9954622bfea6d:p0105:t01 | status unverified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0105:t01 | status verified | method pdfplumber.lines -->
 **Plaquettes de répartition**
 
 | evêtement Cond. | anticorrosion 15 cycles Description | Kesternich |  |
 |---|---|---|---|
-| 1000 | Pour revêtement |  | 3.6 04 7 1 |
-| 100 | Pour revêtement. |  | 7.5 28 7 1 40 |
-| 100 | Pour revêtement sur support rigide. |  | 5.8 28 7 1 40 |
-| 100 | Pour isolant. |  | 6.6 07 7 1 |
+| 1000 | Pour revêtement |  | 1 40 3.6 7 |
+| 100 | Pour revêtement. |  | 1 82 7.5 7 40 |
+| 100 | Pour revêtement sur support rigide. |  | 1 82 5.8 7 40 |
+| 100 | Pour isolant. |  | 1 70 6.6 7 |
 Matière :
 Acier galvanisé - Revêtement anticorrosion 15 cycles Kesternich
 Désignation Cond. Description Code
 MW-40-LBS 1000 Pour revêtement
 1756726
+IRD-82×40 100 Pour revêtement.
 1756711
 IF/IG-C-82×40 100 Pour revêtement sur
-82
-40
 1756723
-70
-7
+ID-70×70 100 Pour isolant.
 1756722
 Outils et accessoires
-<!-- table d_fae9954622bfea6d:p0105:t02 | status verified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0105:t02 | status unverified | method pdfplumber.lines -->
 **Désignation Description Code**
 
 | Porte embout HEX |  |
@@ -4836,7 +4890,7 @@ SFS | Etanchéité | Catalogue France 2025 107
 Systèmes
 sur support critique
 isofast®
-<!-- table d_fae9954622bfea6d:p0107:t01 | status verified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0107:t01 | status unverified | method pdfplumber.lines -->
 **Alu Page Inox Page**
 
 | A | TPR-L-6.3 |
@@ -4885,7 +4939,7 @@ TPR-L-6,3x229 250 229 169 204 1241251
 TPR-L-6,3x254 250 254 194 229 1241252
 Application
 Fixation d'isolant >100kPa et de revêtement d'étanchéité sur bac
-acier ou aluminium, bois aggloméré, fibres-ciment et autres supports critiques.
+acier ou aluminium, bois aggloméré, fibres-ciment et autres sup-ports critiques.
 Matière
 Corps : aluminium/alliage de magnésium
 Mandrin : Acier cémenté galvanisé
@@ -4926,17 +4980,17 @@ IP50-B Visseuse à batterie pour la pose de Peel Rivet
 TPR-L-6,3
 HSS-7,0×L/L Foret HSS pour acier ou aluminium
 7
-<!-- table d_fae9954622bfea6d:p0109:t01 | status unverified | method pdfplumber.lines -->
+Plaquettes de répartition
+Désignation Cond. Description Code
+IRD-82×40 100 Pour revêtement.
+<!-- table d_fae9954622bfea6d:p0109:t01 | status verified | method pdfplumber.lines -->
 | s de Cond. | répartition Description |  |  |
 |---|---|---|---|
-| 100 | Pour revêtement. |  | 7.5 28 7 1 40 |
-| 100 | Pour revêtement sur support rigide. |  | 5.8 28 7 1 40 |
-| 100 | Pour isolant. |  | 6.6 07 7 1 |
-Désignation Cond. Description Code
+| 100 | Pour revêtement. |  | 1 82 7.5 7 40 |
+| 100 | Pour revêtement sur support rigide. |  | 1 82 5.8 7 40 |
+| 100 | Pour isolant. |  | 1 70 6.6 7 |
 1756711
 IF/IG-C-82×40 100 Pour revêtement sur
-82
-40
 1756723
 ID-70×70 100 Pour isolant.
 1756722
@@ -4948,7 +5002,7 @@ de
 fûts
 
 <!-- page 111 | id d_fae9954622bfea6d:p0111 | class scanned_image_no_text | status failed -->
-> **[Page 111: no usable text layer — pending OCR fallback (issue e_a92cc02726c63566)]**
+> **[Page 111: no usable text layer — pending OCR fallback (issue e_20b42141c297918e)]**
 <!-- image d_fae9954622bfea6d:p0111:i01 | 738x427 | asset pending (image workstream) -->
 
 <!-- page 112 | id d_fae9954622bfea6d:p0112 | class text | status ok -->
@@ -5028,10 +5082,10 @@ pour support bac acier plein et bois
 BS-6,7 Fixation en acier cémenté pour support acier perforé
 et crevé
 TI-T25-6,3 Fixation en acier cémenté pour support béton
-TIA-T25-6,3 Fixation en acier cémenté pour revêtement d'étanchéité sur béton
+TIA-T25-6,3 Fixation en acier cémenté pour revêtement d'étan-chéité sur béton
 TS-T25-6,0 Fixation en acier cémenté pour support bois
 Outils et accessoires
-<!-- table d_fae9954622bfea6d:p0113:t01 | status verified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0113:t01 | status unverified | method pdfplumber.lines -->
 **Désignation Description Code**
 
 | Appareil de pose automatique pour une mise en œuvre rapide, sûre et économi- que des fixations prémontées magasin- ées isotak® | Voir page 125 |
@@ -5039,6 +5093,7 @@ Outils et accessoires
 | Arbre d'entrainement pour la pose isotak® |  |
 | Extension arbre d'entrainement pour la pose isotak® |  |
 | Embout T25 pour arbre d'entrainement. Avec bague de maintien des fûts RP50/ RP75/NPP. |  |
+IT260-B-M Appareil de pose automatique pour une
 Voir page 125 1750262
 ZA¼"-M6-300
 ZA¼"-M6-750
@@ -5106,7 +5161,7 @@ L 75
 SFS | Etanchéité | Catalogue France 2025 115
 8
 Outils et accessoires
-<!-- table d_fae9954622bfea6d:p0115:t01 | status verified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0115:t01 | status unverified | method pdfplumber.lines -->
 **Désignation Description Code**
 
 | Arbre d'entrainement pour la pose isotak® |  |
@@ -5132,7 +5187,7 @@ pour support bac acier plein et bois
 BS-6,7 Fixation en acier cémenté pour support acier perforé
 et crevé
 TI-T25-6,3 Fixation en acier cémenté pour support béton
-TIA-T25-6,3 Fixation en acier cémenté pour revêtement d'étanchéité sur béton
+TIA-T25-6,3 Fixation en acier cémenté pour revêtement d'étan-chéité sur béton
 TS-T25-6,0 Fixation en acier cémenté pour support bois
 
 <!-- page 116 | id d_fae9954622bfea6d:p0116 | class text | status ok -->
@@ -5174,7 +5229,7 @@ SFS | Etanchéité | Catalogue France 2025 117
 Produits combinés avec
 8
 Outils et accessoires
-<!-- table d_fae9954622bfea6d:p0117:t01 | status verified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0117:t01 | status unverified | method pdfplumber.lines -->
 **Désignation Description Code**
 
 | Arbre d'entrainement pour la pose isotak® |  |
@@ -5252,11 +5307,11 @@ support bac acier plein et bois
 BS-6,7 Fixation en acier cémenté pour support acier perforé et
 crevé
 TI-T25-6,3 Fixation en acier cémenté pour support béton
-TIA-T25 Fixation en acier cémenté pour support béton avec isolant penté (Système réglable grâce à son double filet)
+TIA-T25 Fixation en acier cémenté pour support béton avec iso-lant penté (Système réglable grâce à son double filet)
 TS-T25-6,0 Fixation en acier cémenté pour support bois
 8
 Outils et accessoires
-<!-- table d_fae9954622bfea6d:p0119:t01 | status verified | method pdfplumber.lines -->
+<!-- table d_fae9954622bfea6d:p0119:t01 | status unverified | method pdfplumber.lines -->
 **Désignation Description Code**
 
 | Arbre d'entrainement pour la pose isotak® |  |
@@ -5483,6 +5538,8 @@ Embouchure 17/32BT (pour Bulbtite Ø5.20) : 1434986
 <!-- page 128 | id d_fae9954622bfea6d:p0128 | class text | status ok -->
 9 128 SFS | Etanchéité | Catalogue France 2025 Toutes les dimensions sont en mm
 Embouts et accessoires
+Désignation Description Entrée L Cond. Code
+T25-25-HEX¼" Embout T25. Longueur 25 mm. T25 25 1
 <!-- table d_fae9954622bfea6d:p0128:t01 | status verified | method pdfplumber.lines -->
 | Description | Entrée | L | Cond. |  |
 |---|---|---|---|---|
@@ -5502,18 +5559,20 @@ Embouts et accessoires
 | Extension arbre d'entraînement pour la pose d'isotak® | M6 | 100 | 1 | 1368677 |
 | Adaptateur avec bague de maintien des fûts TPA50. | – | – | 1 | 1614178 |
 |  | H2 | 50 | 1 | 57536 |
-- – 1 1812296
-DOUILLE 1/4-8MMMAGNETIQUE
-¼" 50 1 1638833
+T25-49-HEX¼" Embout T25. Longueur 49 mm T25 49 1 57537
+T25-32-M6-RING Embout T25 pour arbre d'entraine-ment. Avec bague de maintien des
+T25 32 1 1712465
+AJ-M6 Embout de réglage à monter sur l'ar-bre d'entraînement
+E308-¼"-50 Douille pour fixation avec tête hexa-gonale 8mm
+DOUILLE 1/4-8MM-MAGNETIQUE
 E320-25-M6 Adaptateur M6 vers porte douille 1/4"
-¼" 25 1 1658456
 E320-¼"-25 Douille HEX8 entrée 1/4" HEX8 25 1 675725
+E380-⅜"-34 Douille HEX8 entrée 3/8" HEX8 34 1 8018
 Bit holder ZA-1/4"-58 Porte embout HEX ¼" 58 1162306
 ZA-¼"-50 Porte douille. Entrée 1/4 - Pour douille
-⅜" 50 1 7645
 ZA¼"-M6-300
 ZA¼"-M6-750
-M6 100 1 1368677
+ZA¼"-M6-EXT100 Extension arbre d'entraînement pour
 ZH-12-RING Adaptateur avec bague de maintien
 H2-50-HEX¼" H2 50 1 57536
 <!-- image d_fae9954622bfea6d:p0128:i01 | 722x170 | asset pending (image workstream) -->
@@ -5574,6 +5633,8 @@ ZVK-5,2x100x160 160 1 1626134
 <!-- page 130 | id d_fae9954622bfea6d:p0130 | class text | status ok -->
 9 130 SFS | Etanchéité | Catalogue France 2025 Toutes les dimensions sont en mm
 SDS-SP
+Désignation Cond. Ø L Lu Code
+SDS-4,8x110/50-SP 1 4,8 110 50
 <!-- table d_fae9954622bfea6d:p0130:t01 | status verified | method pdfplumber.lines -->
 | Cond. | Ø | L | Lu |  |
 |---|---|---|---|---|
@@ -5595,7 +5656,6 @@ SDS-SP
 | 1 | 5,2 | 260 | 200 | Pour vis TI-, sur béton performant |
 | 1 | 5,2 | 310 | 250 | Pour vis TI-, sur béton performant |
 | 1 | 5,2 | 360 | 300 | Pour vis TI-, sur béton performant |
-SDS-4,8x110/50-SP 1 4,8 110 50
 1407933
 SDS-4,8x160/100-SP 1 4,8 160 100 1407937
 SDS-4,8x210/150-SP 1 4,8 210 150 1407939
@@ -5603,7 +5663,6 @@ SDS-4,8x260/200-SP 1 4,8 260 200 1407940
 SDS-4,8x310/250-SP 1 4,8 310 250 1407961
 SDS-4,8x360/300-SP 1 4,8 360 300 1407960
 SDS-5x160/100-SP 1 5 160 100
-Pour vis TI-, béton standard
 1407969
 SDS-5x210/150-SP 1 5 210 150 1407970
 SDS-5x260/200-SP 1 5 260 200 1408062
@@ -5683,6 +5742,13 @@ Corps acier.
 SFS | Etanchéité | Catalogue France 2025 133
 Index produits
 Nom du produit Schéma
+Bac acier
+Béton
+Bois
+Béton cellulaire
+Support critique
+Chapitre Page
+BS-4.8  
 <!-- table d_fae9954622bfea6d:p0133:t01 | status verified | method pdfplumber.lines -->
 | Schéma | ca | notéB |  | notéB | oppuS | Chapitre |
 |---|---|---|---|---|---|---|
@@ -5703,11 +5769,6 @@ Nom du produit Schéma
 |  |  |  |  |  |  | 5 |
 |  |  |  |  |  |  | 7 |
 |  |  |  |  |  |  | 4 |
-Bois
-Béton cellulaire
-Support critique
-Chapitre Page
-BS-4.8  
 40 / 42 / 44
 78 / 80 / 82
 BS-6.7  3 58 / 60 / 62

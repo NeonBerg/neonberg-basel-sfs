@@ -10,7 +10,7 @@ file_path: "DoPs/Stress Plates/IRF-64x64_Declaration of Performance.pdf"
 file_paths: ["DoPs/Stress Plates/IRF-64x64_Declaration of Performance.pdf"]
 category: D02
 pages: 21
-extractor: "neonberg-pdf-engine 0.1.0"
+extractor: "neonberg-pdf-engine 0.2.0"
 ---
 
 <!-- page 1 | id d_bfec3e923ea987f5:p0001 | class scanned_image_no_text | status failed -->
@@ -42,7 +42,7 @@ HR - Izjava o svojstvima........................................................
 # Declaration of performance
 (as per EU Construction products regulation no. 305/2011)
 C144 EN 3/21
-<!-- table d_bfec3e923ea987f5:p0003:t01 | status unverified | method pdfplumber.lines -->
+<!-- table d_bfec3e923ea987f5:p0003:t01 | status verified | method pdfplumber.lines -->
 **EN - Declaration of performance**
 
 | 1. Unique identification code of the product-type as reference number of the declaration of performance: | IRF-64x64 |
@@ -51,7 +51,7 @@ C144 EN 3/21
 | 3. Name, registered trade name or registered trade mark and contact address of the manufacturer as required pursuant to Article 11(5): | SFS Group Schweiz AG, Segment Fastening Systems, Rosenbergsaustrasse 10, 9435 Heerbrugg, Switzerland |
 | 4. Where applicable, name and contact address of the authorised representative whose mandate covers the tasks specified in Article 12(2): | Not relevant |
 | 5. System or systems of assessment and verification of constancy of performance of the construction product as set out in Annex V: | 2+ |
-| 6. In case of the declaration of performance concerning a construction product for which a European Technical Assessment has been issued: • name and identification number of the Technical Assessment SINTEF AS Body: • harmonised technical specification: EAD 030351-00-0402 • European Technical Assessment / approval: ETA-23/0859 • body, system for the assessment/verification of the constancy of Karlsruher Institut für Technologie, 2+ performance: • certificate of conformity of the factory production: 0769-CPR-VAS-00924 | 6. In case of the declaration of performance concerning a construction product for which a European Technical Assessment has been issued: • name and identification number of the Technical Assessment SINTEF AS Body: • harmonised technical specification: EAD 030351-00-0402 • European Technical Assessment / approval: ETA-23/0859 • body, system for the assessment/verification of the constancy of Karlsruher Institut für Technologie, 2+ performance: • certificate of conformity of the factory production: 0769-CPR-VAS-00924 |
+| 6. In case of the declaration of performance concerning a construction  product for which a European Technical Assessment has been issued: • name and identification number of the Technical Assessment  Body: SINTEF AS • harmonised technical specification: EAD 030351-00-0402 • European Technical Assessment / approval: ETA-23/0859 • body, system for the assessment/verification of the constancy of  performance: Karlsruher Institut für Technologie, 2+ • certificate of conformity of the factory production: 0769-CPR-VAS-00924 | 6. In case of the declaration of performance concerning a construction  product for which a European Technical Assessment has been issued: • name and identification number of the Technical Assessment  Body: SINTEF AS • harmonised technical specification: EAD 030351-00-0402 • European Technical Assessment / approval: ETA-23/0859 • body, system for the assessment/verification of the constancy of  performance: Karlsruher Institut für Technologie, 2+ • certificate of conformity of the factory production: 0769-CPR-VAS-00924 |
 | 7. Declared performance Essential characteristics Performance | 7. Declared performance Essential characteristics Performance |
 | Characteristic tensile loading | See ETA-23/0859, Annex 2 |
 | Resistance to unwinding | NPD |

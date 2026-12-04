@@ -10,7 +10,7 @@ file_path: "DoPs/Fasteners/BSA-N-4,8_Declaration of Performance.pdf"
 file_paths: ["DoPs/Fasteners/BSA-N-4,8_Declaration of Performance.pdf"]
 category: D02
 pages: 21
-extractor: "neonberg-pdf-engine 0.1.0"
+extractor: "neonberg-pdf-engine 0.2.0"
 ---
 
 <!-- page 1 | id d_4bb8e019dcba6e3e:p0001 | class scanned_image_no_text | status failed -->

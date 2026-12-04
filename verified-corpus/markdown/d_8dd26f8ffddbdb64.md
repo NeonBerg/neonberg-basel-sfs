@@ -31,7 +31,7 @@ Product code Description
 FI-P-6,8 Ø 80 mm metal stress plate for the securement of
 approved PVC, TPO/FPO and EPDM waterproof
 membranes and insulation boards in combination
-with fasteners. For isoweld® field fastening applications.
+with fasteners. For isoweld® field fastening appli-cations.
 FI-P-16,0 Ø 80 mm metal stress plate for the securement of
 approved PVC, TPO/FPO and EPDM waterproof
 membranes and insulation boards in combination

@@ -10,7 +10,7 @@ file_path: "FR Infos/2016/2016_022_Roof Calculator User Manual/RoofCalc_UserManu
 file_paths: ["FR Infos/2016/2016_022_Roof Calculator User Manual/RoofCalc_UserManual_Database_2016.pdf"]
 category: D07
 pages: 24
-extractor: "neonberg-pdf-engine 0.1.0"
+extractor: "neonberg-pdf-engine 0.2.0"
 ---
 
 <!-- page 1 | id d_b03bb83b6fc85ce3:p0001 | class fullpage_image_with_text_layer | status partial -->
@@ -74,7 +74,7 @@ E-mail: info@constructech.se
 6.3.2 Edit/Delete bonding tpattern
 Introduction
 In order to perform a correct wind load calculation, you have to have a correct database. The product data and product
-performance, based on laboratory testing (EN-16002, ETAG006), is used when performing calculations and it is therefore very important that the correct values are given.
+performance, based on laboratory testing (EN-16002, ETAG006), is used when performing calculations and it is there-fore very important that the correct values are given.
 In this manual how to set up the database is described.
 When adding products into the database it is important that you enter the different products and characteristics in
 the right order. Following this manual you ensure a correct workflow.
@@ -149,13 +149,13 @@ If the product is a plate tic the
 “Is plate” box.
 For tubes; write in available lengths
 in mm for example 30;40;50;60 etc.
-Add a product picture and for example the DOP as a PDF, do this by
+Add a product picture and for ex-ample the DOP as a PDF, do this by
 choose file and choose the picture
 and or file you want to attach.
 The image makes it easier for the
 user performing a calculation to
 make the right choice of product.
-The PDF, for example technical datasheet/DOP, can be attached to the
+The PDF, for example technical data-sheet/DOP, can be attached to the
 wind load calculation.
 Press Insert when ready.
 <!-- image d_b03bb83b6fc85ce3:p0006:i02 | 328x737 | asset pending (image workstream) -->
@@ -195,7 +195,7 @@ product in the list.
 ADD NEW FASTENER
 Type in the name of the fastener and
 connect it to a producer.
-Connect the Fastener to one or several Plate/Tube by selecting from the
+Connect the Fastener to one or sev-eral Plate/Tube by selecting from the
 drop down list, to select more than
 one keep the ctrl key on your key
 board pressed down when selecting
@@ -205,13 +205,13 @@ example 90;100;110;120
 Write a short description to help the
 user when choosing product when
 performing a calculation.
-Add a product picture and for example the DOP as a PDF, do this by
+Add a product picture and for ex-ample the DOP as a PDF, do this by
 choose file and choose the picture
 and or file you want to attach.
 The image makes it easier for the
 user performing a calculation to
 make the right choice of product.
-The PDF, for example technical datasheet/DOP, can be attached to the
+The PDF, for example technical data-sheet/DOP, can be attached to the
 wind load calculation.
 Press Insert when ready.
 
@@ -257,7 +257,7 @@ Edit the characteristic value for a
 fastener substrate combination by
 pressing edit and write in the new
 value, press update when done.
-Delete a fastener substrate combination by pressing Delete.
+Delete a fastener substrate combina-tion by pressing Delete.
 
 <!-- page 11 | id d_b03bb83b6fc85ce3:p0011 | class text | status ok -->
 ROOF CALCULATOR USER MANUAL - DATABASE 11
@@ -296,7 +296,7 @@ EDIT/DELETE SD
 Here you can change the SD for an
 existing combination, press Update
 when done.
-To delete a SD for a fastener/substrate combination press Delete.
+To delete a SD for a fastener/sub-strate combination press Delete.
 4
 MANAGE INSULATION
 In the Insulation database you insert
@@ -347,16 +347,16 @@ EDIT/DELETE INSULATION
 To edit Insulation press the edit
 function (pen and paper) before the
 Insulation in the list. Here you can
-change information for an insulation, press Update when required
+change information for an insula-tion, press Update when required
 changes have been done.
 To delete an insulation press Delete in
 the edit function or the recycle bin in
 the list view.
 4.3
 PLATE/TUBE FOR INSULATION
-Here you connect and set the characteristic value for an Insulation –
+Here you connect and set the char-acteristic value for an Insulation –
 Plates/Tubes combination.
-The value is used when you have separate fixing of the insulation boards
+The value is used when you have sep-arate fixing of the insulation boards
 and the insulation boards shall resist
 wind load forces by mechanical
 fixings.
@@ -393,18 +393,18 @@ meters (m).
 Write a short description to help the
 user when choosing product when
 performing a calculation.
-Add a product picture and for example the DOP as a PDF, do this by
+Add a product picture and for ex-ample the DOP as a PDF, do this by
 choose file and choose the picture
 and or file you want to attach.
 The image makes it easier for the
 user performing a calculation to
 make the right choice of product.
-The PDF, for example technical datasheet/DOP, can be attached to the
+The PDF, for example technical data-sheet/DOP, can be attached to the
 wind load calculation.
 Seam fixing in overlap
 Enter the dimensional characteristics
-for the membrane in meters (m) Cover width, Min CC and Max CC. Min/
-Max CC is the minimum and maximum allowed distance between the
+for the membrane in meters (m) Cov-er width, Min CC and Max CC. Min/
+Max CC is the minimum and maxi-mum allowed distance between the
 fasteners in the overlap seam.
 Free field fixing pattern
 Free field fixing pattern is used when
@@ -423,8 +423,8 @@ fastener rows for the roof membrane,
 independent on the wind load.
 Min number of fastener/sqm is the
 minimum allowed fastener density
-per square meter for the roof membrane, independent on the wind load.
-Check the box if the membrane is allowed in corner and perimeter zones.
+per square meter for the roof mem-brane, independent on the wind load.
+Check the box if the membrane is al-lowed in corner and perimeter zones.
 Tic the box if the membrane is only
 used in Free field fixing patterns
 (seam fixing will not be a possible
@@ -489,7 +489,7 @@ company that test resistance of wind
 for roofing material according to
 their own standard, FM-4470. It is
 possible to convert wind load ratings
-obtained from FM tests into characteristic values used in RoofCalculator.
+obtained from FM tests into charac-teristic values used in RoofCalculator.
 This is executed by doing as follows:
 Results from FM test are official and
 are given in RoofNav. Follow the link
@@ -507,7 +507,7 @@ between plates in RoofCalculator.
 When all values are entered press
 Calculate and you will receive the
 characteristic value in N/plate. Insert
-the value and you can use this combination when calculating according to FM Global data sheet 1-28,
+the value and you can use this com-bination when calculating accord-ing to FM Global data sheet 1-28,
 Eurocode.
 <!-- image d_b03bb83b6fc85ce3:p0018:i01 | 827x661 | asset pending (image workstream) -->
 <!-- image d_b03bb83b6fc85ce3:p0018:i02 | 827x661 | asset pending (image workstream) -->
@@ -521,11 +521,11 @@ set and edit characteristics for bonded
 roof systems.
 In the database you can define both
 fixing pattern and the characteristic
-load per square meter for both membrane and insulation systems.
+load per square meter for both mem-brane and insulation systems.
 5.3.2
 EDIT MEMBRANE – PLATE/
 TUBE COMBINATION
-Here you can change the characteristic value for a Membrane – Plate/
+Here you can change the character-istic value for a Membrane – Plate/
 Tube combination. Press Update
 when done.
 To delete a combination press Delete.
@@ -541,13 +541,13 @@ drop down list.
 Write a short description to help the
 user when choosing product when
 performing a calculation.
-Add a product picture and for example the DOP as a PDF, do this by
+Add a product picture and for ex-ample the DOP as a PDF, do this by
 choose file and choose the picture
 and or file you want to attach.
 The image makes it easier for the
 user performing a calculation to
 make the right choice of product.
-The PDF, for example technical datasheet/DOP, can be attached to the
+The PDF, for example technical data-sheet/DOP, can be attached to the
 wind load calculation.
 Press Insert.
 6.2
@@ -567,15 +567,15 @@ ROOF CALCULATOR USER MANUAL - DATABASE 21
 6.3.1
 INSERT NEW BONDING
 PATTERN
-Choose a combination of pattern, substrate, membrane and/or insulation
+Choose a combination of pattern, sub-strate, membrane and/or insulation
 and enter a characteristic value for the
 combination.
 Press Insert when done.
 6.3
 BONDING PATTERN
-This function is used to connect different bonding patterns to different
+This function is used to connect dif-ferent bonding patterns to different
 substrates.
-To define the strength of the adhesive for different pre-defined bonding patterns you need to build up a
+To define the strength of the adhe-sive for different pre-defined bond-ing patterns you need to build up a
 database per membrane/insulation
 for different substrates.
 
