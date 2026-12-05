@@ -276,7 +276,7 @@ def _finish(question, lang, kind, body, cited, unsupported, conf, timings, route
     lines.append(f"{CONF_LABEL[lang]}: {CONF_VALUE[lang][conf]}")
     return {
         "question": question, "language": lang, "type": kind, "route": route_name,
-        "answer": "\n\n".join(lines), "confidence": conf,
+        "answer": "\n\n".join(lines), "body": body.strip(), "confidence": conf,
         "sources": [{"citation": h["citation"], "file": h["file_path"], "page": h["page"]} for h in cited],
         "unsupported_numbers": sorted(unsupported),
         "retrieved": [h["citation"] for h in hits],

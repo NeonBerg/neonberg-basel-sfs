@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SFS Flat Roof Assistant</title>
+<style>
+  :root { --red: #e30613; --ink: #1d1d1f; --muted: #6b6b70; --line: #e4e4e7; --bg: #f6f6f7; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  header { background: #fff; border-bottom: 3px solid var(--red); padding: 14px 24px; display: flex; align-items: center; gap: 12px; }
+  header h1 { font-size: 18px; margin: 0; }
+  header .sub { color: var(--muted); font-size: 14px; }
+  #status { margin-left: auto; font-size: 13px; color: var(--muted); }
+  #status::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: #aaa; }
+  #status.up::before { background: #1a9e4b; } #status.down::before { background: var(--red); }
+  main { max-width: 900px; margin: 0 auto; padding: 24px; }
+  form { display: flex; gap: 8px; }
+  textarea { flex: 1; font: inherit; padding: 12px; border: 1px solid var(--line); border-radius: 8px; resize: vertical; min-height: 52px; }
+  button { font: inherit; border: 0; border-radius: 8px; padding: 0 20px; background: var(--red); color: #fff; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: wait; }
+  #examples { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 24px; }
+  .chip { background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 13px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin-bottom: 16px; }
+  .q { font-weight: 600; margin-bottom: 10px; }
+  .meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; font-size: 12px; }
+  .tag { border-radius: 4px; padding: 2px 8px; background: #eee; }
+  .conf-high { background: #dcf3e4; color: #11663a; } .conf-medium { background: #fff1cc; color: #7a5600; } .conf-low { background: #fde2e2; color: #9b1c1c; }
+  .type-answer { display: none; }
+  .type-not_documented, .type-out_of_scope { background: #e6eefb; color: #1d4f99; } .type-clarify { background: #f1e6fb; color: #5b2a86; }
+  .body { white-space: pre-wrap; }
+  .warn { margin-top: 10px; font-size: 13px; color: #7a5600; }
+  .sources { margin: 14px 0 0; padding: 12px 0 0; border-top: 1px solid var(--line); font-size: 14px; }
+  .sources b { display: block; margin-bottom: 4px; }
+  .sources li { color: var(--muted); }
+  .err { color: var(--red); }
+  .spinner { color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>SFS Flat Roof Assistant</h1><span class="sub">NeonBerg · Apertus</span>
+  <span id="status">checking…</span>
+</header>
+<main>
+  <form id="f">
+    <textarea id="q" placeholder="Ask about SFS flat-roof products (DE / EN / FR / IT)…" required></textarea>
+    <button id="go">Ask</button>
+  </form>
+  <div id="examples"></div>
+  <div id="out"></div>
+</main>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const TYPE = { not_documented: "Not documented", out_of_scope: "Out of scope", clarify: "Question back" };
+
+async function health() {
+  try {
+    const h = await (await fetch("api/health")).json();
+    $("#status").className = h.retrieval ? "up" : "down";
+    $("#status").textContent = h.retrieval ? "backend ready" : "retrieval server down";
+  } catch { $("#status").className = "down"; $("#status").textContent = "backend unreachable"; }
+}
+
+async function ask(question) {
+  $("#go").disabled = true;
+  const card = document.createElement("div");
+  card.className = "card";
+  card.innerHTML = `<div class="q">${esc(question)}</div><div class="spinner">Searching documents and writing the answer…</div>`;
+  $("#out").prepend(card);
+  const t0 = performance.now();
+  try {
+    const r = await fetch("api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question }) });
+    const a = await r.json();
+    if (!r.ok) throw new Error(typeof a.detail === "string" ? a.detail : JSON.stringify(a.detail));
+    const secs = (a.timings_s && a.timings_s.total) || (performance.now() - t0) / 1000;
+    card.innerHTML = `
+      <div class="q">${esc(question)}</div>
+      <div class="meta">
+        <span class="tag">${esc(a.language)}</span>
+        <span class="tag type-${esc(a.type)}">${esc(TYPE[a.type] || a.type)}</span>
+        <span class="tag conf-${esc(a.confidence)}">confidence: ${esc(a.confidence)}</span>
+        <span class="tag">${secs.toFixed(1)} s</span>
+      </div>
+      <div class="body">${esc(a.body)}</div>
+      ${a.unsupported_numbers.length ? `<div class="warn">⚠ Not found in the cited sources: ${esc(a.unsupported_numbers.join(", "))}</div>` : ""}
+      ${a.sources.length ? `<div class="sources"><b>Sources</b><ol>${a.sources.map((s) => `<li>${esc(s.citation)}</li>`).join("")}</ol></div>` : ""}`;
+  } catch (e) {
+    card.innerHTML = `<div class="q">${esc(question)}</div><div class="err">Error: ${esc(e.message)}</div>`;
+  } finally { $("#go").disabled = false; }
+}
+
+$("#f").addEventListener("submit", (e) => { e.preventDefault(); const q = $("#q").value.trim(); if (q) ask(q); });
+$("#q").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("#f").requestSubmit(); } });
+
+fetch("api/examples").then((r) => r.json()).then((xs) => xs.forEach((x) => {
+  const b = document.createElement("button");
+  b.className = "chip"; b.type = "button"; b.textContent = x.label;
+  b.onclick = () => { $("#q").value = x.question; ask(x.question); };
+  $("#examples").append(b);
+}));
+health(); setInterval(health, 30000);
+</script>
+</body>
+</html>

@@ -26,6 +26,9 @@ EMBEDDINGS = ARTIFACTS / "embeddings.npy"
 EMBED_META = ARTIFACTS / "embeddings.meta.json"
 
 os.environ.setdefault("HF_HOME", str(REPO / ".hf_cache"))
+# lingua (language detection) runs on a Rust thread pool sized to all cores; on a shared 128-core login node
+# that made each detection take 0.3-6.5 s instead of ~1 ms. One thread gives the same languages.
+os.environ.setdefault("RAYON_NUM_THREADS", "1")
 EMBED_MODEL = os.getenv("SFS_EMBED_MODEL", "Qwen/Qwen3-Embedding-8B")
 RERANK_MODEL = os.getenv("SFS_RERANK_MODEL", "Qwen/Qwen3-Reranker-0.6B")
 

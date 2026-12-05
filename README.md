@@ -1,6 +1,70 @@
 # Hack Apertus Basel — Challenge Partner: SFS
 
-`team name`
+**Team NeonBerg** · SFS Product Knowledge Assistant
+
+A sovereign, multilingual assistant that answers SFS flat-roof fastening questions from the 819 SFS documents
+(DE / EN / FR / IT), cites document and page for every fact, and says clearly when something is not documented
+or out of scope. Answers come from **Apertus v1.5** (70B reasoning model for answers, 8B for query rewrites); retrieval
+uses open-weight models (Qwen3-Embedding-8B + BM25 + exact product-code lookup + Qwen3-Reranker-0.6B) on one GPU.
+No cloud service besides the Apertus gateway. Answers are deterministic: temperature 0, fixed seed, request cache.
+
+**Jump to:** [How to run it](#-how-to-run-it) · [Technical report](technical_report.md) ·
+[Pipeline, setup and findings](docs/PIPELINE.md) · [Project summary](docs/PROJECT_SUMMARY.md) ·
+[Web UI](ui/README.md) · [UI ↔ API contract](docs/UI_HANDOFF.md)
+
+```
+question ─▶ language + fixed routes (price, wind load)        login node / laptop (internet)
+         ─▶ query rewrite (Apertus)                           │
+         ─▶ hybrid retrieval + reranker ◀── HTTP ──▶ GPU node: sfs_rag.server (8B embedder, BM25, reranker)
+         ─▶ whole pages / tables as context
+         ─▶ answer (Apertus 70B) ─▶ number check against cited sources ─▶ rule-based confidence label
+         ─▶ answer + sources (document, page) + confidence + response time
+```
+
+## 🚀 How to run it
+
+Full instructions, cluster notes and measured results: [docs/PIPELINE.md](docs/PIPELINE.md) (§5 setup, §8 answer
+pipeline, §10 web app). Short version, as run on Cineca Leonardo (GPU nodes have no internet, so Apertus calls run
+on the login node and retrieval runs as an HTTP service in a GPU job):
+
+```bash
+# 1. Setup (login node). Python >= 3.12; installs torch, the pipeline requirements and downloads the models.
+bash scripts/setup_env.sh                      # see PIPELINE.md §5 for VENV_DIR / HF_HOME / TORCH_INDEX
+cp .env.example .env                           # then set LLM_API_KEY (see Environment below)
+bash scripts/fetch_corpus.sh                   # team's extracted corpora -> data/ (git-ignored)
+
+# 2. Index (GPU job): optional Docling table rebuild, then records + embeddings + retrieval eval
+sbatch jobs/tables_cineca.sbatch               # optional, needs .venv-docling (requirements-docling.txt)
+sbatch jobs/embed_cineca.sbatch
+
+# 3. Serve retrieval (GPU job, 4 h); writes its URL to artifacts/retrieval_server.json
+sbatch jobs/serve_cineca.sbatch
+
+# 4a. One question (login node)
+PYTHONPATH=src .venv/bin/python -m sfs_rag.answer "Bis zu welcher Länge gibt es die BS-6,1?"
+
+# 4b. A question file -> answers + sources + response times (.xlsx and .jsonl), e.g. SFS's final set
+PYTHONPATH=src .venv/bin/python -m sfs_rag.batch questions.xlsx --out artifacts/answers/final
+
+# 4c. Web app (login node): API + the built React UI on 127.0.0.1:8800
+PYTHONPATH=src .venv/bin/python -m sfs_rag.app
+#     on your laptop:  ssh -N -L 8800:localhost:8800 <user>@login05-ext.leonardo.cineca.it
+#     then open http://localhost:8800   (API docs: http://localhost:8800/api/docs)
+```
+
+On a single machine with both a GPU and internet, skip step 3: `sfs_rag.answer`, `sfs_rag.batch` and
+`sfs_rag.app` then use the retriever in-process. On Cineca, run `unset PYTHONPATH` first if `module load python`
+is active.
+
+**Web UI.** `ui/` is a React + Vite + TypeScript + Tailwind app (single questions, question-file batches with
+Excel/JSONL export, sources, confidence, stage timings). Its build in `ui/dist/` is committed because the cluster
+has no Node.js; `sfs_rag.app` serves it from the same origin as the API. Development: [ui/README.md](ui/README.md).
+
+**Evaluation.** `sfs_rag.eval_retrieval`, `sfs_rag.eval_multilingual` and `sfs_rag.eval_answers` (gold pages for
+the practice questions in `eval/dev_gold.json`); results and history in [docs/PIPELINE.md](docs/PIPELINE.md) §8–9
+and [docs/PROJECT_SUMMARY.md](docs/PROJECT_SUMMARY.md).
+
+---
 
 Template repository for [Hack Apertus](https://hackapertus.ch/) submissions.
 Every project keeps the same layout, so organizers and judges find the same
@@ -55,7 +119,18 @@ Keep the files and directories as shown below — don't rename or move them.
 | `technical_report.md` | The deeper write-up: architecture, evaluation, limitations |
 | `challenge_description.md` | Complete Challenge description incl. deliverables 
 | `LICENSE` | Apache-2.0 |
-| `src/` | Your code |
+| `src/` | Your code: `src/sfs_rag/` (retrieval, answer pipeline, batch runner, web API, evaluation) |
+
+Added by NeonBerg:
+
+| Path | What it is |
+| --- | --- |
+| `ui/` | Web UI (React + Vite); `ui/dist/` is the committed build served by `sfs_rag.app` |
+| `docs/` | `PIPELINE.md` (setup, results), `PROJECT_SUMMARY.md`, `UI_HANDOFF.md` (API contract), data workflow review |
+| `jobs/` | Slurm jobs for Cineca Leonardo (tables, embeddings, retrieval server, evaluation) and NHR@FAU Alex |
+| `scripts/` | Environment setup, dataset download, corpus fetch |
+| `eval/` | Gold source pages for the practice questions |
+| `requirements-pipeline.txt`, `requirements-docling.txt` | Pinned Python dependencies |
 
 ## Environment
 
@@ -66,6 +141,11 @@ LLM_NAME — name and version of the model
 LLM_BASE_URL — endpoint base URL
 LLM_API_KEY — your API key
 ```
+
+NeonBerg: the pipeline reads these from the environment or `.env` (copy `.env.example`); they take precedence over
+the older `APERTUS_*` names. Defaults: `LLM_NAME=apertus-v1-5-70b-thinking`,
+`LLM_BASE_URL=https://gateway.keera.ch/api/v1`. `APERTUS_MODEL_FAST` (default `apertus-v1-5-8b`) is used for light
+tasks. Never commit `.env`.
 
 ## 📦 Submission Requirements & Deliverables
 

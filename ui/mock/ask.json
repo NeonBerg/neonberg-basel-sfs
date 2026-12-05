@@ -1,0 +1,295 @@
+[
+ {
+  "question": "Bis zu welcher Länge gibt es die BS-6,1 und welche Materialnummer hat die 300 mm?",
+  "language": "DE",
+  "type": "answer",
+  "route": null,
+  "answer": "Die BS-6,1 ist in Längen von 35 mm bis 300 mm erhältlich. Für die 300 mm-Version lautet die Materialnummer 2156413 [1] bzw. 1747789 [5][6].\n\nQuellen: Product Sheet BS-6,1 | EN | V3.01, p. 2; SFS Flachdach-Katalog 2025 | DE, p. 39; SFS Flachdach-Katalog 2025 | DE, p. 39\n\nKI Konfidenz: Hoch",
+  "body": "Die BS-6,1 ist in Längen von 35 mm bis 300 mm erhältlich. Für die 300 mm-Version lautet die Materialnummer 2156413 [1] bzw. 1747789 [5][6].",
+  "confidence": "high",
+  "sources": [
+   {
+    "citation": "Product Sheet BS-6,1 | EN | V3.01, p. 2",
+    "file": "Product Sheets/02 Fasteners/BS-6.1_Product Sheet_EN_V3.01.pdf",
+    "page": 2
+   },
+   {
+    "citation": "SFS Flachdach-Katalog 2025 | DE, p. 39",
+    "file": "Catalogues/DE/SFS_Flachdach_Katalog_2025_DE_WEB.pdf",
+    "page": 39
+   },
+   {
+    "citation": "SFS Flachdach-Katalog 2025 | DE, p. 39",
+    "file": "Catalogues/DE/SFS_Flachdach_Katalog_2025_DE_WEB.pdf",
+    "page": 39
+   }
+  ],
+  "unsupported_numbers": [],
+  "retrieved": [
+   "Product Sheet BS-6,1 | EN | V3.01, p. 2",
+   "SFS Catalogo Coperture piane 2025 | IT, p. 51",
+   "SFS Flachdach-Katalog 2025 | DE, p. 162",
+   "Product Sheet BS-6,1 | EN | V3.01, p. 2",
+   "SFS Flachdach-Katalog 2025 | DE, p. 39",
+   "SFS Flachdach-Katalog 2025 | DE, p. 39",
+   "SFS Catalogo Coperture piane 2025 | IT, p. 51",
+   "SFS Flachdach-Katalog 2025 | DE, p. 162"
+  ],
+  "model": "apertus-v1-5-70b-thinking",
+  "prompt_version": "ans-v4",
+  "timings_s": {
+   "rewrite": 0.008,
+   "retrieve": 2.307,
+   "generate": 18.798,
+   "total": 22.048
+  }
+ },
+ {
+  "question": "What is the difference between isofast, isotak and isoweld?",
+  "language": "EN",
+  "type": "answer",
+  "route": null,
+  "answer": "isofast® is a fully metallic edge fastening system with metal fasteners and load distributors. isotak® is an edge fastening system using a plastic sleeve and a metal fastener. isoweld® is a penetration-free field fastening system that permanently welds the roof membrane to the back side using special load distributors, available as fully metallic or as a sleeve-fastener combination; it is used for field fastening rather than edge fastening [1, 3, 4].\n\nSources: SFS Flachdach-Katalog 2025 | DE, p. 23; SFS Flachdach-Katalog 2025 | DE, p. 10; SFS Flachdach-Katalog 2025 | DE, p. 11\n\nAI confidence: High",
+  "body": "isofast® is a fully metallic edge fastening system with metal fasteners and load distributors. isotak® is an edge fastening system using a plastic sleeve and a metal fastener. isoweld® is a penetration-free field fastening system that permanently welds the roof membrane to the back side using special load distributors, available as fully metallic or as a sleeve-fastener combination; it is used for field fastening rather than edge fastening [1, 3, 4].",
+  "confidence": "high",
+  "sources": [
+   {
+    "citation": "SFS Flachdach-Katalog 2025 | DE, p. 23",
+    "file": "Catalogues/DE/SFS_Flachdach_Katalog_2025_DE_WEB.pdf",
+    "page": 23
+   },
+   {
+    "citation": "SFS Flachdach-Katalog 2025 | DE, p. 10",
+    "file": "Catalogues/DE/SFS_Flachdach_Katalog_2025_DE_WEB.pdf",
+    "page": 10
+   },
+   {
+    "citation": "SFS Flachdach-Katalog 2025 | DE, p. 11",
+    "file": "Catalogues/DE/SFS_Flachdach_Katalog_2025_DE_WEB.pdf",
+    "page": 11
+   }
+  ],
+  "unsupported_numbers": [],
+  "retrieved": [
+   "SFS Flachdach-Katalog 2025 | DE, p. 23",
+   "SFS Flachdach-Katalog 2025 | DE, p. 9",
+   "SFS Flachdach-Katalog 2025 | DE, p. 10",
+   "SFS Flachdach-Katalog 2025 | DE, p. 11",
+   "SFS Flachdach-Katalog 2025 | DE, p. 21",
+   "SFS Flachdach-Katalog 2025 | DE, p. 27",
+   "SFS Flachdach-Katalog 2025 | DE, p. 25",
+   "SFS Flachdach-Katalog 2025 | DE, p. 4"
+  ],
+  "model": "apertus-v1-5-70b-thinking",
+  "prompt_version": "ans-v4",
+  "timings_s": {
+   "rewrite": 0.0,
+   "retrieve": 1.039,
+   "generate": 7.283,
+   "total": 9.485
+  }
+ },
+ {
+  "question": "Welche Drehzahl und welches Gerät empfiehlt SFS zum Setzen der BS-6,1 in Holz?",
+  "language": "DE",
+  "type": "answer",
+  "route": null,
+  "answer": "Für die Installation der BS-6,1 in Holz wird ein elektrischer oder batteriebetriebener Schrauber empfohlen. Die Drehzahl sollte im Bereich von 300–700 Umdrehungen pro Minute liegen. [1], [2], [6], [7]\n\nQuellen: SFS Catalogo Coperture piane 2025 | IT, p. 53; Product Sheet BS-6,1 | EN | V3.01, p. 5; Product Sheet BS-S-6,1 | EN | V3.01, p. 5; Product Sheet BS-6,1 | EN | V3.01, p. 5\n\nKI Konfidenz: Hoch",
+  "body": "Für die Installation der BS-6,1 in Holz wird ein elektrischer oder batteriebetriebener Schrauber empfohlen. Die Drehzahl sollte im Bereich von 300–700 Umdrehungen pro Minute liegen. [1], [2], [6], [7]",
+  "confidence": "high",
+  "sources": [
+   {
+    "citation": "SFS Catalogo Coperture piane 2025 | IT, p. 53",
+    "file": "Catalogues/IT/catalogo fr_2025_10_27_low.pdf",
+    "page": 53
+   },
+   {
+    "citation": "Product Sheet BS-6,1 | EN | V3.01, p. 5",
+    "file": "Product Sheets/02 Fasteners/BS-6.1_Product Sheet_EN_V3.01.pdf",
+    "page": 5
+   },
+   {
+    "citation": "Product Sheet BS-S-6,1 | EN | V3.01, p. 5",
+    "file": "Product Sheets/02 Fasteners/BS-S-6.1_Product Sheet_EN_V3.01.pdf",
+    "page": 5
+   },
+   {
+    "citation": "Product Sheet BS-6,1 | EN | V3.01, p. 5",
+    "file": "Product Sheets/02 Fasteners/BS-6.1_Product Sheet_EN_V3.01.pdf",
+    "page": 5
+   }
+  ],
+  "unsupported_numbers": [],
+  "retrieved": [
+   "SFS Catalogo Coperture piane 2025 | IT, p. 53",
+   "Product Sheet BS-6,1 | EN | V3.01, p. 5",
+   "03 Chapter 03 FR Int 03.02.2017, p. 40",
+   "Product Sheet BS-6,1 | EN | V3.01, p. 2",
+   "SFS Catalogo Coperture piane 2025 | IT, p. 65",
+   "Product Sheet BS-S-6,1 | EN | V3.01, p. 5",
+   "Product Sheet BS-6,1 | EN | V3.01, p. 5",
+   "03 Chapter 03 FR Int 03.02.2017, p. 34"
+  ],
+  "model": "apertus-v1-5-70b-thinking",
+  "prompt_version": "ans-v4",
+  "timings_s": {
+   "rewrite": 0.0,
+   "retrieve": 1.216,
+   "generate": 6.874,
+   "total": 8.735
+  }
+ },
+ {
+  "question": "Qu'est-ce que le jeu d'aimants isoweld et à quoi sert-il ?",
+  "language": "FR",
+  "type": "answer",
+  "route": null,
+  "answer": "Le jeu d'aimants isoweld (FI-Magnetset / FI-MAGNET SET) est un ensemble de 10 aimants. Il est utilisé avec le système de fixation par induction isoweld : après le soudage par induction, les aimants sont placés sur la membrane de toiture au-dessus des plaques de répartition de charge FI-P afin de créer une pression de serrage et de refroidir les plaques de répartition de charge. [1], [5], [6], [7]\n\nSources: SFS Flachdach-Katalog 2025 | DE, p. 121; SFS Flachdach-Katalog 2025 | DE, p. 117; SFS Catalogo Coperture piane 2025 | IT, p. 161; SFS Flachdach-Katalog 2025 | DE, p. 121\n\nConfiance IA: Élevée",
+  "body": "Le jeu d'aimants isoweld (FI-Magnetset / FI-MAGNET SET) est un ensemble de 10 aimants. Il est utilisé avec le système de fixation par induction isoweld : après le soudage par induction, les aimants sont placés sur la membrane de toiture au-dessus des plaques de répartition de charge FI-P afin de créer une pression de serrage et de refroidir les plaques de répartition de charge. [1], [5], [6], [7]",
+  "confidence": "high",
+  "sources": [
+   {
+    "citation": "SFS Flachdach-Katalog 2025 | DE, p. 121",
+    "file": "Catalogues/DE/SFS_Flachdach_Katalog_2025_DE_WEB.pdf",
+    "page": 121
+   },
+   {
+    "citation": "SFS Flachdach-Katalog 2025 | DE, p. 117",
+    "file": "Catalogues/DE/SFS_Flachdach_Katalog_2025_DE_WEB.pdf",
+    "page": 117
+   },
+   {
+    "citation": "SFS Catalogo Coperture piane 2025 | IT, p. 161",
+    "file": "Catalogues/IT/catalogo fr_2025_10_27_low.pdf",
+    "page": 161
+   },
+   {
+    "citation": "SFS Flachdach-Katalog 2025 | DE, p. 121",
+    "file": "Catalogues/DE/SFS_Flachdach_Katalog_2025_DE_WEB.pdf",
+    "page": 121
+   }
+  ],
+  "unsupported_numbers": [],
+  "retrieved": [
+   "SFS Flachdach-Katalog 2025 | DE, p. 121",
+   "SFS Flachdach-Katalog 2025 | DE, p. 233",
+   "SFS Flachdach-Katalog 2025 | DE, p. 243",
+   "SFS Catalogo Coperture piane 2025 | IT, p. 158",
+   "SFS Flachdach-Katalog 2025 | DE, p. 117",
+   "SFS Catalogo Coperture piane 2025 | IT, p. 161",
+   "SFS Flachdach-Katalog 2025 | DE, p. 121",
+   "SFS Flachdach-Katalog 2025 | DE, p. 120"
+  ],
+  "model": "apertus-v1-5-70b-thinking",
+  "prompt_version": "ans-v4",
+  "timings_s": {
+   "rewrite": 5.558,
+   "retrieve": 1.096,
+   "generate": 4.202,
+   "total": 10.857
+  }
+ },
+ {
+  "question": "Qual è il valore di estrazione della BS-6,1 su calcestruzzo?",
+  "language": "IT",
+  "type": "not_documented",
+  "route": null,
+  "answer": "Il valore di estrazione (resistenza all'estrazione) non è indicato esplicitamente come tale nelle tabelle fornite; i documenti riportano la resistenza di carico assiale caratteristica NRk per calcestruzzo, che è 0,72 kN per calcestruzzo C12/15, 1,45 kN per calcestruzzo C25/30, 0,35 kN per calcestruzzo aerato P3,3 e 0,58 kN per calcestruzzo aerato P4,4, sempre con foro Ø 5,0 mm e spessore tnom ≥ 32 mm per calcestruzzo e ≥ 75 mm per calcestruzzo aerato.\n\nConfidenza IA: Media",
+  "body": "Il valore di estrazione (resistenza all'estrazione) non è indicato esplicitamente come tale nelle tabelle fornite; i documenti riportano la resistenza di carico assiale caratteristica NRk per calcestruzzo, che è 0,72 kN per calcestruzzo C12/15, 1,45 kN per calcestruzzo C25/30, 0,35 kN per calcestruzzo aerato P3,3 e 0,58 kN per calcestruzzo aerato P4,4, sempre con foro Ø 5,0 mm e spessore tnom ≥ 32 mm per calcestruzzo e ≥ 75 mm per calcestruzzo aerato.",
+  "confidence": "medium",
+  "sources": [],
+  "unsupported_numbers": [],
+  "retrieved": [
+   "SFS Catalogo Coperture piane 2025 | IT, p. 51",
+   "K19-6029 Expertise Rev1, p. 118",
+   "K19-6029 Expertise Rev1, p. 70",
+   "K16-6071 SFS-Flachdachbefestiger Gutachten Rev-1 unterschrieben, p. 97",
+   "K16-6071 SFS-Flachdachbefestiger Gutachten Rev-1 unterschrieben, p. 115",
+   "K19-6029 Expertise Rev1, p. 116",
+   "K16-6071 SFS-Flachdachbefestiger Gutachten Rev-1 unterschrieben, p. 178",
+   "K16-6071 SFS-Flachdachbefestiger Gutachten Rev-1 unterschrieben, p. 197"
+  ],
+  "model": "apertus-v1-5-70b-thinking",
+  "prompt_version": "ans-v4",
+  "timings_s": {
+   "rewrite": 0.0,
+   "retrieve": 1.63,
+   "generate": 7.501,
+   "total": 9.751
+  }
+ },
+ {
+  "question": "Was kostet die BS-6,1×100 pro 100 Stück?",
+  "language": "DE",
+  "type": "not_documented",
+  "route": "price",
+  "answer": "Preise und Preislisten sind in den technischen SFS-Unterlagen nicht enthalten. Bitte nutzen Sie den SFS Webshop oder wenden Sie sich an den SFS Verkauf / Innendienst.\n\nKI Konfidenz: Hoch",
+  "body": "Preise und Preislisten sind in den technischen SFS-Unterlagen nicht enthalten. Bitte nutzen Sie den SFS Webshop oder wenden Sie sich an den SFS Verkauf / Innendienst.",
+  "confidence": "high",
+  "sources": [],
+  "unsupported_numbers": [],
+  "retrieved": [],
+  "model": "apertus-v1-5-70b-thinking",
+  "prompt_version": "ans-v4",
+  "timings_s": {
+   "total": 0.127
+  }
+ },
+ {
+  "question": "Welche Windsoglast habe ich auf einem 24 m hohen Gebäude in Zone 2?",
+  "language": "DE",
+  "type": "out_of_scope",
+  "route": "wind",
+  "answer": "Die Windsogbemessung für ein konkretes Gebäude ist nicht Teil der Produktdokumentation und kann hier nicht berechnet werden. Bitte nutzen Sie den SFS Roof Calculator bzw. den Windlast-Berechnungsservice von SFS.\n\nKI Konfidenz: Hoch",
+  "body": "Die Windsogbemessung für ein konkretes Gebäude ist nicht Teil der Produktdokumentation und kann hier nicht berechnet werden. Bitte nutzen Sie den SFS Roof Calculator bzw. den Windlast-Berechnungsservice von SFS.",
+  "confidence": "high",
+  "sources": [],
+  "unsupported_numbers": [],
+  "retrieved": [],
+  "model": "apertus-v1-5-70b-thinking",
+  "prompt_version": "ans-v4",
+  "timings_s": {
+   "total": 0.342
+  }
+ },
+ {
+  "question": "Passt die Tülle auf unsere Schraube?",
+  "language": "DE",
+  "type": "clarify",
+  "route": null,
+  "answer": "Die Frage ist ohne Angabe der genauen Produktcodes für Schraube und Tülle nicht beantwortbar. Bitte nennen Sie die Art.-Nr. der Schraube und der Tülle, damit die passende Kombination aus den Katalogen [1]–[4] geprüft werden kann.\n\nQuellen: SFS Flachdach-Katalog 2025 | DE, p. 164; SFS Flachdach-Katalog 2025 | DE, p. 190\n\nKI Konfidenz: Mittel",
+  "body": "Die Frage ist ohne Angabe der genauen Produktcodes für Schraube und Tülle nicht beantwortbar. Bitte nennen Sie die Art.-Nr. der Schraube und der Tülle, damit die passende Kombination aus den Katalogen [1]–[4] geprüft werden kann.",
+  "confidence": "medium",
+  "sources": [
+   {
+    "citation": "SFS Flachdach-Katalog 2025 | DE, p. 164",
+    "file": "Catalogues/DE/SFS_Flachdach_Katalog_2025_DE_WEB.pdf",
+    "page": 164
+   },
+   {
+    "citation": "SFS Flachdach-Katalog 2025 | DE, p. 190",
+    "file": "Catalogues/DE/SFS_Flachdach_Katalog_2025_DE_WEB.pdf",
+    "page": 190
+   }
+  ],
+  "unsupported_numbers": [],
+  "retrieved": [
+   "SFS Flachdach-Katalog 2025 | DE, p. 164",
+   "SFS Flachdach-Katalog 2025 | DE, p. 166",
+   "SFS Flachdach-Katalog 2025 | DE, p. 192",
+   "SFS Flachdach-Katalog 2025 | DE, p. 190",
+   "SFS Flachdach-Katalog 2025 | DE, p. 219",
+   "2024 03 14 SFS EPD isotak, p. 4",
+   "SFS Flachdach-Katalog 2025 | DE, p. 202",
+   "2024 03 14 SFS EPD isoweld, p. 4"
+  ],
+  "model": "apertus-v1-5-70b-thinking",
+  "prompt_version": "ans-v4",
+  "timings_s": {
+   "rewrite": 0.0,
+   "retrieve": 0.886,
+   "generate": 5.412,
+   "total": 6.568
+  }
+ }
+]

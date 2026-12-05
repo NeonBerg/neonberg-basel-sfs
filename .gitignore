@@ -20,6 +20,8 @@ venv/
 node_modules/
 dist/
 build/
+# built demo UI is committed: the cluster has no Node.js
+!ui/dist/
 
 # OS and editor
 .DS_Store

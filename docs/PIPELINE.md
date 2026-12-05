@@ -421,3 +421,27 @@ Full tables and discussion: [`PROJECT_SUMMARY.md`](PROJECT_SUMMARY.md) §9.3–9
   same model without reasoning, used for 70B query rewrites and the fallback). Frozen behaviour: `APERTUS_MODEL=apertus-v1-5-70b`. Eval: `eval_answers --set
   dev|test|aug-test --workers N` (`--workers 1` to measure response time).
 
+
+---
+
+## 10. Demo app (5 Dec)
+
+`src/sfs_rag/app.py`: FastAPI on the login node (`127.0.0.1:8800`) with `POST /api/ask`, `GET /api/health`,
+`GET /api/examples`, docs at `/api/docs`. It serves `ui/dist/` (React build, committed because the cluster has no
+Node.js) or, until that exists, `src/sfs_rag/ui_basic.html`. Questions and answers are logged to
+`artifacts/ui_log.jsonl`. The UI contract for the frontend is in `docs/UI_HANDOFF.md`; `ui/mock/ask.json` holds 8
+real responses (DE/EN/FR/IT; answer, not_documented, out_of_scope, clarify).
+
+```bash
+sbatch jobs/serve_cineca.sbatch                                   # GPU retrieval server
+unset PYTHONPATH; PYTHONPATH=src .venv/bin/python -m sfs_rag.app  # login node
+ssh -N -L 8800:localhost:8800 <user>@login05-ext.leonardo.cineca.it   # laptop -> http://localhost:8800
+```
+
+Language detection labels short French questions with English loanwords as EN ("Qu'est-ce que le set d'aimants
+isoweld ?"); the answer text still came out in French, but the labels (Sources/confidence) follow the detected
+language.
+
+Response times: language detection (lingua) used a Rust thread pool sized to all 128 cores of the shared login
+node and took 0.3-6.5 s per question, untimed between the stages. `config.py` sets `RAYON_NUM_THREADS=1`: same
+languages, ~1 ms. The stage timings (`rewrite`, `retrieve`, `generate`, `fallback`) now add up to `total`.
