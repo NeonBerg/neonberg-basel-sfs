@@ -1,0 +1,80 @@
+{
+  "coverage": {
+    "schema_version": 1,
+    "documents": 819,
+    "chunks": 19192,
+    "products": 106,
+    "images": 144,
+    "linked_images": 103,
+    "documents_by_category": {
+      "catalogues": 3,
+      "dataset_terms": 1,
+      "declarations_of_performance": 101,
+      "environmental_declarations": 3,
+      "technical_assessments": 2,
+      "fm_certificates": 25,
+      "images": 144,
+      "technical_updates": 214,
+      "training_transcripts": 26,
+      "test_reports": 4,
+      "application_recommendations": 4,
+      "contacts": 1,
+      "operating_instructions": 4,
+      "design_references": 1,
+      "product_sheets": 57,
+      "training_material": 1,
+      "warranties": 227,
+      "test_data": 1
+    },
+    "documents_by_status": {
+      "indexed": 645,
+      "terms_inventory": 1,
+      "image_inventory": 77,
+      "duplicate": 76,
+      "ocr_only": 7,
+      "transcript_alternate": 13
+    },
+    "chunks_by_kind": {
+      "pdf_text": 15856,
+      "ocr_text": 236,
+      "transcript": 1026,
+      "slide": 41,
+      "sheet_row": 586,
+      "word_paragraph": 869,
+      "text": 8,
+      "word_table": 26,
+      "product_material": 51,
+      "product_variant": 374,
+      "pull_through_test": 119
+    },
+    "tables_by_method": {
+      "pdf_ruled_grid": 4487,
+      "xlsx_cells": 15
+    },
+    "ocr_pdf_pages": {
+      "text_detected": 209,
+      "no_text_detected": 6
+    },
+    "ocr_images": {
+      "no_text_detected": 70,
+      "text_detected": 7
+    },
+    "typed_rows": {
+      "variants": 374,
+      "materials": 51,
+      "pull_through_tests": 119
+    },
+    "review_records": 293
+  },
+  "validation": {
+    "status": "passed",
+    "documents": 819,
+    "chunks": 19192,
+    "products": 106,
+    "images": 144,
+    "tables_and_worksheets": 4502,
+    "ocr_observations": 292,
+    "markdown_links_checked": 2682,
+    "retrieval_chunks_load_tested": 18956
+  }
+}

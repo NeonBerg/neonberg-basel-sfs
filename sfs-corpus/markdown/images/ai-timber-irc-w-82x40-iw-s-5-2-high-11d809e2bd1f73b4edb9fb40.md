@@ -1,0 +1,13 @@
+# AI\_Timber\_IRC\_W-82x40\_IW-S-5,2\_high
+
+- Category **images**
+- Source [FR Images/Application images/High resolution/AI\_Timber\_IRC\_W-82x40\_IW-S-5,2\_high.jpg](../../../../SFS_HackApertus_Basel_2026/FR%20Images/Application%20images/High%20resolution/AI_Timber_IRC_W-82x40_IW-S-5%2C2_high.jpg)
+- Extraction status **image_inventory**
+- Image {'width\_px': 10000, 'height\_px': 7500, 'orientation': 1}
+- Source folders Application images / High resolution
+
+![AI\_Timber\_IRC\_W-82x40\_IW-S-5,2\_high](../../../../SFS_HackApertus_Basel_2026/FR%20Images/Application%20images/High%20resolution/AI_Timber_IRC_W-82x40_IW-S-5%2C2_high.jpg)
+
+## Extraction review
+
+- OCR found no text. The original may be blank or contain artwork. (Image)

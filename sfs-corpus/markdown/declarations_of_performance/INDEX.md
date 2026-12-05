@@ -1,0 +1,105 @@
+# Declarations Of Performance
+
+[All categories](../../INDEX.md)
+
+- [ACS-N-6,1\_Declaration of Performance](acs-n-6-1-declaration-of-performance-bccbe4d12e6e294735bfe09f.md) — indexed
+- [BS-4,8\_Declaration of Performance](bs-4-8-declaration-of-performance-561398bfccdd5cb2e71ba8fe.md) — indexed
+- [BS-6,1\_Declaration of Performance](bs-6-1-declaration-of-performance-167f475d13e76f2ad1355890.md) — indexed
+- [BS-6,7\_Declaration of Performance](bs-6-7-declaration-of-performance-2a5896666d8d8253c3caab69.md) — indexed
+- [BS-6,8\_Declaration of Performance](bs-6-8-declaration-of-performance-2292cd697a0755f9d670fafd.md) — indexed
+- [BS-S-4,8\_Declaration of Performance](bs-s-4-8-declaration-of-performance-160c1901c596594c498caf8d.md) — indexed
+- [BS-S-6,1\_Declaration of Performance](bs-s-6-1-declaration-of-performance-b634b975a8a69a252595b8a2.md) — indexed
+- [BS3-4,8\_Declaration of Performance](bs3-4-8-declaration-of-performance-466856a5d100fbf6aa1791b6.md) — indexed
+- [BSA-N-4,8\_Declaration of Performance](bsa-n-4-8-declaration-of-performance-bfbe7b79fd56335defa88dcc.md) — indexed
+- [CP50\_Declaration of Performance](cp50-declaration-of-performance-9b2c6d7b2132c2e9e8b24948.md) — indexed
+- [DBT-4,8\_Declaration of Performance](dbt-4-8-declaration-of-performance-7182062f73c4dbcccea242b3.md) — indexed
+- [DT-4,8\_Declaration of Performance](dt-4-8-declaration-of-performance-e5bf74289790b8e917c0b981.md) — indexed
+- [DT-6,3\_Declaration of Performance](dt-6-3-declaration-of-performance-0b7eb98edfbd198e7e73a4ad.md) — indexed
+- [DT-S-4,8\_Declaration of Performance](dt-s-4-8-declaration-of-performance-a1747c1c05f7d3edeea6aa00.md) — indexed
+- [FB-S-T25-7,5\_Declaration of Performance](fb-s-t25-7-5-declaration-of-performance-c05a0c355297298b26e3eb19.md) — indexed
+- [IF2-6,1\_Declaration of Performance](if2-6-1-declaration-of-performance-446bb050e38b7125d9d9c97d.md) — indexed
+- [IFP2-T25-6,7\_Declaration of Performance](ifp2-t25-6-7-declaration-of-performance-16170bb42e0588dc84dae3fb.md) — indexed
+- [IR2-4,8\_Declaration of Performance](ir2-4-8-declaration-of-performance-cdc43685d8d488d139b080d3.md) — indexed
+- [IR2-S-4,8\_Declaration of Performance](ir2-s-4-8-declaration-of-performance-1a13be9e3e4cab1b2701ad4d.md) — indexed
+- [IR2-T25-4,8\_Declaration of Performance](ir2-t25-4-8-declaration-of-performance-c3da6dc67584bd571a40539c.md) — indexed
+- [IR3-4,8\_Declaration of Performance](ir3-4-8-declaration-of-performance-c1b401e75ed05383180b3516.md) — indexed
+- [IRF-4,8\_Declaration of Performance](irf-4-8-declaration-of-performance-dab83b659a831dfa7357ecbd.md) — indexed
+- [IRFP-6,3\_Declaration of Performance](irfp-6-3-declaration-of-performance-5f422f4f20ee40838729d202.md) — indexed
+- [IW-S-5,0\_Declaration of Performance](iw-s-5-0-declaration-of-performance-9e2d1f74ecef976a5b8f74c4.md) — indexed
+- [IWF-5,2\_Declaration of Performance](iwf-5-2-declaration-of-performance-0fc1a5fc7abedb3f3e0310ae.md) — indexed
+- [LB-45\_Declaration of Performance](lb-45-declaration-of-performance-08e4c3bba7b71fb525598c57.md) — indexed
+- [LBS-6,0\_Declaration of Performance](lbs-6-0-declaration-of-performance-283b67876ceeb6409c7b018c.md) — indexed
+- [LBS-8,0\_Declaration of Performance](lbs-8-0-declaration-of-performance-24a2c7b94d08f429d71221d1.md) — indexed
+- [LBS-S-8,0\_Declaration of Performance](lbs-s-8-0-declaration-of-performance-4541f123114049c1aea621b7.md) — indexed
+- [PS-4,8\_Declaration of Performance](ps-4-8-declaration-of-performance-f06f9503d1ed6fd2c80df667.md) — indexed
+- [Sarnafast SBF-6,0\_Declaration of Performance](sarnafast-sbf-6-0-declaration-of-performance-52083480675c5371f71c1fc9.md) — indexed
+- [Sarnafast SF-4,8\_Declaration of Performance](sarnafast-sf-4-8-declaration-of-performance-d9d9f43bee2cf50378480c59.md) — indexed
+- [Sarnafast SF-T25-4,8\_Declaration of Performance](sarnafast-sf-t25-4-8-declaration-of-performance-f5ff7cc44054569b19586e02.md) — indexed
+- [TI-S-T25-6,3\_Declaration of Performance](ti-s-t25-6-3-declaration-of-performance-161541970bfa31c0564a56ea.md) — indexed
+- [TI-T25-6,3\_Declaration of Performance](ti-t25-6-3-declaration-of-performance-cb0588707dccd674caa476db.md) — indexed
+- [TIA-T25-6,3\_Declaration of Performance](tia-t25-6-3-declaration-of-performance-b1ccec729b7882cdb7bc425f.md) — indexed
+- [TPR-6,3\_Declaration of Performance](tpr-6-3-declaration-of-performance-cfe913b2e54be2c08e8c31fa.md) — indexed
+- [TS-5,2\_Declaration of Performance](ts-5-2-declaration-of-performance-1aca626bec55aa29807b3b86.md) — indexed
+- [TS-6,0\_Declaration of Performance](ts-6-0-declaration-of-performance-391f3eb919d3136e7cc2d0ed.md) — indexed
+- [ASTL50\_Declaration of Performance](astl50-declaration-of-performance-7d81a4855cd6b42b3af2487d.md) — indexed
+- [ASTL75\_Declaration of Performance](astl75-declaration-of-performance-89838e50f5d7bf75c65d4634.md) — indexed
+- [FI-R-20n\_Declaration of Performance](fi-r-20n-declaration-of-performance-56c1d45052c6468d94f2b349.md) — indexed
+- [GWT\_Declaration of Performance](gwt-declaration-of-performance-8bb27f9d84d255e440a17f3d.md) — indexed
+- [R50-LN\_Declaration of Performance](r50-ln-declaration-of-performance-fbc25a521afb0deea6501977.md) — indexed
+- [R50\_Declaration of Performance](r50-declaration-of-performance-2802accbe7cca27b80055123.md) — indexed
+- [R75\_Declaration of Performance](r75-declaration-of-performance-18bedb4241557d7ce51603b6.md) — indexed
+- [RB48\_Declaration of Performance](rb48-declaration-of-performance-2beb19edec8c6d01aab92b94.md) — indexed
+- [RP48n\_Declaration of Performance](rp48n-declaration-of-performance-6dc42fd346d4d98b74ad767d.md) — indexed
+- [RP50n\_Declaration of Performance](rp50n-declaration-of-performance-13001a666da81eb3d05f55e3.md) — indexed
+- [RP75n\_Declaration of Performance](rp75n-declaration-of-performance-cdb7577135c2e3e4e77095d2.md) — indexed
+- [SUT\_Declaration of Performance](sut-declaration-of-performance-9ac10fffe87237f974dc5f9f.md) — indexed
+- [Sarnabar Tube SBT-20\_Declaration of Performance](sarnabar-tube-sbt-20-declaration-of-performance-0067dd291d8eb2c368fbd0eb.md) — indexed
+- [Sarnafast Tube SFT-50\_Declaration of Performance](sarnafast-tube-sft-50-declaration-of-performance-23f20e476bf1838a7ae30913.md) — indexed
+- [TPA50n\_Declaration of Performance](tpa50n-declaration-of-performance-28d941278cec2bd8e28a6dd7.md) — indexed
+- [TSU\_Declaration of Performance](tsu-declaration-of-performance-548d1310d188fc60ad27991f.md) — indexed
+- [BSA-P-50\_Declaration of Performance](bsa-p-50-declaration-of-performance-2f2a37f3bda587323cd4f768.md) — indexed
+- [BSA-P-70x70\_Declaration of Performance](bsa-p-70x70-declaration-of-performance-953a25099e6fe5e2b34850d6.md) — indexed
+- [FI-P-16,0\_Declaration of Performance](fi-p-16-0-declaration-of-performance-7503b69efc10b46a51e9aa2c.md) — indexed
+- [FI-P-6,8\_Declaration of Performance](fi-p-6-8-declaration-of-performance-259007bc603a258047594ecd.md) — indexed
+- [ID-70x70\_Declaration of Performance](id-70x70-declaration-of-performance-8b25fb7d1c5b087d456e63c0.md) — indexed
+- [IF-70x70\_Declaration of Performance](if-70x70-declaration-of-performance-52d7d8f9d37e138aa3506ffd.md) — indexed
+- [IF-IG-C-82x40\_Declaration of Performance](if-ig-c-82x40-declaration-of-performance-0f67ce12748e61e05b42eb66.md) — indexed
+- [IR-40x40\_Declaration of Performance](ir-40x40-declaration-of-performance-82fdd7089f81ad640a2e744f.md) — indexed
+- [IR-82x40\_Declaration of Performance](ir-82x40-declaration-of-performance-ee544d24bef7cc27b08535a2.md) — indexed
+- [IRC-W-82x40\_Declaration of Performance](irc-w-82x40-declaration-of-performance-43f2b1d6cbb90158652baaa4.md) — indexed
+- [IRD-40x40\_Declaration of Performance](ird-40x40-declaration-of-performance-54e9f069e6755a958389286d.md) — indexed
+- [IRD-82x40\_Declaration of Performance](ird-82x40-declaration-of-performance-0a509934331161fb64b9ea96.md) — indexed
+- [IRF-40\_Declaration of Performance](irf-40-declaration-of-performance-0acd70ed11fc4ad741c0a8bd.md) — indexed
+- [IRF-40x40\_Declaration of Performance](irf-40x40-declaration-of-performance-c7e6963abb63304dab2a8a5a.md) — indexed
+- [IRF-64x64\_Declaration of Performance](irf-64x64-declaration-of-performance-09dc376df731aa194e79e946.md) — indexed
+- [IRF-82x40\_Declaration of Performance](irf-82x40-declaration-of-performance-a00b485d32ee34cb738d4c60.md) — indexed
+- [IRFP-40\_Declaration of Performance](irfp-40-declaration-of-performance-d7721c3c94308914223f5775.md) — indexed
+- [IRFP-40x40\_Declaration of Performance](irfp-40x40-declaration-of-performance-d71a235174a77e4ebb953d1d.md) — indexed
+- [IRFP-64x64\_Declaration of Performance](irfp-64x64-declaration-of-performance-62a83a025bf171f11c53d4c5.md) — indexed
+- [IRFP-82x40\_Declaration of Performance](irfp-82x40-declaration-of-performance-10df18d67b2db65dad0c4181.md) — indexed
+- [IW-82x40\_Declaration of Performance](iw-82x40-declaration-of-performance-2b2256855455265d200e3452.md) — indexed
+- [MW-40-FH\_Declaration of Performance](mw-40-fh-declaration-of-performance-7cb903f3f32686b4a9e125c6.md) — indexed
+- [MW-40-F\_Declaration of Performance](mw-40-f-declaration-of-performance-13cbd10de08eb282321d0615.md) — indexed
+- [MW-40-LBS\_Declaration of Performance](mw-40-lbs-declaration-of-performance-3f453e781d771dc8fa6cacb9.md) — indexed
+- [MW-40-R\_Declaration of Performance](mw-40-r-declaration-of-performance-0c132cd1b1f40c60994b0799.md) — indexed
+- [SBIW-70x70\_Declaration of Performance](sbiw-70x70-declaration-of-performance-23ed3ee7bd14001fc8f98e5d.md) — indexed
+- [SP-40-D,F,DD,FD\_Declaration of Performance](sp-40-d-f-dd-fd-declaration-of-performance-88560ac5f51a79f29b472ef5.md) — indexed
+- [SP-40-LBS\_Declaration of Performance](sp-40-lbs-declaration-of-performance-60bd9393e36eca1a8c44dd98.md) — indexed
+- [SP-50-D,F,S\_Declaration of Performance](sp-50-d-f-s-declaration-of-performance-5d5d89ceb3a7d6c5bfa08707.md) — indexed
+- [SP-70-CPE\_Declaration of Performance](sp-70-cpe-declaration-of-performance-ab9b2fb0663e5b3db5ccc19b.md) — indexed
+- [SP-70-D,F,S\_Declaration of Performance](sp-70-d-f-s-declaration-of-performance-445fa91f2ea91a5eaac46845.md) — indexed
+- [SP-70-DX,SX\_Declaration of Performance](sp-70-dx-sx-declaration-of-performance-684042eb9239bf559d45693d.md) — indexed
+- [SP-8240-D,F,S\_Declaration of Performance](sp-8240-d-f-s-declaration-of-performance-68db2e57cf871bd5945cfaf6.md) — indexed
+- [SPA-8240-D1\_Declaration of Performance](spa-8240-d1-declaration-of-performance-6f693e3f7b1e0505421489f0.md) — indexed
+- [STBS7T15\_Declaration of Performance](stbs7t15-declaration-of-performance-aca57f0355826c9bf40956fb.md) — indexed
+- [STBST\_Declaration of Performance](stbst-declaration-of-performance-759cc3b413754cf72fd9b76d.md) — indexed
+- [STBS\_Declaration of Performance](stbs-declaration-of-performance-093f274f62ac1fe682fdd9f1.md) — indexed
+- [Sarnabar 6-10\_Declaration of Performance](sarnabar-6-10-declaration-of-performance-233b6281d5bb9da819bf240a.md) — indexed
+- [Sarnabar 6-15\_Declaration of Performance](sarnabar-6-15-declaration-of-performance-6ae4b3fbcd79267b97ca147d.md) — indexed
+- [Sarnabar 6\_Declaration of Performance](sarnabar-6-declaration-of-performance-eeb5fb4fa17a0cb4454a191a.md) — indexed
+- [Sarnafast DT-70x70\_Declaration of Performance](sarnafast-dt-70x70-declaration-of-performance-68d00f867619ce16e91dd666.md) — indexed
+- [Sarnafast DTL-70x70\_Declaration of Performance](sarnafast-dtl-70x70-declaration-of-performance-f0bcd5783b0107440134242a.md) — indexed
+- [Sarnafast IF-IG-C-82x40\_Declaration of Performance](sarnafast-if-ig-c-82x40-declaration-of-performance-c9e68721a71d1aeb9551ccd0.md) — indexed
+- [Sarnafast KT-82x40\_Declaration of Performance](sarnafast-kt-82x40-declaration-of-performance-c1752cf2ae2352e979681c9b.md) — indexed
+- [Sarnafast KTL-82x40\_Declaration of Performance](sarnafast-ktl-82x40-declaration-of-performance-43583cb3cde24b251788d2f1.md) — indexed
+- [TPA-P-70\_Declaration of Performance](tpa-p-70-declaration-of-performance-122695721f0cdfa6ce21edb9.md) — indexed

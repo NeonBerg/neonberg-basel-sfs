@@ -1,0 +1,11 @@
+# AI\_Concrete\_R48\_R75\_TI-T25-6,3\_low
+
+- Category **images**
+- Source [FR Infos/2022/2022\_001 FR Images/Application images/Low resolution/AI\_Concrete\_R48\_R75\_TI-T25-6,3\_low.jpg](../../../../SFS_HackApertus_Basel_2026/FR%20Infos/2022/2022_001%20FR%20Images/Application%20images/Low%20resolution/AI_Concrete_R48_R75_TI-T25-6%2C3_low.jpg)
+- Extraction status **duplicate**
+- Image {'width\_px': 1417, 'height\_px': 1063, 'orientation': 1}
+- Source folders 2022 / 2022\_001 FR Images / Application images / Low resolution
+- Related product codes R75, TI-T25-6.3
+- Canonical source [AI\_Concrete\_R48\_R75\_TI-T25-6,3\_low](ai-concrete-r48-r75-ti-t25-6-3-low-b28cf8821241cf0532227d16.md)
+
+![AI\_Concrete\_R48\_R75\_TI-T25-6,3\_low](../../../../SFS_HackApertus_Basel_2026/FR%20Infos/2022/2022_001%20FR%20Images/Application%20images/Low%20resolution/AI_Concrete_R48_R75_TI-T25-6%2C3_low.jpg)

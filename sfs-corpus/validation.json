@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "documents": 819,
+  "chunks": 19192,
+  "products": 106,
+  "images": 144,
+  "tables_and_worksheets": 4502,
+  "ocr_observations": 292,
+  "markdown_links_checked": 2682,
+  "retrieval_chunks_load_tested": 18956,
+  "spot_checks": [
+    "BS-6.1 variant and image links",
+    "Knauf merged table cells",
+    "isoweld worksheet formulas and cached values",
+    "additional PDF OCR recovery"
+  ]
+}
