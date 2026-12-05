@@ -1,0 +1,107 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/inter";
+@import "./styles/neonberg.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* NeonBerg design tokens (Phase 2A). shadcn/ui variables are mapped onto them so shadcn components match. */
+:root {
+  --nb-red: #e30613;          /* primary accent: fills, brandmark, large display text */
+  --nb-red-2: #b42537;        /* secondary accent: small red text, hover/pressed, illustration strokes */
+  --nb-red-3: #8f1c2d;        /* pressed */
+  --nb-red-soft: #fbeced;     /* tinted backgrounds */
+  --nb-side: #202429;         /* sidebar graphite */
+  --nb-side-2: #30353a;       /* sidebar hover */
+  --nb-side-line: #373b40;
+  --nb-side-text: #bcc0c4;
+  --nb-canvas: #f6f5f2;
+  --nb-paper: #ffffff;
+  --nb-ink: #1c2228;
+  --nb-muted: #6c7379;
+  --nb-line: #e3e2df;
+  --nb-green: #276d50;
+  --nb-amber: #a86a00;
+  --nb-shadow: 0 8px 30px rgba(26, 32, 36, 0.055);
+  --nb-shadow-sm: 0 4px 24px rgba(32, 36, 41, 0.035);
+  --nb-radius-lg: 20px;
+  --nb-radius: 14px;
+  --nb-radius-sm: 9px;
+
+  --radius: 0.625rem;
+  --background: var(--nb-canvas);
+  --foreground: var(--nb-ink);
+  --card: var(--nb-paper);
+  --card-foreground: var(--nb-ink);
+  --popover: var(--nb-paper);
+  --popover-foreground: var(--nb-ink);
+  --primary: var(--nb-red);
+  --primary-foreground: #ffffff;
+  --secondary: #efeeea;
+  --secondary-foreground: var(--nb-ink);
+  --muted: #efeeea;
+  --muted-foreground: var(--nb-muted);
+  --accent: var(--nb-red-soft);
+  --accent-foreground: var(--nb-red-2);
+  --destructive: #c0262d;
+  --border: var(--nb-line);
+  --input: #dad9d5;
+  --ring: #d8a1a9;
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "Consolas", monospace;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}

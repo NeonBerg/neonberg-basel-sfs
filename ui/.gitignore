@@ -1,0 +1,7 @@
+node_modules/
+# The root .gitignore ignores dist/; the built UI is committed because Leonardo has no Node.js.
+!dist/
+*.tsbuildinfo
+.env.local
+.env.*.local
+!.env.mock
