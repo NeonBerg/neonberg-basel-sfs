@@ -5,7 +5,7 @@
  */
 import { useCallback, useRef, useState } from "react";
 import type { ApiClient } from "@/api/client";
-import { asApiError } from "@/hooks/useApi";
+import { asApiError, type OnAnswer } from "@/hooks/useApi";
 import { answerRecord, errorRecord, localTimestamp, type BatchRecord } from "./exports";
 import type { QuestionItem } from "./questions";
 
@@ -25,7 +25,7 @@ export interface BatchRun {
   finishedAt?: number;
 }
 
-export function useBatch(client: ApiClient | null) {
+export function useBatch(client: ApiClient | null, onAnswer: OnAnswer) {
   const [run, setRun] = useState<BatchRun | null>(null);
   const stopRef = useRef(false);
   const activeRef = useRef(false);
@@ -59,6 +59,7 @@ export function useBatch(client: ApiClient | null) {
           const res = await client.ask(question);
           const secs = (performance.now() - t0) / 1000;
           update(i, { status: "done", record: answerRecord(res.raw, id, started, secs) });
+          onAnswer(question, res);
         } catch (e) {
           const err = asApiError(e);
           const secs = (performance.now() - t0) / 1000;
@@ -73,7 +74,7 @@ export function useBatch(client: ApiClient | null) {
       );
       activeRef.current = false;
     },
-    [client],
+    [client, onAnswer],
   );
 
   const stop = useCallback(() => {

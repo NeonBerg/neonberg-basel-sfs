@@ -3,7 +3,7 @@ import { HeroArt } from "./HeroArt";
 export function Hero() {
   return (
     <section className="nb-hero" aria-labelledby="nb-hero-title">
-      <div className="nb-hero-grid" aria-hidden="true" />
+      <div className="nb-hero-beams" aria-hidden="true" />
       <div className="nb-hero-copy">
         <div className="nb-eyebrow">Evidence-first AI workspace</div>
         <h1 id="nb-hero-title">

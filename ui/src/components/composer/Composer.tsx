@@ -42,7 +42,7 @@ export const Composer = forwardRef<ComposerHandle, ComposerProps>(function Compo
   // grow with the text up to the CSS max-height, then scroll inside
   useLayoutEffect(() => {
     const el = area.current;
-    if (!el) return;
+    if (!el || CSS.supports("field-sizing", "content")) return;
     el.style.height = "auto";
     el.style.height = `${el.scrollHeight}px`;
   }, [value]);
@@ -50,7 +50,7 @@ export const Composer = forwardRef<ComposerHandle, ComposerProps>(function Compo
   const canSend = ready && !pending && !blockedReason && value.trim().length > 0;
 
   return (
-    <div className={cn("nb-composer-shell", pending && "is-busy")}>
+    <div data-has-text={value.length > 0} className={cn("nb-composer-shell", pending && "is-busy")}>
       <div className="nb-composer-glow" aria-hidden="true" />
       <form
         className={cn("nb-composer", compact && "nb-composer--compact")}

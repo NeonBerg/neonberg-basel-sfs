@@ -30,7 +30,7 @@ export function AnswerView({ state, elapsed, onRetry, onStop, children }: Answer
   return (
     <div className="nb-answer-screen">
       <div className="nb-answer-inner">
-        <div className="nb-user-msg">{state.question}</div>
+        {state.status !== "done" && <div className="nb-user-msg">{state.question}</div>}
 
         {state.status === "pending" && <NeonLoader elapsed={elapsed} onStop={onStop} />}
 
@@ -65,6 +65,7 @@ export function AnswerView({ state, elapsed, onRetry, onStop, children }: Answer
 
         {state.status === "done" && (
           <AnswerCard
+            question={state.question}
             response={state.result.response}
             clientMs={state.result.clientMs}
             warnings={state.result.warnings}

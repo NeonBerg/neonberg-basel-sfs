@@ -63,7 +63,7 @@ export function TopBar({ view, health, onRecheck, mock }: TopBarProps) {
         )}
         <button
           type="button"
-          className="nb-tag"
+          className="nb-tag nb-health"
           onClick={onRecheck}
           title={`${s.title}. Click to check again.`}
           aria-label={`Backend status: ${s.label}. Check again.`}

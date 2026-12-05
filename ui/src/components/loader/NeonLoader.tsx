@@ -1,12 +1,19 @@
-/**
- * Signature waiting state: the NeonBerg cube with two orbital rings, orbiting particles, a soft glow and an
- * indeterminate line. It reports only what the browser knows: that a request is open and for how long.
- * No stages, percentages or reasoning are shown (the API reports none while it works).
- */
-import { Square } from "lucide-react";
+import { Square, Timer } from "lucide-react";
 
-/** After this many seconds, explain that technical questions can take longer. */
 export const LONG_WAIT_S = 15;
+
+// Workshop copy rotates on the browser clock, independently of the request.
+const PHRASE_SECONDS = 4.5;
+const WAITING_PHRASES = [
+  "Measuring twice…",
+  "Turning the gears…",
+  "Finding the right fit…",
+  "Connecting the beams…",
+  "Tightening the bolts…",
+  "Putting the pieces together…",
+  "Still on the job…",
+  "Laying the groundwork…",
+];
 
 export function CubeOrbit({ size = 112 }: { size?: number }) {
   return (
@@ -52,31 +59,38 @@ interface NeonLoaderProps {
 }
 
 export function NeonLoader({ elapsed, onStop }: NeonLoaderProps) {
-  const long = elapsed >= LONG_WAIT_S;
+  const phraseIndex = Math.floor(elapsed / PHRASE_SECONDS) % WAITING_PHRASES.length;
   return (
-    <section className="nb-loader" role="status" aria-live="polite" aria-label="Preparing your answer">
+    <section className="nb-loader" aria-label="Pending question">
       <div className="nb-loader-art">
         <CubeOrbit />
       </div>
-      <div className="nb-loader-body">
-        <div className="nb-loader-head">
-          <h2>Preparing your answer</h2>
-          <span className="nb-loader-time" aria-label={`${Math.floor(elapsed)} seconds elapsed`}>
-            {elapsed.toFixed(1)} s
-          </span>
+      <div className="nb-loader-copy">
+        <h2><span role="status">Waiting for a response</span></h2>
+        <div className="nb-loader-phrases" aria-hidden="true">
+          {WAITING_PHRASES.map((phrase, index) => (
+            <span key={phrase} className="nb-loader-phrase" data-active={index === phraseIndex}>
+              {phrase}
+            </span>
+          ))}
         </div>
-        <p className="nb-loader-sub">Working on your technical question.</p>
-        <div className="nb-loader-line" aria-hidden="true">
-          <span />
-        </div>
-        {long && (
+      </div>
+      <div className="nb-loader-controls">
+        <span className="nb-loader-time" role="timer" aria-label={`${Math.floor(elapsed)} seconds elapsed`}>
+          <Timer aria-hidden="true" size={14} />
+          {elapsed.toFixed(1)} s
+        </span>
+        <span className="nb-loader-rule" aria-hidden="true" />
+        <button type="button" className="nb-stop nb-stop--ghost" onClick={onStop} title="Stop waiting for this answer (Esc)">
+          <Square aria-hidden="true" /> Stop request
+        </button>
+      </div>
+      <div className="nb-loader-advisory" role="status">
+        {elapsed >= LONG_WAIT_S && (
           <p className="nb-loader-note">
             Technical questions can take longer to answer. You can keep waiting or stop the request.
           </p>
         )}
-        <button type="button" className="nb-stop nb-stop--ghost" onClick={onStop} title="Stop waiting for this answer (Esc)">
-          <Square aria-hidden="true" /> Stop request
-        </button>
       </div>
     </section>
   );

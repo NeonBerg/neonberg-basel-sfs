@@ -7,7 +7,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { Info } from "lucide-react";
-import { IS_MOCK } from "@/api/client";
+import { IS_MOCK, type AskResult } from "@/api/client";
 import { parseQuestionFile, QuestionFileError } from "@/batch/questions";
 import { useBatch } from "@/batch/useBatch";
 import { AnswerView } from "@/components/answer/AnswerView";
@@ -21,15 +21,30 @@ import { useApiClient, useAsk, useElapsed, useHealth } from "@/hooks/useApi";
 import { cn } from "@/lib/utils";
 
 type View = "chat" | "batch";
+type RecentAnswer = { id: number; question: string; result: AskResult };
+
+const RECENT_LIMIT = 20;
+const NARROW_SIDEBAR = "(max-width: 850px)";
 
 export default function App() {
   const client = useApiClient();
   const { health, recheck } = useHealth(client);
-  const { state, ask, cancel, reset } = useAsk(client);
-  const batch = useBatch(client);
+  const [recent, setRecent] = useState<RecentAnswer[]>([]);
+  const nextHistoryId = useRef(0);
+  const [lastModel, setLastModel] = useState<string | null>(null);
+  const rememberAnswer = useCallback((question: string, result: AskResult) => {
+    const entry = { id: ++nextHistoryId.current, question, result };
+    setRecent((items) => [entry, ...items.slice(0, RECENT_LIMIT - 1)]);
+    if (result.response.model) setLastModel(result.response.model);
+  }, []);
+
+  const { state, ask, cancel, reset, restore } = useAsk(client, rememberAnswer);
+  const batch = useBatch(client, rememberAnswer);
   const [view, setView] = useState<View>("chat");
   const [draft, setDraft] = useState("");
-  const [lastModel, setLastModel] = useState<string | null>(null);
+  const [collapsed, setCollapsed] = useState(() => window.matchMedia(NARROW_SIDEBAR).matches);
+  const [reduceMotion, setReduceMotion] = useState(false);
+  const mainPanel = useRef<HTMLElement>(null);
   const [batchTab, setBatchTab] = useState<"paste" | "upload">("paste");
   const [pasteText, setPasteText] = useState("");
   const [staged, setStaged] = useState<StagedFile | null>(null);
@@ -38,8 +53,24 @@ export default function App() {
 
   const pending = state.status === "pending";
   const elapsed = useElapsed(pending ? state.startedAt : null);
-  if (state.status === "done" && state.result.response.model && state.result.response.model !== lastModel) {
-    setLastModel(state.result.response.model);
+  const selectedId = view === "chat" && state.status === "done"
+    ? recent.find((entry) => entry.result === state.result)?.id ?? null
+    : null;
+
+  useEffect(() => {
+    const query = window.matchMedia(NARROW_SIDEBAR);
+    const onBreakpointChange = (event: MediaQueryListEvent) => setCollapsed(event.matches);
+    query.addEventListener("change", onBreakpointChange);
+    return () => query.removeEventListener("change", onBreakpointChange);
+  }, []);
+
+  function openRecent(id: number) {
+    const entry = recent.find((item) => item.id === id);
+    if (!entry || !restore(entry.question, entry.result)) return;
+    setView("chat");
+    if (window.matchMedia("(max-width: 650px)").matches) setCollapsed(true);
+    mainPanel.current?.focus({ preventScroll: true });
+    window.scrollTo({ top: 0 });
   }
 
   // after an error or a stop, put the question back into an empty composer so it can be edited and resent
@@ -118,15 +149,24 @@ export default function App() {
   const leave = { opacity: 0, transition: { duration: 0.15, ease: "easeIn" as const } };
 
   return (
-    <div className={cn("nb-layout", IS_MOCK && "nb-mock")}>
+    <div data-reduce-motion={reduceMotion} className={cn("nb-layout", IS_MOCK && "nb-mock", collapsed && "is-sidebar-collapsed")}>
       <Sidebar
+        collapsed={collapsed}
+        reduceMotion={reduceMotion}
+        onReduceMotion={setReduceMotion}
+        onToggle={() => setCollapsed((value) => !value)}
+        recent={recent}
+        selectedId={selectedId}
+        onRestore={openRecent}
+        onClear={() => setRecent([])}
+        pending={pending}
         view={view}
         onNavigate={(v) => (v === "batch" ? openBatch(batchTab) : setView("chat"))}
         batchBusy={batch.active}
         onNewQuestion={newQuestion}
         lastModel={lastModel}
       />
-      <main className="nb-main">
+      <main className="nb-main" ref={mainPanel} tabIndex={-1}>
         {IS_MOCK && <MockBanner />}
         <TopBar view={screenKey} health={health} onRecheck={recheck} mock={IS_MOCK} />
 
@@ -145,7 +185,7 @@ export default function App() {
           }}
         />
 
-        <MotionConfig reducedMotion="user">
+        <MotionConfig reducedMotion={reduceMotion ? "always" : "user"}>
           <AnimatePresence mode="wait" initial={false}>
             {screenKey === "welcome" && (
               <motion.div key="welcome" className="nb-welcome" initial={{ opacity: 0, y: 8 }} animate={enter} exit={leave}>

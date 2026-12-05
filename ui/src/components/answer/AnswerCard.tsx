@@ -5,16 +5,20 @@
  * - type-specific notice, confidence badge, language tag, response time, copy of the full `answer`
  * - sources list, collapsible "searched pages" (`retrieved`), technical details (timings, model)
  */
-import { useState } from "react";
-import ReactMarkdown from "react-markdown";
+import { useEffect, useId, useState } from "react";
+import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { AlertTriangle, Ban, Check, ChevronDown, Copy, FileText, HelpCircle, Info, SearchX } from "lucide-react";
+import {
+  AlertTriangle, Ban, Check, ChevronDown, Copy, FileStack, FileText,
+  Gauge, HelpCircle, Info, Languages, MessageSquareText, SearchX,
+} from "lucide-react";
 import { BrandGlyph } from "@/components/brand/BrandMark";
 import type { AskResponse } from "@/api/client";
 import { cn } from "@/lib/utils";
+import { ResponseActivity } from "./ResponseActivity";
 
 const TYPE_INFO: Record<string, { label: string; note?: string; icon: typeof Info; tone: string }> = {
-  answer: { label: "Answer", icon: FileText, tone: "answer" },
+  answer: { label: "Answer", icon: MessageSquareText, tone: "answer" },
   no_answer: {
     label: "Not found",
     note: "Not found in the SFS documents.",
@@ -43,157 +47,172 @@ const TYPE_INFO: Record<string, { label: string; note?: string; icon: typeof Inf
 
 const CONF_LABEL: Record<string, string> = { high: "High confidence", medium: "Medium confidence", low: "Low confidence" };
 
-function CopyButton({ text }: { text: string }) {
-  const [state, setState] = useState<"idle" | "ok" | "fail">("idle");
+function CopyButton({ text, source = false }: { text: string; source?: boolean }) {
+  const [feedback, setFeedback] = useState<{ ok: boolean } | null>(null);
+  const [dismissed, setDismissed] = useState(false);
+  const tipId = useId();
+  const label = source ? "Copy source reference" : "Copy answer";
+  const message = feedback ? (feedback.ok ? "Copied" : "Copy failed") : label;
+  const Icon = !feedback ? Copy : feedback.ok ? Check : AlertTriangle;
+  useEffect(() => {
+    if (!feedback) return;
+    const id = window.setTimeout(() => setFeedback(null), 1800);
+    return () => window.clearTimeout(id);
+  }, [feedback]);
+
+  async function copy() {
+    setDismissed(false);
+    try {
+      await navigator.clipboard.writeText(text);
+      setFeedback({ ok: true });
+    } catch {
+      setFeedback({ ok: false });
+    }
+  }
+
   return (
     <button
       type="button"
-      className="nb-icon-btn"
-      onClick={async () => {
-        try {
-          await navigator.clipboard.writeText(text);
-          setState("ok");
-        } catch {
-          setState("fail");
-        }
-        setTimeout(() => setState("idle"), 1800);
-      }}
-      title="Copy the full answer with sources and confidence"
-      aria-label="Copy answer"
+      className={cn("nb-icon-btn nb-copy", source && "nb-copy--source")}
+      aria-label={label}
+      aria-describedby={tipId}
+      data-feedback={feedback ? (feedback.ok ? "ok" : "fail") : undefined}
+      data-dismissed={dismissed}
+      onClick={copy}
+      onPointerEnter={() => setDismissed(false)}
+      onFocus={() => setDismissed(false)}
+      onKeyDown={(e) => { if (e.key === "Escape") setDismissed(true); }}
     >
-      {state === "ok" ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
-      <span>{state === "ok" ? "Copied" : state === "fail" ? "Copy failed" : "Copy answer"}</span>
+      <Icon key={message} aria-hidden="true" />
+      {!source && <span>{message}</span>}
+      <span id={tipId} role="tooltip" className="nb-copy-tip">
+        {feedback ? message : source ? "Copy citation, file and page when available" : "Copy full answer with sources"}
+      </span>
+      <span className="sr-only" role="status">{feedback ? message : ""}</span>
     </button>
+  );
+}
+
+const markdownComponents: Components = {
+  table({ children }) {
+    return (
+      <div className="nb-table-scroll" tabIndex={0} role="region" aria-label="Answer table">
+        <table>{children}</table>
+      </div>
+    );
+  },
+};
+
+const VISIBLE_SOURCES = 3;
+
+function SourceCards({ sources }: { sources: AskResponse["sources"] }) {
+  return (
+    <ul className="nb-source-cards">
+      {sources.map((source, index) => (
+        <li key={`${source.citation}-${index}`}>
+          <div className="nb-source-heading">
+            <strong className="nb-source-title">{source.citation}</strong>
+            <CopyButton source text={`${source.citation}\n${source.file}${source.page !== null ? ` · page ${source.page}` : ""}`} />
+          </div>
+          <div className="nb-source-locator">
+            <FileText aria-hidden="true" />
+            <span className="nb-source-file">{source.file}</span>
+            {source.page !== null && <span className="nb-source-page">Page {source.page}</span>}
+          </div>
+        </li>
+      ))}
+    </ul>
   );
 }
 
 interface AnswerCardProps {
   response: AskResponse;
+  /** The question as submitted, when displayed as a standalone answer. */
+  question?: string;
   /** Browser-measured round trip, if known. */
   clientMs?: number;
   warnings?: string[];
   compact?: boolean;
 }
 
-export function AnswerCard({ response: r, clientMs, warnings = [], compact }: AnswerCardProps) {
+export function AnswerCard({ response: r, question, clientMs, warnings = [], compact }: AnswerCardProps) {
+  const questionText = question ?? r.question;
   const info = TYPE_INFO[r.type] ?? { label: r.type, icon: Info, tone: "neutral" };
   const Icon = info.icon;
-  const total = Number.isFinite(r.timings_s.total) ? r.timings_s.total : null;
-  const stages = Object.entries(r.timings_s).filter(([k, v]) => k !== "total" && typeof v === "number");
+  const moreSources = r.sources.length - VISIBLE_SOURCES;
 
   return (
     <article className={cn("nb-answer-card", compact && "is-compact")} data-testid="result" data-type={r.type}>
       {!compact && (
         <header className="nb-answer-head">
-          <span className="nb-assistant-icon" aria-hidden="true">
-            <BrandGlyph />
-          </span>
-          <strong>SFS Assistant</strong>
-          <span className={cn("nb-badge", `nb-badge--${info.tone}`)}>
-            <Icon aria-hidden="true" /> {info.label}
-          </span>
-          <span className={cn("nb-badge", `nb-conf--${r.confidence}`)} title="Computed by the backend's rules">
-            {CONF_LABEL[r.confidence] ?? r.confidence}
-          </span>
-          <span className="nb-badge nb-badge--lang" title="Answer language">
-            {r.language}
-          </span>
-          {total !== null && <span className="nb-answer-time">{total.toFixed(1)} s</span>}
-          <span className="nb-answer-head-spacer" />
-          <CopyButton text={r.answer} />
+          <div className="nb-answer-byline">
+            <span className="nb-assistant-icon" aria-hidden="true"><BrandGlyph /></span>
+            <strong>SFS Assistant</strong>
+            <CopyButton key={r.answer} text={r.answer} />
+          </div>
+          <h1 className={cn("nb-answer-question", questionText.length > 96 && "is-long")}>{questionText}</h1>
         </header>
       )}
 
-      {info.note && (
-        <p className={cn("nb-type-note", `nb-type-note--${info.tone}`)}>
-          <Icon aria-hidden="true" /> {info.note}
-        </p>
-      )}
-
-      <div className="nb-md">
-        <ReactMarkdown remarkPlugins={[remarkGfm]}>{r.body}</ReactMarkdown>
-      </div>
-
-      {r.unsupported_numbers.length > 0 && (
-        <p className="nb-warn" data-testid="unsupported">
-          <AlertTriangle aria-hidden="true" />
-          <span>
-            Numbers not found in the cited sources: <strong>{r.unsupported_numbers.join(", ")}</strong>. Check them in
-            the documents.
-          </span>
-        </p>
-      )}
-
       <section className="nb-sources" aria-label="Sources">
-        <h3>
-          Sources <span>{r.sources.length}</span>
-        </h3>
+        <h2 className="nb-answer-label">
+          <FileStack aria-hidden="true" /> Sources <span className="nb-source-count">{r.sources.length}</span>
+        </h2>
         {r.sources.length === 0 ? (
           <p className="nb-muted">No sources cited for this answer.</p>
         ) : (
-          <ul>
-            {r.sources.map((s, i) => (
-              <li key={`${s.citation}-${i}`}>
-                <FileText aria-hidden="true" />
-                <div>
-                  <div className="nb-source-title">{s.citation}</div>
-                  <div className="nb-source-file" title={s.file}>
-                    {s.file}
-                    {s.page !== null ? ` · page ${s.page}` : ""}
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ul>
+          <SourceCards sources={r.sources.slice(0, VISIBLE_SOURCES)} />
+        )}
+        {moreSources > 0 && (
+          <details className="nb-more-sources">
+            <summary><ChevronDown aria-hidden="true" /> {moreSources} more {moreSources === 1 ? "source" : "sources"}</summary>
+            <SourceCards sources={r.sources.slice(VISIBLE_SOURCES)} />
+          </details>
         )}
       </section>
 
-      {r.retrieved.length > 0 && (
-        <details className="nb-details">
-          <summary>
-            <ChevronDown aria-hidden="true" /> Searched pages ({r.retrieved.length})
-          </summary>
-          <ol>
-            {r.retrieved.map((c, i) => (
-              <li key={`${c}-${i}`}>{c}</li>
-            ))}
-          </ol>
-        </details>
-      )}
-
-      <details className="nb-details nb-details--tech">
-        <summary>
-          <ChevronDown aria-hidden="true" /> Technical details
-        </summary>
-        <dl>
-          <dt>Server time</dt>
-          <dd>
-            {total !== null ? `${total.toFixed(2)} s` : "not reported"}
-            {stages.length > 0 && ` (${stages.map(([k, v]) => `${k} ${(v as number).toFixed(2)} s`).join(", ")})`}
-          </dd>
-          {clientMs !== undefined && (
-            <>
-              <dt>Browser round trip</dt>
-              <dd>{(clientMs / 1000).toFixed(2)} s</dd>
-            </>
-          )}
-          <dt>Model</dt>
-          <dd>{r.model || "not reported"}</dd>
-          <dt>Prompt version</dt>
-          <dd>{r.prompt_version || "not reported"}</dd>
-          {warnings.length > 0 && (
-            <>
-              <dt>Contract warnings</dt>
-              <dd>{warnings.join("; ")}</dd>
-            </>
-          )}
-        </dl>
-      </details>
-      {compact && (
-        <div className="nb-answer-compact-actions">
-          <CopyButton text={r.answer} />
+      <section className="nb-answer-reading" aria-label={info.label}>
+        <div className="nb-answer-section-head">
+          <h2 className="nb-answer-label"><Icon aria-hidden="true" /> {info.label}</h2>
+          <span className={cn("nb-badge", `nb-conf--${r.confidence}`)} title="Confidence reported by the backend">
+            <Gauge aria-hidden="true" /> {CONF_LABEL[r.confidence] ?? r.confidence}
+          </span>
         </div>
-      )}
+        {info.note && (
+          <p className={cn("nb-type-note", `nb-type-note--${info.tone}`)}>{info.note}</p>
+        )}
+        <div className="nb-md" lang={r.language.toLowerCase()}>
+          <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>{r.body}</ReactMarkdown>
+        </div>
+        {r.unsupported_numbers.length > 0 && (
+          <aside className="nb-warn" data-testid="unsupported" aria-label="Numerical warning">
+            <AlertTriangle aria-hidden="true" />
+            <div>
+              <strong>Check these numbers against the source documents</strong>
+              <p>Numbers not found in the cited sources: {r.unsupported_numbers.join(", ")}</p>
+            </div>
+          </aside>
+        )}
+      </section>
+
+      <footer className="nb-answer-footer">
+        <div className="nb-answer-meta">
+          <span><Languages aria-hidden="true" /> Language <strong>{r.language}</strong></span>
+          {compact && <CopyButton key={r.answer} text={r.answer} />}
+        </div>
+
+        {r.retrieved.length > 0 && (
+          <details className="nb-details">
+            <summary>
+              <FileStack aria-hidden="true" /> Searched pages ({r.retrieved.length}) <ChevronDown aria-hidden="true" />
+            </summary>
+            <ul className="nb-searched-pages">
+              {r.retrieved.map((citation, i) => <li key={`${citation}-${i}`}>{citation}</li>)}
+            </ul>
+          </details>
+        )}
+        <ResponseActivity response={r} clientMs={clientMs} warnings={warnings} />
+      </footer>
     </article>
   );
 }

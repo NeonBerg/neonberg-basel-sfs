@@ -77,7 +77,7 @@ function ResultDetail({ item }: { item: BatchItem }) {
   if (!item.record) return null;
   try {
     const { response, warnings } = parseAskResponse(item.record);
-    return <AnswerCard response={response} warnings={warnings} compact />;
+    return <AnswerCard response={response} clientMs={item.record.response_time_s * 1000} warnings={warnings} compact />;
   } catch (e) {
     return <p className="nb-batch-error">Unreadable response: {e instanceof Error ? e.message : String(e)}</p>;
   }

@@ -52,6 +52,8 @@ export function useHealth(client: ApiClient | null, intervalMs = 30_000) {
   return { health, recheck };
 }
 
+export type OnAnswer = (question: string, result: AskResult) => void;
+
 export type AskState =
   | { status: "idle" }
   | { status: "pending"; question: string; startedAt: number }
@@ -62,7 +64,7 @@ export type AskState =
  * POST /api/ask with cancel and reset. A response that arrives after cancel() or reset() is ignored, so a
  * "New question" during a slow answer cannot bring the old answer back.
  */
-export function useAsk(client: ApiClient | null) {
+export function useAsk(client: ApiClient | null, onAnswer: OnAnswer) {
   const [state, setState] = useState<AskState>({ status: "idle" });
   const abortRef = useRef<AbortController | null>(null);
   const seq = useRef(0);
@@ -77,14 +79,17 @@ export function useAsk(client: ApiClient | null) {
       setState({ status: "pending", question: q, startedAt: performance.now() });
       try {
         const result = await client.ask(q, { signal: ctrl.signal });
-        if (id === seq.current) setState({ status: "done", question: q, result });
+        if (id !== seq.current) return;
+        if (ctrl.signal.aborted) throw new ApiError("aborted", "Request stopped");
+        setState({ status: "done", question: q, result });
+        onAnswer(q, result);
       } catch (e) {
         if (id === seq.current) setState({ status: "error", question: q, error: asApiError(e) });
       } finally {
         if (id === seq.current) abortRef.current = null;
       }
     },
-    [client],
+    [client, onAnswer],
   );
 
   /** Stop waiting; the screen shows the request as cancelled. */
@@ -100,7 +105,13 @@ export function useAsk(client: ApiClient | null) {
 
   useEffect(() => () => abortRef.current?.abort(), []);
 
-  return { state, ask, cancel, reset };
+  const restore = useCallback((question: string, result: AskResult) => {
+    if (abortRef.current) return false;
+    setState({ status: "done", question, result });
+    return true;
+  }, []);
+
+  return { state, ask, cancel, reset, restore };
 }
 
 /** Seconds since `startedAt` (performance.now() based), updated every 100 ms while active. */
