@@ -74,7 +74,7 @@ def main():
     if len(sys.argv) > 1 and not sys.argv[1].startswith("--"):
         print(json.dumps(rewrite(" ".join(sys.argv[1:])), ensure_ascii=False, indent=1))
         return
-    for model in (llm.MODEL_FAST, llm.MODEL):
+    for model in (llm.MODEL_FAST, llm.MODEL_PLAIN):
         lat = []
         for qid, q, _ in load_questions():
             t = time.time()

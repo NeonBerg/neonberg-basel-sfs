@@ -30,7 +30,10 @@ def _env(*names, default=None):
 
 BASE_URL = _env("LLM_BASE_URL", "APERTUS_BASE_URL", default="https://gateway.keera.ch/api/v1")
 API_KEY = _env("LLM_API_KEY", "APERTUS_API_KEY")
-MODEL = _env("LLM_NAME", "APERTUS_MODEL", default="apertus-v1-5-70b")
+# answer model; default: the reasoning model (better answer type and language on the test sets, ~2-3x slower;
+# docs/PROJECT_SUMMARY.md §9.4). Set APERTUS_MODEL=apertus-v1-5-70b for the frozen freeze-v5 behaviour.
+MODEL = _env("LLM_NAME", "APERTUS_MODEL", default="apertus-v1-5-70b-thinking")
+MODEL_PLAIN = MODEL.replace("-thinking", "")  # same model without reasoning: query rewrites, answer fallback
 MODEL_FAST = _env("APERTUS_MODEL_FAST", default="apertus-v1-5-8b")
 SEED = 42
 CACHE_FILE = config.ARTIFACTS / "llm_cache.jsonl"

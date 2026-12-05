@@ -96,10 +96,10 @@ def main():
     R = Retriever()
     print(f"retriever ready in {time.time() - t0:.1f}s on {R.device}, {len(R.recs)} records")
     questions = [(qid, q, g) for qid, q, g in load_questions() if g["gold"]]
-    rw = {m: {qid: rewrite(q, model=m) for qid, q, _ in questions} for m in (llm.MODEL_FAST, llm.MODEL)}
-    configs = [("hybrid", None, False), ("+rw-8b", rw[llm.MODEL_FAST], False), ("+rw-70b", rw[llm.MODEL], False),
+    rw = {m: {qid: rewrite(q, model=m) for qid, q, _ in questions} for m in (llm.MODEL_FAST, llm.MODEL_PLAIN)}
+    configs = [("hybrid", None, False), ("+rw-8b", rw[llm.MODEL_FAST], False), ("+rw-70b", rw[llm.MODEL_PLAIN], False),
                ("+rerank", None, True), ("+rw-8b+rerank", rw[llm.MODEL_FAST], True),
-               ("+rw-70b+rerank", rw[llm.MODEL], True)]
+               ("+rw-70b+rerank", rw[llm.MODEL_PLAIN], True)]
     results, summary = {}, {}
     for name, rws, rr in configs:
         rows, lat = run_config(R, questions, rws, rr)

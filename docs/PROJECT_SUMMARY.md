@@ -77,14 +77,15 @@ scanned pages and is ranked lower.
                                                                      · exact lookup: material no. / product code
                                                                      · RRF fusion → reranker Qwen3-Reranker-0.6B
              5. group hits by page, show whole page / whole table ◀─ top 60 candidates
-             6. Apertus 70B (temperature 0, seed 42): answer from numbered sources, [n] citations, TYPE tag
+             6. Apertus 70B thinking (temperature 0, seed 42): short reasoning, then the answer from numbered sources,
+                [n] citations, TYPE tag (fallback: plain 70B if the reasoning runs away)
              7. code: [n] → SFS citation ("Product Sheet BS-6,1 | EN | V3.01, p. 2"),
                 every number checked against the cited pages, confidence label by rule
  answer ◀─  answer + sources + "KI Konfidenz: Hoch / Mittel / Niedrig" + response time
 ```
 
 **Sovereign deployment**
-- LLM: **Apertus v1.5** (8B for query rewriting, 70B for answers) via the CSCS / Keera gateway (Swiss).
+- LLM: **Apertus v1.5** (8B for query rewriting, 70B thinking for answers) via the CSCS / Keera gateway (Swiss).
 - Retrieval models: open weights (Qwen3 embedding + reranker), served on our own GPU.
 - **No vector database, no cloud service:** 10k × 4096 vectors are a 164 MB NumPy matrix searched in ~30 ms.
   For SFS integration the same vectors go into pgvector / Databricks Vector Search unchanged.
@@ -225,8 +226,8 @@ Official 5: answer type 5/5 in all three runs; with the format FS-029 is answere
    reasoning in the answer is answered again by the normal 70B with the frozen prompt (deterministic fallback;
    costs one extra call, ~3–5 s).
 
-**Recommendation:** use the thinking model with the output format + fallback for the final set
-(`APERTUS_MODEL=apertus-v1-5-70b-thinking`). Expect about +11 percentage points on answer type (119 → 135 of 143) and correct answer
+**Decision (5 Dec, ~10:00): the thinking model with the output format + fallback is now the default answer model**
+(`APERTUS_MODEL=apertus-v1-5-70b-thinking`; `apertus-v1-5-70b` restores the frozen `freeze-v5` behaviour). Expect about +11 percentage points on answer type (119 → 135 of 143) and correct answer
 language, at ~2–3× the response time (p95 ~16 s).
 
 ---

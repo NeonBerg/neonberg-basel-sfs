@@ -417,6 +417,7 @@ Full tables and discussion: [`PROJECT_SUMMARY.md`](PROJECT_SUMMARY.md) §9.3–9
   type, 3 wrong-language answers, p50 8.7 s / p95 16.2 s (8 parallel). Facts unchanged (0.57).
 - Fallback: a reply > 8,000 characters (runaway reasoning hitting the 4,000-token limit), without an answer, or
   with reasoning in the answer is answered again by the non-thinking 70B with the frozen prompt (4 of 147 replies).
-- Switch: `LLM_NAME=apertus-v1-5-70b-thinking` (or `APERTUS_MODEL` in `.env`). Eval: `eval_answers --set
+- **Default since 5 Dec, ~10:00:** `apertus-v1-5-70b-thinking` (`APERTUS_MODEL` in `.env`; `llm.MODEL_PLAIN` = the
+  same model without reasoning, used for 70B query rewrites and the fallback). Frozen behaviour: `APERTUS_MODEL=apertus-v1-5-70b`. Eval: `eval_answers --set
   dev|test|aug-test --workers N` (`--workers 1` to measure response time).
 

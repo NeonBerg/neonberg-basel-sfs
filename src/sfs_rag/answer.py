@@ -347,7 +347,7 @@ class Assistant:
                 # the answer: answer without reasoning (frozen prompt)
                 t = time.time()
                 msgs[0]["content"] = SYSTEM.format(language=LANGS[lang])
-                reply = llm.chat(msgs, model=llm.MODEL.replace("-thinking", ""), max_tokens=600)
+                reply = llm.chat(msgs, model=llm.MODEL_PLAIN, max_tokens=600)
                 timings["fallback"] = round(time.time() - t, 3)
         tags = _TYPE_RE.findall(reply)
         kind = tags[-1].lower() if tags else "answer"
