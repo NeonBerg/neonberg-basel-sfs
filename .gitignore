@@ -25,3 +25,85 @@ build/
 .DS_Store
 .idea/
 .vscode/
+
+# --- SFS data protection -------------------------------------------------
+# The SFS dataset is Hack Apertus use only and must never be committed:
+# no documents, extracted text, images, embeddings, indexes or private reports.
+# If a file below is genuinely needed in the repo, add an explicit `!` rule.
+
+# Dataset copies, extraction outputs, caches and private analysis
+SFS_HackApertus*/
+data/
+datasets/
+raw/
+extracted/
+processed/
+outputs/
+output/
+private/
+neonberg-private/
+cache/
+.cache/
+logs/
+*.log
+
+# Embeddings, vector stores and indexes
+embeddings/
+index/
+indexes/
+vectorstore/
+vector_store/
+chroma*/
+qdrant*/
+lancedb/
+*.faiss
+*.index
+*.npy
+*.npz
+*.parquet
+*.lance
+*.sqlite
+*.sqlite3
+*.db
+*.pkl
+*.pickle
+*.h5
+*.hdf5
+
+# Archives
+*.zip
+*.7z
+*.tar
+*.tar.gz
+
+# Raw source-document formats (the official report PDF at the root is allowed)
+*.pdf
+!/*_Report.pdf
+!/*_Pitch*.pdf
+*.docx
+*.doc
+*.pptx
+*.ppt
+*.xls
+*.xlsx
+*.xlsm
+*.csv
+*.srt
+*.jsonl
+!practice_set/*.xlsx
+!practice_set/*.jsonl
+
+# Images (diagrams for the report may live in docs/)
+*.jpg
+*.jpeg
+*.png
+*.tif
+*.tiff
+*.webp
+!docs/**/*.png
+!docs/**/*.jpg
+!docs/**/*.svg
+
+# Organizer-approved publication of extracted JSON/JSONL/Markdown outputs (written approval, 4 Dec 2026).
+# Only the export directory is re-included; raw sources, images, caches, logs and review files stay ignored.
+!verified-corpus/*.jsonl

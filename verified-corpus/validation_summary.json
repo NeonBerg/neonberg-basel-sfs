@@ -1,0 +1,382 @@
+{
+  "schema_version": "1.1",
+  "record_counts": {
+    "manifest": 652,
+    "pages": 8331,
+    "chunks": 32937,
+    "tables": 5521,
+    "images": 2793,
+    "issues": 10583,
+    "variants": 374,
+    "validations": 1,
+    "products": 1357
+  },
+  "markdown_files": 652,
+  "markdown_bytes": 34932024,
+  "files": [
+    {
+      "file": "manifest.jsonl",
+      "records": 652,
+      "bytes": 875453,
+      "sha256": "bab21b8cdb03361406e589394eb8257152d152d83ddf1fcd5357cbf35b307ca8"
+    },
+    {
+      "file": "pages.jsonl",
+      "records": 8331,
+      "bytes": 5804753,
+      "sha256": "2796c98dd15a35984e6aac18155e3d208769b0cc42125c5599a783c85c56c826"
+    },
+    {
+      "file": "chunks.part-001.jsonl",
+      "records": 11313,
+      "bytes": 44996312,
+      "sha256": "76be0aee855f496fb1cf9a9a789a3e099c84b318a46f7386d6b87e2322ea46fa"
+    },
+    {
+      "file": "chunks.part-002.jsonl",
+      "records": 9491,
+      "bytes": 44998988,
+      "sha256": "d5b2121b27cdd0216a1a8e434237decc00eb93cb029c46f3ed5f129aa5957a4b"
+    },
+    {
+      "file": "chunks.part-003.jsonl",
+      "records": 8528,
+      "bytes": 44999285,
+      "sha256": "1fc90ea3aa8ae092a0789b9df02e6b8ffde32ccdf2302929914d88147dc4836f"
+    },
+    {
+      "file": "chunks.part-004.jsonl",
+      "records": 3605,
+      "bytes": 15816610,
+      "sha256": "e080eb036f653dff86f098df4610a20abc1fd8709c9d64a9a58db709b40d1b79"
+    },
+    {
+      "file": "tables.part-001.jsonl",
+      "records": 2727,
+      "bytes": 44983417,
+      "sha256": "3e0d2dac3d4b83f28f770afb268d8565e362d3b28a244bcd7f699af48d0fdfb1"
+    },
+    {
+      "file": "tables.part-002.jsonl",
+      "records": 1833,
+      "bytes": 41699321,
+      "sha256": "3d33be5512110007c0fd64d7e50b4bf0ea1ca46e72dcf05e18a12ca504bac77a"
+    },
+    {
+      "file": "tables.part-003.jsonl",
+      "records": 961,
+      "bytes": 21510957,
+      "sha256": "b4397e588618bd1275c87cd3910b678e26bdc085046728c9bb4397061c684ae7"
+    },
+    {
+      "file": "images.jsonl",
+      "records": 2793,
+      "bytes": 1603842,
+      "sha256": "9ef813433ddf433d1498de087842d15c018dd9c1f1dbf4ef75bba5ac7d9f33d0"
+    },
+    {
+      "file": "issues.jsonl",
+      "records": 10583,
+      "bytes": 3489065,
+      "sha256": "bed52b6c7ae8312644a00dd948e3c937abafad553e8efce9027f1b5655b42343"
+    },
+    {
+      "file": "variants.jsonl",
+      "records": 374,
+      "bytes": 384548,
+      "sha256": "bd5fbf60eb30dd90c38feb4cfd10204344f0742b7786200c6ecae2155a353835"
+    },
+    {
+      "file": "validations.jsonl",
+      "records": 1,
+      "bytes": 338,
+      "sha256": "e665fa231bfad9f1e0ba12c01f0108f38b6287c83153da80ecf2e6a2b039c7cc"
+    },
+    {
+      "file": "products.jsonl",
+      "records": 1357,
+      "bytes": 886909,
+      "sha256": "39679c188d2abaa90ccac39bec9d19b142299df631f299b61321d25ef68f2d8c"
+    }
+  ],
+  "status_counts": {
+    "chunks_unverified": 11172,
+    "chunks_verified": 21765,
+    "pages_blank": 6,
+    "pages_failed": 103,
+    "pages_ok": 7305,
+    "pages_partial": 917,
+    "tables_unverified": 1632,
+    "tables_verified": 3889
+  },
+  "issue_counts": {
+    "MERGED_CELL_EXPANDED": 4783,
+    "TABLE_CELL_READING_ORDER_CORRECTED": 1601,
+    "TABLE_HEADER_NOT_DETECTED": 1284,
+    "TABLE_CELL_MISMATCH": 958,
+    "OCR_TEXT_ADDED": 836,
+    "PAGE_TEXT_SPARSE": 791,
+    "PAGE_NO_TEXT_LAYER": 215,
+    "IMAGE_BACKED_TEXT_LAYER": 81,
+    "PAGE_TEXT_GARBLED": 14,
+    "GRAPHICS_LOW_TEXT": 11,
+    "DOC_TITLE_FALLBACK": 5,
+    "COVERAGE_LOW": 4
+  },
+  "docs_by_category": {
+    "D01": 3,
+    "D02": 101,
+    "D03": 3,
+    "D04": 2,
+    "D05": 25,
+    "D07": 222,
+    "D08": 4,
+    "D09": 1,
+    "D10": 4,
+    "D11": 1,
+    "D12": 57,
+    "D13": 1,
+    "D14": 227,
+    "D15": 1
+  },
+  "docs_by_doc_type": {
+    "calculation_guide": 2,
+    "catalogue": 3,
+    "certificate": 25,
+    "dop": 101,
+    "environmental": 3,
+    "eta": 2,
+    "excel": 10,
+    "fr_info": 201,
+    "manual": 8,
+    "other": 1,
+    "presentation": 6,
+    "product_sheet": 57,
+    "transcript": 6,
+    "warranty": 227
+  },
+  "shard_verification": {
+    "pdf_core": {
+      "ok": true,
+      "error_counts": {},
+      "warning_counts": {
+        "TEXT_COVERAGE_BELOW_0.995": 4
+      },
+      "stats": {
+        "documents": 620,
+        "pages": 8258,
+        "chunks": 32326,
+        "tables": 5495,
+        "images_useful": 2716,
+        "issues": 10583,
+        "page_status": {
+          "ok": 7232,
+          "partial": 917,
+          "failed": 103,
+          "blank": 6
+        },
+        "chunk_status": {
+          "verified": 21409,
+          "unverified": 10917
+        },
+        "chunk_content_type": {
+          "text": 14096,
+          "table": 18230
+        },
+        "table_status": {
+          "unverified": 1631,
+          "verified": 3864
+        },
+        "issue_codes": {
+          "TABLE_HEADER_NOT_DETECTED": 1284,
+          "MERGED_CELL_EXPANDED": 4783,
+          "PAGE_TEXT_SPARSE": 791,
+          "OCR_TEXT_ADDED": 836,
+          "IMAGE_BACKED_TEXT_LAYER": 81,
+          "TABLE_CELL_MISMATCH": 958,
+          "TABLE_CELL_READING_ORDER_CORRECTED": 1601,
+          "PAGE_TEXT_GARBLED": 14,
+          "PAGE_NO_TEXT_LAYER": 215,
+          "COVERAGE_LOW": 4,
+          "DOC_TITLE_FALLBACK": 5,
+          "GRAPHICS_LOW_TEXT": 11
+        },
+        "chunk_tokens": {
+          "n": 32326,
+          "min": 1,
+          "median": 333,
+          "max": 768,
+          "mean": 350.4675
+        },
+        "text_coverage": {
+          "n": 8023,
+          "min": 0.9573,
+          "median": 1.0,
+          "max": 1.0,
+          "mean": 1.0
+        },
+        "chunks_with_products": 101,
+        "chunks_with_product_candidates": 8738,
+        "docs_with_date": 137,
+        "docs_with_version": 85,
+        "docs_title_source": {
+          "first_page_largest_text": 612,
+          "file_name": 5,
+          "pdf_metadata_title": 3
+        },
+        "docs_version_source": {
+          "none": 535,
+          "page": 83,
+          "file_name": 2
+        },
+        "docs_doc_type_rule": {
+          "category_default": 620
+        },
+        "table_roles": {
+          "unknown": 5248,
+          "reference": 191,
+          "defining": 56
+        },
+        "tables_with_header_detected": 4211,
+        "tables_with_units_in_header": 1593,
+        "doc_types": {
+          "manual": 8,
+          "fr_info": 191,
+          "warranty": 227,
+          "product_sheet": 57,
+          "dop": 101,
+          "environmental": 3,
+          "catalogue": 3,
+          "certificate": 25,
+          "eta": 2,
+          "calculation_guide": 2,
+          "other": 1
+        },
+        "chunk_languages": {
+          "EN": 14166,
+          "UNKNOWN": 1234,
+          "DE": 2630,
+          "FR": 5065,
+          "IT": 1506,
+          "CS": 540,
+          "DA": 618,
+          "ET": 420,
+          "ES": 571,
+          "FI": 467,
+          "HU": 557,
+          "NL": 686,
+          "NO": 503,
+          "PL": 481,
+          "PT": 440,
+          "SV": 487,
+          "LT": 420,
+          "LV": 422,
+          "SL": 414,
+          "HR": 424,
+          "SO": 4,
+          "VI": 1,
+          "EL": 36,
+          "TR": 28,
+          "SK": 11,
+          "RO": 12,
+          "RU": 81,
+          "UK": 10,
+          "BG": 10,
+          "ZH": 8,
+          "KO": 23,
+          "TH": 10,
+          "JA": 9,
+          "HI": 10,
+          "AR": 15,
+          "FA": 7
+        },
+        "pages_with_printed_candidate": 995,
+        "pages_with_pdf_label": 1182,
+        "table_cells_compared": 149496,
+        "table_cells_agree": 141552
+      }
+    },
+    "office": {
+      "ok": true,
+      "error_counts": {},
+      "warning_counts": {},
+      "stats": {
+        "documents": 32,
+        "pages": 73,
+        "chunks": 233,
+        "tables": 26,
+        "images_useful": 0,
+        "issues": 0,
+        "page_status": {
+          "ok": 73
+        },
+        "chunk_status": {
+          "verified": 232,
+          "unverified": 1
+        },
+        "chunk_content_type": {
+          "text": 186,
+          "table": 47
+        },
+        "table_status": {
+          "verified": 25,
+          "unverified": 1
+        },
+        "issue_codes": {},
+        "chunk_tokens": {
+          "n": 233,
+          "min": 1,
+          "median": 734,
+          "max": 764,
+          "mean": 529.4163
+        },
+        "text_coverage": {
+          "n": 0
+        },
+        "chunks_with_products": 14,
+        "chunks_with_product_candidates": 51,
+        "docs_with_date": 0,
+        "docs_with_version": 2,
+        "docs_title_source": {
+          "document_title": 16,
+          "file_name": 16
+        },
+        "docs_version_source": {
+          "none": 30,
+          "page": 2
+        },
+        "docs_doc_type_rule": {
+          "category_default": 10,
+          "format_default": 22
+        },
+        "table_roles": {
+          "unknown": 24,
+          "reference": 2
+        },
+        "tables_with_header_detected": 25,
+        "tables_with_units_in_header": 2,
+        "doc_types": {
+          "fr_info": 10,
+          "transcript": 6,
+          "excel": 10,
+          "presentation": 6
+        },
+        "chunk_languages": {
+          "EN": 212,
+          "UNKNOWN": 10,
+          "DE": 11
+        },
+        "pages_with_printed_candidate": 0,
+        "pages_with_pdf_label": 0,
+        "table_cells_compared": 0,
+        "table_cells_agree": 0
+      }
+    }
+  },
+  "sanitization": {
+    "pdf_metadata_fields_dropped": 1240
+  },
+  "publication_scan": {
+    "private_marker": 0
+  }
+}

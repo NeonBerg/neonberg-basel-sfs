@@ -1,0 +1,29 @@
+{
+ "method": "top-5 PDF hits; cited page supported when >= 60% of the hit's distinct word/number tokens occur in our independent page text",
+ "E1_baseline": {
+  "pdf_hits": 83,
+  "supported": 83,
+  "office_hits": 2
+ },
+ "E2": {
+  "pdf_hits": 84,
+  "supported": 84,
+  "office_hits": 1
+ },
+ "E3": {
+  "pdf_hits": 84,
+  "supported": 84,
+  "office_hits": 1
+ },
+ "E2_without_validated_facts": {
+  "pdf_hits": 84,
+  "supported": 84,
+  "office_hits": 1
+ },
+ "gold_sources": {
+  "gold_refs": 21,
+  "resolve_in_our_corpus": 21,
+  "gold_page_has_our_text": 21,
+  "ambiguous_gold_file_names": 1
+ }
+}
