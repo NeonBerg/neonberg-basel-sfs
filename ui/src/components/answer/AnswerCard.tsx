@@ -154,23 +154,6 @@ export function AnswerCard({ response: r, question, clientMs, warnings = [], com
         </header>
       )}
 
-      <section className="nb-sources" aria-label="Sources">
-        <h2 className="nb-answer-label">
-          <FileStack aria-hidden="true" /> Sources <span className="nb-source-count">{r.sources.length}</span>
-        </h2>
-        {r.sources.length === 0 ? (
-          <p className="nb-muted">No sources cited for this answer.</p>
-        ) : (
-          <SourceCards sources={r.sources.slice(0, VISIBLE_SOURCES)} />
-        )}
-        {moreSources > 0 && (
-          <details className="nb-more-sources">
-            <summary><ChevronDown aria-hidden="true" /> {moreSources} more {moreSources === 1 ? "source" : "sources"}</summary>
-            <SourceCards sources={r.sources.slice(VISIBLE_SOURCES)} />
-          </details>
-        )}
-      </section>
-
       <section className="nb-answer-reading" aria-label={info.label}>
         <div className="nb-answer-section-head">
           <h2 className="nb-answer-label"><Icon aria-hidden="true" /> {info.label}</h2>
@@ -192,6 +175,23 @@ export function AnswerCard({ response: r, question, clientMs, warnings = [], com
               <p>Numbers not found in the cited sources: {r.unsupported_numbers.join(", ")}</p>
             </div>
           </aside>
+        )}
+      </section>
+
+      <section className="nb-sources" aria-label="Sources">
+        <h2 className="nb-answer-label">
+          <FileStack aria-hidden="true" /> Sources <span className="nb-source-count">{r.sources.length}</span>
+        </h2>
+        {r.sources.length === 0 ? (
+          <p className="nb-muted">No sources cited for this answer.</p>
+        ) : (
+          <SourceCards sources={r.sources.slice(0, VISIBLE_SOURCES)} />
+        )}
+        {moreSources > 0 && (
+          <details className="nb-more-sources">
+            <summary><ChevronDown aria-hidden="true" /> {moreSources} more {moreSources === 1 ? "source" : "sources"}</summary>
+            <SourceCards sources={r.sources.slice(VISIBLE_SOURCES)} />
+          </details>
         )}
       </section>
 
