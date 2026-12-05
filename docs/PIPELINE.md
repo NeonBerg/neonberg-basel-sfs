@@ -10,7 +10,9 @@ Status as of **4 Dec 2026, ~22:00 CET** (Hack Apertus Basel; submission Sat 5 De
 | Index records (`build_records`) | Done: 10,012 records, all 13 gold pages present |
 | Gold labels for the 20 development questions | Done: `eval/dev_gold.json` |
 | GPU embedding (`embed`, Qwen3-Embedding-8B) | Done on Cineca (10,012 × 4096, 6.5 min on one A100) |
-| Hybrid retrieval (dense + BM25 + exact lookup) + Apertus query rewrite (8B) + optional reranker | Done; see §8 for numbers |
+| Hybrid retrieval (dense + BM25 + exact lookup) + Apertus query rewrite (8B) + reranker (on by default since 5 Dec) | Done; see §8, §9 |
+| PDF tables rebuilt with Docling (+ pdfplumber fallback), whole-page context, material lists | Done 5 Dec; see §9 |
+| Cross-language retrieval eval on Sid's generated set (`eval_multilingual`) | Done 5 Dec; see §9 |
 | Retrieval evaluation (`eval_retrieval`, `diag_retrieval`) | Done |
 | Apertus answer step (`answer`), retrieval server (`server`), batch runner (`batch`), end-to-end eval (`eval_answers`) | Done, first version; see §8 |
 | Demo UI, technical report, prompt fixes from §8.4 | Next |
@@ -91,12 +93,15 @@ On Cineca, compute nodes typically have no internet access, so gateway calls (an
 src/sfs_rag/
   config.py          paths/models from .env (relative paths resolve against the repo root)
   textutil.py        product-code normalisation, product tagging, language detection, citation titles
-  build_records.py   Sid's chunks + filtered Kushal OCR -> artifacts/records.jsonl
+  build_records.py   Sid's chunks + filtered Kushal OCR + rebuilt tables + material lists -> artifacts/records.jsonl
+                     (+ pages.jsonl: full page text, table_text.jsonl: full table text, for the answer context)
+  tables.py          PDF tables via Docling (own venv, requirements-docling.txt) -> artifacts/tables.jsonl
   embed.py           Qwen3-Embedding on GPU -> artifacts/embeddings.npy (incremental)
   retrieve.py        hybrid retrieval: dense + BM25 + exact lookup, RRF fusion
   eval_retrieval.py  hit@1/3/5/10 + MRR per method on the 20 dev questions
+  eval_multilingual.py  hit@k per question language on Sid's generated set (382) + official translations
 eval/dev_gold.json   gold document + physical page per development question
-jobs/embed_cineca.sbatch, jobs/embed_alex.sbatch
+jobs/embed_cineca.sbatch, jobs/embed_alex.sbatch, jobs/tables_cineca.sbatch, jobs/eval_multilingual_cineca.sbatch
 scripts/setup_env.sh, scripts/fetch_corpus.sh, scripts/download_dataset.sh
 requirements-pipeline.txt
 ```
@@ -337,3 +342,60 @@ Settings: `LLM_NAME` / `LLM_BASE_URL` / `LLM_API_KEY` (README names) or `APERTUS
   - FS-032 cites unrelated pages with "high" confidence on a "not documented" reply.
   - Material numbers are sometimes left out (FS-X05 1756723) even when on a retrieved page.
 - Full answers: `artifacts/eval_answers.log` (v1: `eval_answers_v1.log`).
+
+
+## 9. Tables, page context and cross-language check (5 Dec)
+
+### 9.1 Multilingual retrieval: no translation layer needed
+Qwen3-Embedding-8B maps DE/EN/FR/IT into one space; questions are additionally rewritten to EN + DE by Apertus
+8B (`rewrite.py`). Measured on Sid's generated set (`feat/sfs-corpus-pipeline`, 382 answerable questions, gold =
+evidence chunk): top-5 hit with rewrite + reranker is DE 0.95 / EN 0.93 / FR 0.91 / IT 0.91 (round 3 below).
+The embedder alone scores the same in every language; the language gap sits in BM25 (keywords) and the reranker
+closes it. Translating the corpus to English would add translation errors in codes/tables and still need the
+originals for citations. Sid's generated questions and translations were checked: numbers and codes match their
+evidence, no train/test overlap, and the generator reproduces the committed files byte for byte.
+
+### 9.2 What was wrong (20 dev questions) and what changed
+| Cause | Example | Change |
+|---|---|---|
+| PDF text extraction flattens tables | FS-006 Knauf "Yes" for 12,5 mm read as "recommended"; TIA combination table as a number stream | `tables.py`: Docling (TableFormer, cell text from the PDF text layer, no OCR/generation). Very large grids (System Overview 34x26) hit Docling's decode limit: pdfplumber fallback with extra side borders. 947 tables -> row records ("header: value; ..."), whole-table records, and for bullet matrices per-column / per-group lists |
+| Model sees only the retrieved chunk of a page | FS-009 had the rpm but not "min. 500 W / 18 V / 2,5 Ah" | `pages.jsonl`: whole page (≤ 4,000 chars) or the retrieved chunks with their neighbours; a hit on a table row shows the whole table (row lines, ≤ 6,000 chars) |
+| "Which products are made of X" needs ~10 sheets | Sid's material_group 0/16 | `material_list` records per material/grade from `materials.jsonl`, names in DE/EN/FR/IT |
+| Catalogue tables crowd out product sheets | the same table in the DE/FR/IT catalogues; 30 product sheets repeat "Products to combine with" rows | drop catalogue rows already covered by product-sheet rows (429), keep one copy per numbers+codes signature (1,247 dropped), one combine row per product code (263 dropped); retrieval keeps at most 2 rows per table in front; answer step groups 60 candidates instead of 24 |
+| Outdated documents win | FS-032 quoted the 2017 ETA draft (BS-6,1 on concrete) | `FR Infos/2017/2017_001_Flat Roof Catalogue…` and `…2017_004_Basic documents for ETA 2017` marked superseded: ranked lower, labelled "OLDER DOCUMENT" in the context, prompt rule: current sources win |
+| Answers drop details / wrong type | FS-003 packing unit, FS-X10 article number, FS-036 not asking back | prompt ans-v4: material number + packing unit for every named variant, matching table row only, clarify tag, related facts count as an answer |
+
+Reranker now on by default (`--no-rerank` to skip). Scoring (`eval_answers`) also reports `equiv`: a cited page
+that is not the gold page but holds all the key facts.
+
+### 9.3 Results by round
+Sid's generated set (382), top-5 hit with rewrite + reranker:
+
+| | v1 (4 Dec index) | round 1 (tables etc.) | round 2 (dedup, drafts) | round 3 (diversity, row lines) |
+|---|---|---|---|---|
+| all | 0.92 | 0.89 | 0.91 | **0.93** (top-10 0.98) |
+| material lists | 0/16 | 10/16 | 11/16 | **11/16** |
+| material of X | 46/50 | 34/50 | 37/50 | 40/50 |
+| length range | 18/24 | 13/24 | 13/24 | **18/24** |
+
+20 dev questions, end to end (reranker on):
+
+| | before (ans-v2) | round 1 | round 2 | round 3 |
+|---|---|---|---|---|
+| answer type correct | 19/20 | 17/20 | 18/20 | 17/20 |
+| key facts in the answer | 0.52 | 0.63 | 0.57 | 0.62 |
+| gold page cited | 6/17 | 8/17 | 7/17 | 7/17 |
+
+Fixed for good: FS-006 (now "required"), FS-009 (5/5), FS-032 (no longer quotes the 2017 draft), FS-X07
+(8 -> 10/14). The 20-question numbers move by 1-2 questions per round and are mostly noise from changed contexts;
+Sid's 382 questions are the steadier signal. Raw results: `artifacts/eval_answers_v3/v4/v5.*`,
+`artifacts/backup_v1|v3|v4/`.
+
+### 9.4 Open
+- FS-X01 (TPO on concrete) needs two hops (FI-P-16,0 is the TPO plate; FI-R-20n p. 3 lists the concrete
+  fasteners); answered right only when the 2017 catalogue chapter was used. FS-X09 now gets the TIA table but
+  picks the wrong row. FS-036 flips between asking back and listing combinations.
+- The 2025 catalogue's article numbers differ from the V3.01 product sheets' material numbers for the same
+  variant (e.g. IR2-S-4,8x180: 1258202 in the catalogue): worth asking SFS which one is current.
+- Not yet run on Sid's held-out 143-question test split as a final check.
+- 70 image-only files are not indexed (captioning deferred; Apertus vision invented table numbers in a test).

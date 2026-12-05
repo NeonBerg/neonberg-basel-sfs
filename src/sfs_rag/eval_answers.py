@@ -5,9 +5,11 @@ Scores per question:
   facts   : share of numbers and product codes from the must-have facts (training set) or the reviewed
             answer (extra set) that appear in our answer - an automatic proxy, read the answers too
   source  : the answer cites a gold page (gold file + page); '-' when the question has no gold page
+  equiv   : looser: a cited page is a gold page OR holds all the question's key facts (eval_retrieval.FACTS),
+            e.g. the same table in the catalogue instead of the product sheet
   time    : response time in seconds (cached LLM replies make reruns faster: measure on a first run)
 
-    python -m sfs_rag.eval_answers [--rerank]
+    python -m sfs_rag.eval_answers [--no-rerank]
 """
 import argparse
 import json
@@ -15,8 +17,8 @@ import re
 import time
 
 from . import config
-from .answer import Assistant
-from .eval_retrieval import load_questions
+from .answer import Assistant, _pages
+from .eval_retrieval import FACTS, has_facts, load_questions
 
 TYPE_MAP = {"answer": "answer", "not_documented": "no_answer", "out_of_scope": "no_answer", "clarify": "clarify"}
 _CODE_RE = re.compile(r"\b[A-Z]{1,5}(?:/[A-Z]{1,3})?(?:-[A-Z0-9]{1,4})*-\d+(?:[.,]\d+)?(?:[x×]\d+)?n?\b")
@@ -38,7 +40,8 @@ def key_facts(text: str) -> list[str]:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--rerank", action="store_true")
+    ap.add_argument("--rerank", action=argparse.BooleanOptionalAction, default=True)
+    ap.add_argument("--out", default=None, help="file name under artifacts/ (default eval_answers.json)")
     args = ap.parse_args()
     ref = {}
     for f in ("SFS_training_set_10.jsonl", "SFS_extra_training_set_10.jsonl"):
@@ -56,17 +59,23 @@ def main():
         src = None
         if g["gold"]:
             src = any(gg["file"] in s["file"] and gg["page"] == s["page"] for gg in g["gold"] for s in a["sources"])
+        equiv = src
+        if g["gold"] and not src and qid in FACTS:
+            equiv = any(has_facts(" ".join(p["text"] for p in _pages().get((s["file"], s["page"]), [])), FACTS[qid])
+                        for s in a["sources"])
         rows.append(dict(id=qid, expect=g["expect"], got=TYPE_MAP.get(a["type"], a["type"]), conf=a["confidence"],
                          facts=f"{len(found)}/{len(kf)}" if kf else "-", facts_frac=len(found) / len(kf) if kf else None,
-                         missing=[f for f in kf if f not in found], source=src, time=round(dt, 1),
+                         missing=[f for f in kf if f not in found], source=src, equiv=equiv, time=round(dt, 1),
                          unsupported=a["unsupported_numbers"], answer=a["answer"]))
         print(f"\n=== {qid} [{g['expect']} -> {a['type']}, {a['confidence']}, {dt:.1f}s] {q}\n{a['answer']}", flush=True)
 
-    print(f"\n{'id':7} {'expect':9} {'got':9} {'type':4} {'facts':6} {'source':6} {'conf':6} {'time':>5}  missing / unsupported")
+    print(f"\n{'id':7} {'expect':9} {'got':9} {'type':4} {'facts':6} {'source':6} {'equiv':6} {'conf':6} {'time':>5}  "
+          f"missing / unsupported")
     for r in rows:
         ok = "ok" if r["expect"] == r["got"] else "X"
         src = "-" if r["source"] is None else ("ok" if r["source"] else "X")
-        print(f"{r['id']:7} {r['expect']:9} {r['got']:9} {ok:4} {r['facts']:6} {src:6} {r['conf']:6} {r['time']:5.1f}  "
+        eq = "-" if r["equiv"] is None else ("ok" if r["equiv"] else "X")
+        print(f"{r['id']:7} {r['expect']:9} {r['got']:9} {ok:4} {r['facts']:6} {src:6} {eq:6} {r['conf']:6} {r['time']:5.1f}  "
               f"{', '.join(r['missing'][:4])}{' | unsupported: ' + ', '.join(r['unsupported']) if r['unsupported'] else ''}")
     n = len(rows)
     ff = [r["facts_frac"] for r in rows if r["facts_frac"] is not None]
@@ -78,10 +87,11 @@ def main():
         "facts_mean": round(sum(ff) / len(ff), 2) if ff else None,
         "source_accuracy": f"{sum(sr)}/{len(sr)}",
         "answer_questions_source_accuracy": f"{sum(1 for r in ans if r['source'])}/{len(ans)}",
+        "source_equiv_accuracy": f"{sum(1 for r in rows if r['equiv'])}/{len(sr)}",
         "time_p50_s": times[n // 2], "time_p95_s": times[min(n - 1, int(n * 0.95))], "time_max_s": times[-1],
     }
     print("\n" + json.dumps(summary, indent=1))
-    out = config.ARTIFACTS / "eval_answers.json"
+    out = config.ARTIFACTS / (args.out or "eval_answers.json")
     json.dump({"summary": summary, "rows": rows}, open(out, "w"), ensure_ascii=False, indent=1)
     print("saved", out)
 

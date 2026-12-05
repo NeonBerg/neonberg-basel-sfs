@@ -1,0 +1,10 @@
+# Table extraction (src/sfs_rag/tables.py) runs in its own venv so Docling's ~60 dependencies stay out of the
+# pipeline venv. It reuses torch from the pipeline venv through a .pth file:
+#   <python3.12> -m venv <WORK>/venv-docling && ln -s <WORK>/venv-docling .venv-docling
+#   .venv/bin/python -c "import site;print(site.getsitepackages()[0])" > .venv-docling/lib/python3.12/site-packages/main_venv.pth
+#   .venv-docling/bin/python -m pip install -r requirements-docling.txt
+#   .venv-docling/bin/python -m pip install --force-reinstall --no-deps torchvision==0.29.1 --index-url https://download.pytorch.org/whl/cu126
+#   HF_HUB_DISABLE_XET=1 .venv-docling/bin/docling-tools models download layout tableformer -o <WORK>/docling_models
+# The torchvision line must match the torch build of the pipeline venv (2.14.1+cu126 on Leonardo).
+docling==2.156.0
+pdfplumber==0.11.11

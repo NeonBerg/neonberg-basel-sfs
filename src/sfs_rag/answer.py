@@ -10,12 +10,16 @@ import json
 import re
 import sys
 import time
+from collections import defaultdict
 from functools import lru_cache
 
-from . import llm
+from . import config, llm
 from .rewrite import rewrite
 
-PROMPT_VERSION = "ans-v2"
+PROMPT_VERSION = "ans-v4"
+STRUCTURED_KINDS = {"product_variant", "product_material", "pull_through_test", "table_row", "pdf_table",
+                    "material_list"}
+CANDIDATES = 60           # ranked records fetched before grouping them into TOP_K pages / tables
 TOP_K = 8                 # passages given to the model
 LANGS = {"DE": "German", "EN": "English", "FR": "French", "IT": "Italian"}
 
@@ -70,17 +74,29 @@ Rules:
 3. Copy product codes, material numbers, values and units exactly as written in the sources. Keep the \
 sources' modality: "required", "recommended" and "not needed" are different statements.
 4. Answer every part of the question the sources cover. If a part is not covered, say which part is not \
-documented. Only if the sources contain nothing relevant, say that it is not documented in the SFS \
-documents available to you and recommend contacting SFS technical support.
+documented. If the asked fact is not stated but the sources give closely related facts (e.g. asked about \
+painted fasteners, the sources name the available coatings), say that the point is not documented, give the \
+related facts, and use TYPE: answer. Only if the sources contain nothing relevant, say that it is not \
+documented in the SFS documents available to you and recommend contacting SFS technical support.
 5. If the question is outside SFS fastening products (e.g. supplying insulation or membranes, building \
 design calculations, other manufacturers' products), say that it is out of scope and state briefly what the \
 documents cover.
-6. Ask a short clarifying question instead of answering only when the question refers to a specific but \
-unnamed product (e.g. "the sleeve", "our screw") and the answer depends on which one it is. If the question \
-asks which or all products fit a purpose, list all that the sources name for it, with codes.
-7. Do not state that a product is suitable for a substrate, membrane or application unless a source says so.
-8. Answer in {language}. Be short and precise: 1 to 5 sentences, or a short list.
-9. End with one line containing exactly one of: TYPE: answer | TYPE: not_documented | TYPE: out_of_scope | \
+6. If the question refers to a specific but unnamed product (e.g. "the sleeve", "our screw", "this plate") \
+and the answer depends on which one it is, ask a short clarifying question for the missing product code(s) \
+instead of answering, and end with TYPE: clarify. This applies even when the sources contain nothing \
+relevant (rule 4 does not apply then). If the question asks which or all products fit a purpose, list all that the sources name for it, with \
+codes.
+7. Do not state that a product is suitable for a substrate, membrane or application unless a source says so. \
+If the question asks about a product on a substrate or application that the sources do not list for it, say \
+so and name the substrates or applications the sources do list for that product.
+8. When you name a specific product variant (code with dimensions, e.g. BS-6,1×300), also give its material \
+number and packing unit if the sources state them. For a combination or selection table, give the matching \
+row (all its values), not neighbouring rows.
+9. Sources marked "OLDER DOCUMENT" are superseded. If one conflicts with a current source (product sheet, \
+System Overview, 2025 catalogue, current ETA), follow the current source and do not repeat the older claim. \
+Use an older document only for a point no current source covers, and say that it comes from an older document.
+10. Answer in {language}. Be short and precise: 1 to 5 sentences, or a short list.
+11. End with one line containing exactly one of: TYPE: answer | TYPE: not_documented | TYPE: out_of_scope | \
 TYPE: clarify"""
 
 _TYPE_RE = re.compile(r"\bTYPE:\s*(answer|not_documented|out_of_scope|clarify)\b\.?", re.I)
@@ -124,16 +140,62 @@ def _numbers(text: str) -> set[str]:
     return {_norm_num(m) for m in _NUM_RE.findall(t)}
 
 
-def group_pages(hits, k=TOP_K, max_chars=3500):
+@lru_cache(maxsize=1)
+def _pages() -> dict:
+    """(file_path, page) -> chunk texts of that page in reading order (artifacts/pages.jsonl, see build_records)."""
+    out = {}
+    if config.PAGES.is_file():
+        for line in open(config.PAGES, encoding="utf-8"):
+            p = json.loads(line)
+            out[(p["file_path"], p["page"])] = p["parts"]
+    return out
+
+
+@lru_cache(maxsize=1)
+def _tables() -> dict:
+    """table_id -> full table text (artifacts/table_text.jsonl, see build_records.table_records)."""
+    out = {}
+    if config.TABLE_TEXT.is_file():
+        for line in open(config.TABLE_TEXT, encoding="utf-8"):
+            t = json.loads(line)
+            out[t["table_id"]] = t["text"]
+    return out
+
+
+TABLE_KINDS = {"table_row", "pdf_table", "table_list"}
+
+
+def _complete_page(file_path, page, retrieved_parts, max_chars):
+    """Whole page text when it fits, else the retrieved chunks with their neighbours; None to keep the hits.
+
+    A retrieved chunk often holds only part of a section (e.g. the rpm values but not the drill power that
+    follows on the same page), so the model gets the surrounding text of the page too.
+    """
+    parts = _pages().get((file_path, page))
+    if not parts or not retrieved_parts:
+        return None
+    full = "\n".join(p["text"] for p in parts)
+    if len(full) <= max_chars:
+        return full
+    want = {n + d for n in retrieved_parts for d in (-1, 0, 1)}
+    text = "\n…\n".join(p["text"] for p in parts if p["part"] in want)
+    return text if len(text) <= max_chars else None
+
+
+def group_pages(hits, k=TOP_K, max_chars=4000, table_chars=6000):
     """Merge retrieved chunks of the same document page into one passage (in rank order), keep k pages.
 
     The model then sees k distinct pages instead of several chunks of one page, and citations are per page,
-    the way SFS cites. Structured rows (product variants, materials, tests) keep their own entries.
+    the way SFS cites. Each page passage is then completed from the page store (_complete_page). Hits from a
+    rebuilt PDF table are grouped per table and replaced by the whole table when it fits. Structured rows
+    (product variants, materials, tests, material lists) keep their own entries.
     """
-    pages, order = {}, []
+    pages, order, parts = {}, [], defaultdict(set)
     for h in hits:
-        key = (h["file_path"], h["page"], h["kind"] if h["kind"] in ("product_variant", "product_material",
-                                                                      "pull_through_test") else "page")
+        if h["kind"] in TABLE_KINDS and h.get("table_id"):
+            key = (h["file_path"], h["page"], "table:" + h["table_id"])
+        else:
+            key = (h["file_path"], h["page"], h["kind"] if h["kind"] in STRUCTURED_KINDS else "page")
         if key not in pages:
             if len(order) == k:
                 continue
@@ -144,13 +206,25 @@ def group_pages(hits, k=TOP_K, max_chars=3500):
             p["text"] = (p["text"] + "\n…\n" + h["text"].strip())[:max_chars]
             p["trust"] = "ocr" if "ocr" in (p["trust"], h["trust"]) else p["trust"]
             p["superseded"] = p["superseded"] or h["superseded"]
+        if key[2] == "page" and h.get("part") is not None and h["src"] == "sid":
+            parts[key].add(h["part"])
+    for key in order:
+        if key[2] == "page":
+            text = _complete_page(key[0], key[1], parts[key], max_chars)
+            if text:
+                pages[key]["text"] = text
+        elif key[2].startswith("table:"):  # a row of a table was retrieved: show the whole table if it fits
+            text = _tables().get(key[2][6:])
+            if text and len(text) <= table_chars:
+                pages[key]["text"] = "Table:\n" + text
     return [pages[key] for key in order]
 
 
 def _context(hits):
     blocks = []
     for n, h in enumerate(hits, 1):
-        blocks.append(f"[{n}] {h['citation']}\n{h['text'].strip()}")
+        old = " (OLDER DOCUMENT, superseded by a newer version)" if h.get("superseded") else ""
+        blocks.append(f"[{n}] {h['citation']}{old}\n{h['text'].strip()}")
     return "\n\n".join(blocks)
 
 
@@ -199,7 +273,7 @@ def default_retriever():
 
 
 class Assistant:
-    def __init__(self, retriever=None, rerank=False):
+    def __init__(self, retriever=None, rerank=True):
         if retriever is None:
             retriever = default_retriever()
         self.R = retriever
@@ -220,7 +294,7 @@ class Assistant:
         rw = rewrite(question)
         timings["rewrite"] = round(time.time() - t, 3)
         t = time.time()
-        hits = group_pages(self.R.search(question, k=3 * TOP_K, rewrites=rw, rerank=self.rerank))
+        hits = group_pages(self.R.search(question, k=CANDIDATES, rewrites=rw, rerank=self.rerank))
         timings["retrieve"] = round(time.time() - t, 3)
 
         t = time.time()

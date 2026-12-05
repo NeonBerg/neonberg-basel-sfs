@@ -1,6 +1,6 @@
 """Retrieval as a small HTTP service, for clusters where GPU nodes have no internet (Cineca Leonardo).
 
-The GPU job runs the retriever (8B embedder, BM25, exact lookup, optional reranker) behind HTTP; the answer
+The GPU job runs the retriever (8B embedder, BM25, exact lookup, reranker) behind HTTP; the answer
 pipeline runs where the Apertus gateway is reachable (login node, laptop) and calls it with RemoteRetriever.
 On a single machine with both a GPU and internet, use Retriever directly and skip this.
 
@@ -27,7 +27,7 @@ def serve(port: int):
     from .retrieve import Retriever
 
     R = Retriever()
-    R.search("warm-up BS-6,1 Materialnummer", k=1)  # first CUDA call is slow (~14 s): do it before serving
+    R.search("warm-up BS-6,1 Materialnummer", k=1, rerank=True)  # loads the reranker; first CUDA call is slow
     lock = threading.Lock()  # one GPU, one query at a time: keeps results and latency predictable
 
     class Handler(BaseHTTPRequestHandler):
@@ -53,7 +53,7 @@ def serve(port: int):
                 t = time.time()
                 with lock:
                     hits = R.search(req["query"], k=int(req.get("k", 8)), rewrites=req.get("rewrites"),
-                                    rerank=bool(req.get("rerank", False)))
+                                    rerank=bool(req.get("rerank", True)))
                 self._send(200, {"hits": hits, "seconds": round(time.time() - t, 3)})
             except Exception as e:  # report, keep serving
                 self._send(500, {"error": f"{type(e).__name__}: {e}"})
@@ -79,7 +79,7 @@ class RemoteRetriever:
         with urllib.request.urlopen(self.url + "/health", timeout=10) as r:
             return json.loads(r.read())
 
-    def search(self, query, k=10, rewrites=None, rerank=False):
+    def search(self, query, k=10, rewrites=None, rerank=True):
         body = json.dumps({"query": query, "k": k, "rewrites": rewrites, "rerank": rerank}).encode("utf-8")
         req = urllib.request.Request(self.url + "/search", data=body, headers={"Content-Type": "application/json"})
         with urllib.request.urlopen(req, timeout=self.timeout) as r:

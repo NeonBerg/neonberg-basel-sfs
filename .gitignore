@@ -28,6 +28,7 @@ build/
 
 # Local pipeline data and build outputs (symlinks to $WORK)
 .venv
+.venv-docling
 .hf_cache
 artifacts
 data/

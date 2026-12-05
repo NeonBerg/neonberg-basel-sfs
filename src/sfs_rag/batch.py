@@ -47,7 +47,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("questions", type=Path)
     ap.add_argument("--out", type=Path, default=None)
-    ap.add_argument("--rerank", action="store_true", help="rerank retrieval candidates with the cross-encoder")
+    ap.add_argument("--rerank", action=argparse.BooleanOptionalAction, default=True,
+                    help="rerank retrieval candidates with the cross-encoder (default on; --no-rerank to skip)")
     args = ap.parse_args()
     out = args.out or config.ARTIFACTS / "answers" / f"{args.questions.stem}-{time.strftime('%Y%m%d-%H%M%S')}"
     out.parent.mkdir(parents=True, exist_ok=True)

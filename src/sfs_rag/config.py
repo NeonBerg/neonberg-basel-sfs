@@ -17,6 +17,11 @@ SID_CORPUS = DATA / "sfs-corpus"
 KUSHAL_CHUNKS = sorted((DATA / "kushal" / "verified-corpus").glob("chunks.part-*.jsonl"))
 ARTIFACTS = _path("SFS_ARTIFACTS", "artifacts")
 RECORDS = ARTIFACTS / "records.jsonl"
+PAGES = ARTIFACTS / "pages.jsonl"           # full page text in reading order, for the answer context
+TABLES = ARTIFACTS / "tables.jsonl"         # PDF tables rebuilt by Docling (sfs_rag.tables)
+TABLE_TEXT = ARTIFACTS / "table_text.jsonl"  # full text per table, for the answer context
+RAW_DATASET = _path("SFS_RAW_DIR", "../sfs_dataset/extracted/SFS_HackApertus_Basel_2026")  # original files
+DOCLING_MODELS = _path("DOCLING_MODELS", ".hf_cache/../docling_models")
 EMBEDDINGS = ARTIFACTS / "embeddings.npy"
 EMBED_META = ARTIFACTS / "embeddings.meta.json"
 

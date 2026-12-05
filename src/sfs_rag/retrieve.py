@@ -133,6 +133,23 @@ class Retriever:
         ranked = sorted(fused, key=lambda i: (-fused[i], i))
         return ranked, fused, parts
 
+    def _diversify(self, ranked, per_table=2):
+        """Keep at most per_table rows of one PDF table in front; the rest move to the end, in order.
+
+        A catalogue table has one record per variant, so a length question otherwise fills the whole top list
+        with rows of one table (the answer step shows the whole table anyway, see answer.group_pages).
+        """
+        front, back, seen = [], [], defaultdict(int)
+        for i in ranked:
+            tid = self.recs[i].get("table_id")
+            if tid and self.recs[i]["kind"] == "table_row":
+                seen[tid] += 1
+                if seen[tid] > per_table:
+                    back.append(i)
+                    continue
+            front.append(i)
+        return front + back
+
     def search(self, query, k=10, rewrites=None, rerank=False, rerank_depth=100, return_parts=False, **kw):
         """Top-k records for a query.
 
@@ -152,7 +169,9 @@ class Retriever:
                 r = self.recs[i]
                 final[i] = sc - (1.0 if r["trust"] == "ocr" else 0.0) - (1.0 if r["superseded"] else 0.0)
             ranked = sorted(pool, key=lambda i: (-final[i], i))
+            ranked = self._diversify(ranked)
             hits = [dict(self.recs[i], score=final[i], fused=fused[i]) for i in ranked[:k]]
         else:
+            ranked = self._diversify(ranked)
             hits = [dict(self.recs[i], score=fused[i]) for i in ranked[:k]]
         return (hits, parts) if return_parts else hits
