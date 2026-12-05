@@ -1,0 +1,1076 @@
+[
+  {
+    "question": "Welche Lastverteilteller und Tüllen kann ich mit der BS-6,1 kombinieren?",
+    "language": "DE",
+    "type": "answer",
+    "route": null,
+    "answer": "Für den Befestiger BS-6,1 sind folgende Kombinationen dokumentiert:  \n- Lastverteilteller FI-P-6,8 ohne Tülle (lose), siehe [1].  \n- Lastverteilteller FI-P-16,0 mit Tülle FI-R-20n (lose vormontiert auf Anfrage), siehe [6].  \nWeitere Kombinationen mit anderen Lastverteiltellern oder Tüllen sind für BS-6,1 in den vorliegenden SFS-Dokumenten nicht angegeben.\n\nQuellen: SFS Flachdach-Katalog 2025 | DE, p. 162; SFS Flachdach-Katalog 2025 | DE, p. 164\n\nKI Konfidenz: Hoch",
+    "body": "Für den Befestiger BS-6,1 sind folgende Kombinationen dokumentiert:  \n- Lastverteilteller FI-P-6,8 ohne Tülle (lose), siehe [1].  \n- Lastverteilteller FI-P-16,0 mit Tülle FI-R-20n (lose vormontiert auf Anfrage), siehe [6].  \nWeitere Kombinationen mit anderen Lastverteiltellern oder Tüllen sind für BS-6,1 in den vorliegenden SFS-Dokumenten nicht angegeben.",
+    "confidence": "high",
+    "sources": [
+      {
+        "citation": "SFS Flachdach-Katalog 2025 | DE, p. 162",
+        "file": "Catalogues/DE/SFS_Flachdach_Katalog_2025_DE_WEB.pdf",
+        "page": 162
+      },
+      {
+        "citation": "SFS Flachdach-Katalog 2025 | DE, p. 164",
+        "file": "Catalogues/DE/SFS_Flachdach_Katalog_2025_DE_WEB.pdf",
+        "page": 164
+      }
+    ],
+    "unsupported_numbers": [],
+    "retrieved": [
+      "SFS Flachdach-Katalog 2025 | DE, p. 162",
+      "SFS Flachdach-Katalog 2025 | DE, p. 19",
+      "Product Sheet BS-6,1 | EN | V3.01, p. 4",
+      "SFS Flachdach-Katalog 2025 | DE, p. 162",
+      "Product Sheet BS-6,1 | EN | V3.01, p. 3",
+      "SFS Flachdach-Katalog 2025 | DE, p. 164",
+      "SFS Flachdach-Katalog 2025 | DE, p. 140",
+      "SFS Flachdach-Katalog 2025 | DE, p. 140"
+    ],
+    "model": "apertus-v1-5-70b-thinking",
+    "prompt_version": "ans-v4",
+    "timings_s": {
+      "rewrite": 15.791,
+      "retrieve": 1.195,
+      "generate": 6.521,
+      "total": 26.445
+    },
+    "id": "FS-001",
+    "started": "2026-12-05T14:35:57",
+    "response_time_s": 26.74
+  },
+  {
+    "question": "Welche Bohrleistung hat die IR2-4,8?",
+    "language": "DE",
+    "type": "not_documented",
+    "route": null,
+    "answer": "Die Bohrleistung (z. B. Bohrdauer pro Blechdicke) ist in den vorliegenden SFS‑Dokumenten nicht als spezifischer Wert angegeben. Die Quellen nennen lediglich, dass die Bohrspitze optimiert ist und das Produkt zu den schnellsten Bohrbefestigern gehört, ohne eine messbare Bohrleistung zu nennen. Für konkrete Leistungsdaten wenden Sie sich bitte an SFS‑Technik.\n\nKI Konfidenz: Mittel",
+    "body": "Die Bohrleistung (z. B. Bohrdauer pro Blechdicke) ist in den vorliegenden SFS‑Dokumenten nicht als spezifischer Wert angegeben. Die Quellen nennen lediglich, dass die Bohrspitze optimiert ist und das Produkt zu den schnellsten Bohrbefestigern gehört, ohne eine messbare Bohrleistung zu nennen. Für konkrete Leistungsdaten wenden Sie sich bitte an SFS‑Technik.",
+    "confidence": "medium",
+    "sources": [],
+    "unsupported_numbers": [],
+    "retrieved": [
+      "Product Sheet IF-70x70 | EN | V3.01, p. 2",
+      "Flyer IR2-4,8 CH | DE, p. 2",
+      "SFS Flachdach-Katalog 2025 | DE, p. 127",
+      "SFS Flachdach-Katalog 2025 | DE, p. 73",
+      "SFS Flachdach-Katalog 2025 | DE, p. 73",
+      "SFS Catalogue Etanchéité 2025 | FR, p. 37",
+      "Product Sheet IR2-4,8 | EN | V3.01, p. 3",
+      "SFS Flachdach-Katalog 2025 | DE, p. 213"
+    ],
+    "model": "apertus-v1-5-70b-thinking",
+    "prompt_version": "ans-v4",
+    "timings_s": {
+      "rewrite": 0.578,
+      "retrieve": 0.79,
+      "generate": 8.602,
+      "total": 10.646
+    },
+    "id": "FS-002",
+    "started": "2026-12-05T14:36:24",
+    "response_time_s": 10.72
+  },
+  {
+    "question": "Welche Tülle nehme ich für die ACS-N-6,1?",
+    "language": "DE",
+    "type": "answer",
+    "route": null,
+    "answer": "Für die ACS-N-6,1 werden bei Betonuntergrund und Kohlenstoffstahl die beiden Sleeves empfohlen: ASTL50 (Kennzeichnung 1) und ASTL75 (Kennzeichnung 2). [1]\n\nQuellen: System and Product Overview FR fastening systems | EN | V4.01, p. 1\n\nKI Konfidenz: Hoch",
+    "body": "Für die ACS-N-6,1 werden bei Betonuntergrund und Kohlenstoffstahl die beiden Sleeves empfohlen: ASTL50 (Kennzeichnung 1) und ASTL75 (Kennzeichnung 2). [1]",
+    "confidence": "high",
+    "sources": [
+      {
+        "citation": "System and Product Overview FR fastening systems | EN | V4.01, p. 1",
+        "file": "Product Sheets/01 System & Product Overview/System and Product Overview_FR fastening systems_EN_V4.01.pdf",
+        "page": 1
+      }
+    ],
+    "unsupported_numbers": [],
+    "retrieved": [
+      "System and Product Overview FR fastening systems | EN | V4.01, p. 1",
+      "ETA 23-0859-v2-2026-04-14, p. 5",
+      "WD-10 dt-en 1025 Fastener ACS-N-6 1, p. 2",
+      "WD-15 dt-en 1025 Fastener ACS-N-6 1, p. 2",
+      "WD-15 dt-en 1025 Fastener ACS-N-6 1, p. 1",
+      "WD-10 dt-en 1025 Fastener ACS-N-6 1, p. 1",
+      "Declaration of Performance ACS-N-6,1, p. 5",
+      "System and Product Overview FR fastening systems | EN | V4.01, p. 1"
+    ],
+    "model": "apertus-v1-5-70b-thinking",
+    "prompt_version": "ans-v4",
+    "timings_s": {
+      "rewrite": 0.671,
+      "retrieve": 1.434,
+      "generate": 3.493,
+      "total": 5.96
+    },
+    "id": "FS-005",
+    "started": "2026-12-05T14:36:34",
+    "response_time_s": 6.04
+  },
+  {
+    "question": "Which fasteners and stress plates can I use with the IF240 tool?",
+    "language": "EN",
+    "type": "answer",
+    "route": null,
+    "answer": "The IF240 tool is compatible with the following belted fasteners: IR2-M-4,8, IR2-S-M-4,8, IR2-4,8, IR2-S-4,8, and IR3-4,8. It is compatible with the following stress plates: IR-82×40, IF/IG-C-82×40, and IF-70×70 [1, 2, 4, 5].\n\nSources: Product Sheet IR2-4,8 | EN | V3.01, p. 4; Product Sheet Sarnafast DT-70x70 | EN | V3.01, p. 2; Tools and Accessories | V2.05, p. 8; SFS Flachdach-Katalog 2025 | DE, p. 230\n\nAI confidence: High",
+    "body": "The IF240 tool is compatible with the following belted fasteners: IR2-M-4,8, IR2-S-M-4,8, IR2-4,8, IR2-S-4,8, and IR3-4,8. It is compatible with the following stress plates: IR-82×40, IF/IG-C-82×40, and IF-70×70 [1, 2, 4, 5].",
+    "confidence": "high",
+    "sources": [
+      {
+        "citation": "Product Sheet IR2-4,8 | EN | V3.01, p. 4",
+        "file": "Product Sheets/02 Fasteners/IR2-4.8_Product Sheet_EN_V3.01.pdf",
+        "page": 4
+      },
+      {
+        "citation": "Product Sheet Sarnafast DT-70x70 | EN | V3.01, p. 2",
+        "file": "Product Sheets/06 Sika Private Label/Sarnafast DT-70x70_Product Sheet_EN_V3.01.pdf",
+        "page": 2
+      },
+      {
+        "citation": "Tools and Accessories | V2.05, p. 8",
+        "file": "Product Sheets/05 Tools & Accessories/Tools_and_Accessories_V2.05.pdf",
+        "page": 8
+      },
+      {
+        "citation": "SFS Flachdach-Katalog 2025 | DE, p. 230",
+        "file": "Catalogues/DE/SFS_Flachdach_Katalog_2025_DE_WEB.pdf",
+        "page": 230
+      }
+    ],
+    "unsupported_numbers": [],
+    "retrieved": [
+      "Product Sheet IR2-4,8 | EN | V3.01, p. 4",
+      "Product Sheet Sarnafast DT-70x70 | EN | V3.01, p. 2",
+      "Product Sheet Sarnafast SF-4,8 | EN | V3.01, p. 5",
+      "Tools and Accessories | V2.05, p. 8",
+      "SFS Flachdach-Katalog 2025 | DE, p. 230",
+      "Tools and Accessories | V2.05, p. 7",
+      "Product Sheet IF-70x70 | EN | V3.01, p. 2",
+      "Instructions IF240-C-M-IF240-B-M, p. 24"
+    ],
+    "model": "apertus-v1-5-70b-thinking",
+    "prompt_version": "ans-v4",
+    "timings_s": {
+      "rewrite": 0.645,
+      "retrieve": 0.872,
+      "generate": 18.31,
+      "total": 20.722
+    },
+    "id": "FS-008",
+    "started": "2026-12-05T14:36:40",
+    "response_time_s": 20.78
+  },
+  {
+    "question": "Welche Brandklasse und welche Zertifikatsnummer hat die BS-6,1 laut Leistungserklärung?",
+    "language": "DE",
+    "type": "answer",
+    "route": null,
+    "answer": "Brandklasse: A1 [1]\nZertifikatsnummer: ETA-23/0859 [1]\n\nQuellen: Declaration of Performance BS-6,1, p. 4\n\nKI Konfidenz: Hoch",
+    "body": "Brandklasse: A1 [1]\nZertifikatsnummer: ETA-23/0859 [1]",
+    "confidence": "high",
+    "sources": [
+      {
+        "citation": "Declaration of Performance BS-6,1, p. 4",
+        "file": "DoPs/Fasteners/BS-6,1_Declaration of Performance.pdf",
+        "page": 4
+      }
+    ],
+    "unsupported_numbers": [],
+    "retrieved": [
+      "Declaration of Performance BS-6,1, p. 4",
+      "3050259coc BS-6,1, p. 1",
+      "FM CoC 3050259 20220606 RR232653 BS-6,1, p. 1",
+      "Declaration of Performance BS-S-6,1, p. 4",
+      "SFS Flachdach-Katalog 2025 | DE, p. 38",
+      "SFS Flachdach-Katalog 2025 | DE, p. 162",
+      "SFS Flachdach-Katalog 2025 | DE, p. 39",
+      "Draft Product Sheet FI-R-20, p. 2"
+    ],
+    "model": "apertus-v1-5-70b-thinking",
+    "prompt_version": "ans-v4",
+    "timings_s": {
+      "rewrite": 0.923,
+      "retrieve": 0.809,
+      "generate": 4.138,
+      "total": 6.904
+    },
+    "id": "FS-011",
+    "started": "2026-12-05T14:37:01",
+    "response_time_s": 7.1
+  },
+  {
+    "question": "Welche Befestiger sind für Porenbeton freigegeben?",
+    "language": "DE",
+    "type": "answer",
+    "route": null,
+    "answer": "Für Porenbeton ist der Edelstahlbefestiger LBS-S-T25-8,0 freigegeben [6, 7]. In Kombinationen wird er z. B. mit Lastverteilteller FI-P-6,8 [1], mit Tülle R48-LN [2] oder mit Lastverteilteller IF/IG-C-82×40 [3] verwendet.\n\nQuellen: SFS Flachdach-Katalog 2025 | DE, p. 200; SFS Flachdach-Katalog 2025 | DE, p. 198; SFS Flachdach-Katalog 2025 | DE, p. 199; SFS Flachdach-Katalog 2025 | DE, p. 125; SFS Flachdach-Katalog 2025 | DE, p. 144\n\nKI Konfidenz: Hoch",
+    "body": "Für Porenbeton ist der Edelstahlbefestiger LBS-S-T25-8,0 freigegeben [6, 7]. In Kombinationen wird er z. B. mit Lastverteilteller FI-P-6,8 [1], mit Tülle R48-LN [2] oder mit Lastverteilteller IF/IG-C-82×40 [3] verwendet.",
+    "confidence": "high",
+    "sources": [
+      {
+        "citation": "SFS Flachdach-Katalog 2025 | DE, p. 200",
+        "file": "Catalogues/DE/SFS_Flachdach_Katalog_2025_DE_WEB.pdf",
+        "page": 200
+      },
+      {
+        "citation": "SFS Flachdach-Katalog 2025 | DE, p. 198",
+        "file": "Catalogues/DE/SFS_Flachdach_Katalog_2025_DE_WEB.pdf",
+        "page": 198
+      },
+      {
+        "citation": "SFS Flachdach-Katalog 2025 | DE, p. 199",
+        "file": "Catalogues/DE/SFS_Flachdach_Katalog_2025_DE_WEB.pdf",
+        "page": 199
+      },
+      {
+        "citation": "SFS Flachdach-Katalog 2025 | DE, p. 125",
+        "file": "Catalogues/DE/SFS_Flachdach_Katalog_2025_DE_WEB.pdf",
+        "page": 125
+      },
+      {
+        "citation": "SFS Flachdach-Katalog 2025 | DE, p. 144",
+        "file": "Catalogues/DE/SFS_Flachdach_Katalog_2025_DE_WEB.pdf",
+        "page": 144
+      }
+    ],
+    "unsupported_numbers": [],
+    "retrieved": [
+      "SFS Flachdach-Katalog 2025 | DE, p. 200",
+      "SFS Flachdach-Katalog 2025 | DE, p. 198",
+      "SFS Flachdach-Katalog 2025 | DE, p. 199",
+      "SFS Flachdach-Katalog 2025 | DE, p. 22",
+      "SFS Flachdach-Katalog 2025 | DE, p. 200",
+      "SFS Flachdach-Katalog 2025 | DE, p. 125",
+      "SFS Flachdach-Katalog 2025 | DE, p. 144",
+      "SFS Flachdach-Katalog 2025 | DE, p. 125"
+    ],
+    "model": "apertus-v1-5-70b-thinking",
+    "prompt_version": "ans-v4",
+    "timings_s": {
+      "rewrite": 0.35,
+      "retrieve": 1.163,
+      "generate": 5.387,
+      "total": 7.417
+    },
+    "id": "FS-012",
+    "started": "2026-12-05T14:37:08",
+    "response_time_s": 7.48
+  },
+  {
+    "question": "Which sleeves can be held on the drive bit, and with which accessory?",
+    "language": "EN",
+    "type": "answer",
+    "route": null,
+    "answer": "The T25-32-M6-RINGn drive bit holds sleeves RP48n, RP50n, RP75n and R50-LN onto the drive bit using its integrated ring [1][2][3][4][5][6][7].\n\nSources: Product Sheet BS-4,8 | EN | V3.01, p. 5; Product Sheet BS-6,1 | EN | V3.01, p. 5; Product Sheet TS-6,0 | EN | V3.01, p. 5; Product Sheet Sarnafast SBF-6,0 | EN | V3.01, p. 5; Product Sheet TI-T25-6,3 | EN | V3.01, p. 5; Product Sheet RP50n | EN | V3.01, p. 4; Product Sheet R50-LN | EN | V3.01, p. 3\n\nAI confidence: High",
+    "body": "The T25-32-M6-RINGn drive bit holds sleeves RP48n, RP50n, RP75n and R50-LN onto the drive bit using its integrated ring [1][2][3][4][5][6][7].",
+    "confidence": "high",
+    "sources": [
+      {
+        "citation": "Product Sheet BS-4,8 | EN | V3.01, p. 5",
+        "file": "Product Sheets/02 Fasteners/BS-4.8_Product Sheet_EN_V3.01.pdf",
+        "page": 5
+      },
+      {
+        "citation": "Product Sheet BS-6,1 | EN | V3.01, p. 5",
+        "file": "Product Sheets/02 Fasteners/BS-6.1_Product Sheet_EN_V3.01.pdf",
+        "page": 5
+      },
+      {
+        "citation": "Product Sheet TS-6,0 | EN | V3.01, p. 5",
+        "file": "Product Sheets/02 Fasteners/TS-6.0_Product Sheet_EN_V3.01.pdf",
+        "page": 5
+      },
+      {
+        "citation": "Product Sheet Sarnafast SBF-6,0 | EN | V3.01, p. 5",
+        "file": "Product Sheets/06 Sika Private Label/Sarnafast SBF-6.0_Product Sheet_EN_V3.01.pdf",
+        "page": 5
+      },
+      {
+        "citation": "Product Sheet TI-T25-6,3 | EN | V3.01, p. 5",
+        "file": "Product Sheets/02 Fasteners/TI-T25-6.3_Product Sheet_EN_V3.01.pdf",
+        "page": 5
+      },
+      {
+        "citation": "Product Sheet RP50n | EN | V3.01, p. 4",
+        "file": "Product Sheets/03 Sleeves/RP50n_Product Sheet_EN_V3.01.pdf",
+        "page": 4
+      },
+      {
+        "citation": "Product Sheet R50-LN | EN | V3.01, p. 3",
+        "file": "Product Sheets/03 Sleeves/R50-LN_Product Sheet_EN_V3.01.pdf",
+        "page": 3
+      }
+    ],
+    "unsupported_numbers": [],
+    "retrieved": [
+      "Product Sheet BS-4,8 | EN | V3.01, p. 5",
+      "Product Sheet BS-6,1 | EN | V3.01, p. 5",
+      "Product Sheet TS-6,0 | EN | V3.01, p. 5",
+      "Product Sheet Sarnafast SBF-6,0 | EN | V3.01, p. 5",
+      "Product Sheet TI-T25-6,3 | EN | V3.01, p. 5",
+      "Product Sheet RP50n | EN | V3.01, p. 4",
+      "Product Sheet R50-LN | EN | V3.01, p. 3",
+      "Product Sheet BS-S-4,8 | EN | V3.01, p. 5"
+    ],
+    "model": "apertus-v1-5-70b-thinking",
+    "prompt_version": "ans-v4",
+    "timings_s": {
+      "rewrite": 0.394,
+      "retrieve": 0.906,
+      "generate": 14.07,
+      "total": 16.225
+    },
+    "id": "FS-013",
+    "started": "2026-12-05T14:37:16",
+    "response_time_s": 16.28
+  },
+  {
+    "question": "Welche Korrosionsbeständigkeit hat die BS-6,1 und nach welcher Norm wird sie geprüft?",
+    "language": "DE",
+    "type": "answer",
+    "route": null,
+    "answer": "Die Korrosionsbeständigkeit der BS-6,1 wird nicht als Zeitwert angegeben, sondern als bestandene Prüfung: mindestens 15 Zyklen Kesternich. Die Prüfung erfolgt nach EAD 030351-00-0402, A2.4 und FM Approval Standard 4470 [1].\n\nQuellen: Product Sheet BS-6,1 | EN | V3.01, p. 1\n\nKI Konfidenz: Hoch",
+    "body": "Die Korrosionsbeständigkeit der BS-6,1 wird nicht als Zeitwert angegeben, sondern als bestandene Prüfung: mindestens 15 Zyklen Kesternich. Die Prüfung erfolgt nach EAD 030351-00-0402, A2.4 und FM Approval Standard 4470 [1].",
+    "confidence": "high",
+    "sources": [
+      {
+        "citation": "Product Sheet BS-6,1 | EN | V3.01, p. 1",
+        "file": "Product Sheets/02 Fasteners/BS-6.1_Product Sheet_EN_V3.01.pdf",
+        "page": 1
+      }
+    ],
+    "unsupported_numbers": [],
+    "retrieved": [
+      "Product Sheet BS-6,1 | EN | V3.01, p. 1",
+      "Product Sheet BS-S-6,1 | EN | V3.01, p. 1",
+      "03 Chapter 03 FR Int 03.02.2017, p. 39",
+      "03 Chapter 03 FR Int 03.02.2017, p. 33",
+      "Product Sheet BS-6,1 | EN | V3.01, p. 2",
+      "03 Chapter 03 FR Int 03.02.2017, p. 42",
+      "Product Sheet BS-6,1 | EN | V3.01, p. 3",
+      "SFS Catalogo Coperture piane 2025 | IT, p. 51"
+    ],
+    "model": "apertus-v1-5-70b-thinking",
+    "prompt_version": "ans-v4",
+    "timings_s": {
+      "rewrite": 2.327,
+      "retrieve": 1.207,
+      "generate": 8.163,
+      "total": 13.666
+    },
+    "id": "FS-014",
+    "started": "2026-12-05T14:37:32",
+    "response_time_s": 13.85
+  },
+  {
+    "question": "Quelle est l'épaisseur minimale du support bois pour la BS-6,1 et quelle profondeur d'ancrage faut-il respecter ?",
+    "language": "FR",
+    "type": "answer",
+    "route": null,
+    "answer": "Pour la fixation BS-6,1 sur support bois, l'épaisseur minimale du support est de 18 mm [1, 3] et la profondeur d'ancrage minimale à respecter est de 30 mm [1, 3].\n\nSources: Product Sheet BS-6,1 | EN | V3.01, p. 1; Product Sheet BS-6,1 | EN | V3.01, p. 1\n\nConfiance IA: Élevée",
+    "body": "Pour la fixation BS-6,1 sur support bois, l'épaisseur minimale du support est de 18 mm [1, 3] et la profondeur d'ancrage minimale à respecter est de 30 mm [1, 3].",
+    "confidence": "high",
+    "sources": [
+      {
+        "citation": "Product Sheet BS-6,1 | EN | V3.01, p. 1",
+        "file": "Product Sheets/02 Fasteners/BS-6.1_Product Sheet_EN_V3.01.pdf",
+        "page": 1
+      },
+      {
+        "citation": "Product Sheet BS-6,1 | EN | V3.01, p. 1",
+        "file": "Product Sheets/02 Fasteners/BS-6.1_Product Sheet_EN_V3.01.pdf",
+        "page": 1
+      }
+    ],
+    "unsupported_numbers": [],
+    "retrieved": [
+      "Product Sheet BS-6,1 | EN | V3.01, p. 1",
+      "SFS Catalogo Coperture piane 2025 | IT, p. 50",
+      "Product Sheet BS-6,1 | EN | V3.01, p. 1",
+      "Product Sheet BS-S-6,1 | EN | V3.01, p. 1",
+      "SFS Catalogo Coperture piane 2025 | IT, p. 56",
+      "SFS Catalogo Coperture piane 2025 | IT, p. 60",
+      "Product Sheet Sarnafast SBF-6,0 | EN | V3.01, p. 1",
+      "03 Chapter 03 FR Int 03.02.2017, p. 44"
+    ],
+    "model": "apertus-v1-5-70b-thinking",
+    "prompt_version": "ans-v4",
+    "timings_s": {
+      "rewrite": 0.716,
+      "retrieve": 0.964,
+      "generate": 6.877,
+      "total": 9.424
+    },
+    "id": "FS-015",
+    "started": "2026-12-05T14:37:46",
+    "response_time_s": 9.57
+  },
+  {
+    "question": "Quali fissaggi posso usare su supporto in acciaio con il sistema isotak?",
+    "language": "IT",
+    "type": "answer",
+    "route": null,
+    "answer": "Per supporto in acciaio con il sistema isotak®, i fissaggi indicati nella tabella di compatibilità sono: IR2-4,8/IR2-M-4,8, IR3-4,8, BS-4,8, BS3-4,8, BS-6,1, BSA-N-4,8, BS-S-4,8 e BS-S-6,1 [8].\n\nFonti: System and Product Overview FR fastening systems | EN | V4.01, p. 1\n\nConfidenza IA: Alta",
+    "body": "Per supporto in acciaio con il sistema isotak®, i fissaggi indicati nella tabella di compatibilità sono: IR2-4,8/IR2-M-4,8, IR3-4,8, BS-4,8, BS3-4,8, BS-6,1, BSA-N-4,8, BS-S-4,8 e BS-S-6,1 [8].",
+    "confidence": "high",
+    "sources": [
+      {
+        "citation": "System and Product Overview FR fastening systems | EN | V4.01, p. 1",
+        "file": "Product Sheets/01 System & Product Overview/System and Product Overview_FR fastening systems_EN_V4.01.pdf",
+        "page": 1
+      }
+    ],
+    "unsupported_numbers": [],
+    "retrieved": [
+      "SFS Catalogo Coperture piane 2025 | IT, p. 11",
+      "2024 03 14 SFS EPD isotak, p. 4",
+      "SFS Catalogue Etanchéité 2025 | FR, p. 5",
+      "SFS Flachdach-Katalog 2025 | DE, p. 2",
+      "SFS Catalogo Coperture piane 2025 | IT, p. 10",
+      "2024 03 14 SFS EPD isotak, p. 3",
+      "SFS Catalogue Etanchéité 2025 | FR, p. 5",
+      "System and Product Overview FR fastening systems | EN | V4.01, p. 1"
+    ],
+    "model": "apertus-v1-5-70b-thinking",
+    "prompt_version": "ans-v4",
+    "timings_s": {
+      "rewrite": 0.439,
+      "retrieve": 1.131,
+      "generate": 7.139,
+      "total": 9.157
+    },
+    "id": "FS-016",
+    "started": "2026-12-05T14:37:55",
+    "response_time_s": 9.29
+  },
+  {
+    "question": "Ist die BS-6,1×140 aktuell ab Lager verfügbar?",
+    "language": "DE",
+    "type": "answer",
+    "route": null,
+    "answer": "Der Befestiger BS-6,1×140 ist im SFS Flachdach-Katalog 2025 gelistet. Er hat die Artikel-Nr. 1747720 und wird in Packungen zu 250 Stück geliefert [1, 5, 7]. Damit ist er als lagernd verfügbar ausgewiesen.\n\nQuellen: SFS Flachdach-Katalog 2025 | DE, p. 162; SFS Catalogo Coperture piane 2025 | IT, p. 51; SFS Catalogo Coperture piane 2025 | IT, p. 51\n\nKI Konfidenz: Hoch",
+    "body": "Der Befestiger BS-6,1×140 ist im SFS Flachdach-Katalog 2025 gelistet. Er hat die Artikel-Nr. 1747720 und wird in Packungen zu 250 Stück geliefert [1, 5, 7]. Damit ist er als lagernd verfügbar ausgewiesen.",
+    "confidence": "high",
+    "sources": [
+      {
+        "citation": "SFS Flachdach-Katalog 2025 | DE, p. 162",
+        "file": "Catalogues/DE/SFS_Flachdach_Katalog_2025_DE_WEB.pdf",
+        "page": 162
+      },
+      {
+        "citation": "SFS Catalogo Coperture piane 2025 | IT, p. 51",
+        "file": "Catalogues/IT/catalogo fr_2025_10_27_low.pdf",
+        "page": 51
+      },
+      {
+        "citation": "SFS Catalogo Coperture piane 2025 | IT, p. 51",
+        "file": "Catalogues/IT/catalogo fr_2025_10_27_low.pdf",
+        "page": 51
+      }
+    ],
+    "unsupported_numbers": [],
+    "retrieved": [
+      "SFS Flachdach-Katalog 2025 | DE, p. 162",
+      "SFS Flachdach-Katalog 2025 | DE, p. 164",
+      "SFS Flachdach-Katalog 2025 | DE, p. 165",
+      "SFS Flachdach-Katalog 2025 | DE, p. 165",
+      "SFS Catalogo Coperture piane 2025 | IT, p. 51",
+      "SFS Flachdach-Katalog 2025 | DE, p. 164",
+      "SFS Catalogo Coperture piane 2025 | IT, p. 51",
+      "SFS Flachdach-Katalog 2025 | DE, p. 162"
+    ],
+    "model": "apertus-v1-5-70b-thinking",
+    "prompt_version": "ans-v4",
+    "timings_s": {
+      "rewrite": 0.496,
+      "retrieve": 1.018,
+      "generate": 6.687,
+      "total": 8.363
+    },
+    "id": "FS-018",
+    "started": "2026-12-05T14:38:05",
+    "response_time_s": 8.42
+  },
+  {
+    "question": "Welche Ersatzteile gibt es für das IF240 und was kosten sie?",
+    "language": "DE",
+    "type": "not_documented",
+    "route": null,
+    "answer": "Die für das IF240 verfügbaren Ersatzteile sind:  \n- Zubehörsatz (Material-Nr. 690043)  \n- Schraubeinsatz E320-¼\"-25 (Material-Nr. 675725)  \n- Akku BL1850B Makita (Material-Nr. 1689072)  \n- Schnellladegerät DC18RC (Material-Nr. 1689074)  \nDie Preise dieser Ersatzteile sind in den vorliegenden SFS-Dokumenten nicht angegeben.\n\nKI Konfidenz: Mittel",
+    "body": "Die für das IF240 verfügbaren Ersatzteile sind:  \n- Zubehörsatz (Material-Nr. 690043)  \n- Schraubeinsatz E320-¼\"-25 (Material-Nr. 675725)  \n- Akku BL1850B Makita (Material-Nr. 1689072)  \n- Schnellladegerät DC18RC (Material-Nr. 1689074)  \nDie Preise dieser Ersatzteile sind in den vorliegenden SFS-Dokumenten nicht angegeben.",
+    "confidence": "medium",
+    "sources": [],
+    "unsupported_numbers": [],
+    "retrieved": [
+      "Instructions IF240-C-M-IF240-B-M, p. 53",
+      "Instructions IF240-C-M-IF240-B-M, p. 70",
+      "Instructions IF240-C-M-IF240-B-M, p. 68",
+      "Instructions IF240-C-M-IF240-B-M, p. 101",
+      "Flyer IF240-B und IT260-B, p. 1",
+      "Product Sheet IR2-4,8 | EN | V3.01, p. 4",
+      "FR Info 2022 005 New IF240 and IT260 with Makita screwdrivers, p. 3",
+      "SFS Flachdach-Katalog 2025 | DE, p. 230"
+    ],
+    "model": "apertus-v1-5-70b-thinking",
+    "prompt_version": "ans-v4",
+    "timings_s": {
+      "rewrite": 0.412,
+      "retrieve": 0.839,
+      "generate": 34.367,
+      "total": 36.064
+    },
+    "id": "FS-020",
+    "started": "2026-12-05T14:38:13",
+    "response_time_s": 36.28
+  },
+  {
+    "question": "Wie schwer ist ein Karton BS-6,1×300?",
+    "language": "DE",
+    "type": "not_documented",
+    "route": null,
+    "answer": "Das Gewicht eines Kartons BS-6,1×300 ist in den vorliegenden SFS-Dokumenten nicht angegeben. Die Quellen listen lediglich die Packmenge (VPE = 250 Stück) und weitere technische Daten wie Länge und Materialnummer auf.\n\nKI Konfidenz: Mittel",
+    "body": "Das Gewicht eines Kartons BS-6,1×300 ist in den vorliegenden SFS-Dokumenten nicht angegeben. Die Quellen listen lediglich die Packmenge (VPE = 250 Stück) und weitere technische Daten wie Länge und Materialnummer auf.",
+    "confidence": "medium",
+    "sources": [],
+    "unsupported_numbers": [],
+    "retrieved": [
+      "SFS Catalogo Coperture piane 2025 | IT, p. 51",
+      "SFS Flachdach-Katalog 2025 | DE, p. 162",
+      "SFS Flachdach-Katalog 2025 | DE, p. 39",
+      "SFS Flachdach-Katalog 2025 | DE, p. 39",
+      "Product Sheet BS-6,1 | EN | V3.01, p. 2",
+      "SFS Catalogo Coperture piane 2025 | IT, p. 51",
+      "SFS Flachdach-Katalog 2025 | DE, p. 165",
+      "Product Sheet BS-6,1 | EN | V3.01, p. 2"
+    ],
+    "model": "apertus-v1-5-70b-thinking",
+    "prompt_version": "ans-v4",
+    "timings_s": {
+      "rewrite": 0.509,
+      "retrieve": 1.131,
+      "generate": 10.846,
+      "total": 14.882
+    },
+    "id": "FS-021",
+    "started": "2026-12-05T14:38:49",
+    "response_time_s": 15.06
+  },
+  {
+    "question": "Is the BSA fastening system available in the UK?",
+    "language": "EN",
+    "type": "answer",
+    "route": null,
+    "answer": "Yes, the BSA fastening system is available. According to source [1], \"All products are readily available on stock\". The system is part of SFS's global product portfolio, as confirmed by sources [5], [6], [7] and [8].\n\nSources: 2023-001 FR-Info BSA Fastening System Market Launch, p. 2; SFS Catalogo Coperture piane 2025 | IT, p. 68; System and Product Overview FR fastening systems | EN | V4.01, p. 1; SFS Flachdach-Katalog 2025 | DE, p. 10; SFS Flachdach-Katalog 2025 | DE, p. 2\n\nAI confidence: High",
+    "body": "Yes, the BSA fastening system is available. According to source [1], \"All products are readily available on stock\". The system is part of SFS's global product portfolio, as confirmed by sources [5], [6], [7] and [8].",
+    "confidence": "high",
+    "sources": [
+      {
+        "citation": "2023-001 FR-Info BSA Fastening System Market Launch, p. 2",
+        "file": "FR Infos/2023/2023_001 BSA Fastening System Market Launch/2023-001_FR-Info_BSA Fastening System Market Launch.pdf",
+        "page": 2
+      },
+      {
+        "citation": "SFS Catalogo Coperture piane 2025 | IT, p. 68",
+        "file": "Catalogues/IT/catalogo fr_2025_10_27_low.pdf",
+        "page": 68
+      },
+      {
+        "citation": "System and Product Overview FR fastening systems | EN | V4.01, p. 1",
+        "file": "Product Sheets/01 System & Product Overview/System and Product Overview_FR fastening systems_EN_V4.01.pdf",
+        "page": 1
+      },
+      {
+        "citation": "SFS Flachdach-Katalog 2025 | DE, p. 10",
+        "file": "Catalogues/DE/SFS_Flachdach_Katalog_2025_DE_WEB.pdf",
+        "page": 10
+      },
+      {
+        "citation": "SFS Flachdach-Katalog 2025 | DE, p. 2",
+        "file": "Catalogues/DE/SFS_Flachdach_Katalog_2025_DE_WEB.pdf",
+        "page": 2
+      }
+    ],
+    "unsupported_numbers": [],
+    "retrieved": [
+      "2023-001 FR-Info BSA Fastening System Market Launch, p. 2",
+      "2024 03 14 SFS EPD isotak, p. 3",
+      "2024 03 14 SFS EPD isotak, p. 4",
+      "2024 03 14 SFS EPD isoweld, p. 4",
+      "SFS Catalogo Coperture piane 2025 | IT, p. 68",
+      "System and Product Overview FR fastening systems | EN | V4.01, p. 1",
+      "SFS Flachdach-Katalog 2025 | DE, p. 10",
+      "SFS Flachdach-Katalog 2025 | DE, p. 2"
+    ],
+    "model": "apertus-v1-5-70b-thinking",
+    "prompt_version": "ans-v4",
+    "timings_s": {
+      "rewrite": 1.354,
+      "retrieve": 1.564,
+      "generate": 11.835,
+      "total": 15.988
+    },
+    "id": "FS-022",
+    "started": "2026-12-05T14:39:04",
+    "response_time_s": 16.14
+  },
+  {
+    "question": "Welche Mindestbestellmenge gilt für die TPA50n?",
+    "language": "DE",
+    "type": "not_documented",
+    "route": null,
+    "answer": "Die Frage nach der Mindestbestellmenge für die TPA50n ist in den vorliegenden SFS-Dokumenten nicht dokumentiert. Die Quellen geben lediglich die Standardpackmengen für die einzelnen Längenvarianten (z. B. 1500 Stück, 1000 Stück, 500 Stück) an, jedoch keine Mindestbestellmenge. Für solche Bestellbedingungen wenden Sie sich bitte an den SFS Kundenservice.\n\nKI Konfidenz: Mittel",
+    "body": "Die Frage nach der Mindestbestellmenge für die TPA50n ist in den vorliegenden SFS-Dokumenten nicht dokumentiert. Die Quellen geben lediglich die Standardpackmengen für die einzelnen Längenvarianten (z. B. 1500 Stück, 1000 Stück, 500 Stück) an, jedoch keine Mindestbestellmenge. Für solche Bestellbedingungen wenden Sie sich bitte an den SFS Kundenservice.",
+    "confidence": "medium",
+    "sources": [],
+    "unsupported_numbers": [],
+    "retrieved": [
+      "Product Sheet Sarnafast SBF-6,0 | EN | V3.01, p. 4",
+      "SFS Catalogue Etanchéité 2025 | FR, p. 49",
+      "Product Sheet TIA-T25-6,3 | EN | V3.01, p. 4",
+      "SFS Catalogue Etanchéité 2025 | FR, p. 43",
+      "Product Sheet TPA50n | EN | V3.01, p. 2",
+      "Product Sheet TPA50n | EN | V3.01, p. 2",
+      "Product Sheet BS-4,8 | EN | V3.01, p. 4",
+      "Product Sheet TI-T25-6,3 | EN | V3.01, p. 4"
+    ],
+    "model": "apertus-v1-5-70b-thinking",
+    "prompt_version": "ans-v4",
+    "timings_s": {
+      "rewrite": 0.714,
+      "retrieve": 1.316,
+      "generate": 38.523,
+      "total": 41.759
+    },
+    "id": "FS-023",
+    "started": "2026-12-05T14:39:21",
+    "response_time_s": 41.9
+  },
+  {
+    "question": "Kann die Sarnafil AT-25 mit isoweld genutzt werden?",
+    "language": "DE",
+    "type": "not_documented",
+    "route": null,
+    "answer": "Die Kompatibilität der Dachbahn Sarnafil AT-25 mit dem isoweld® System ist in den vorliegenden SFS Dokumenten nicht dokumentiert. Das isoweld® System ist laut Quellen grundsätzlich mit Dachbahnen auf Basis von PVC, FPO/TPO und EPDM einsetzbar [5] [8]. Für die spezifische Dachbahn Sarnafil AT-25 liegen keine Angaben vor.\n\nQuellen: 2024 03 14 SFS EPD isoweld, p. 3; SFS Catalogo Coperture piane 2025 | IT, p. 11\n\nKI Konfidenz: Mittel",
+    "body": "Die Kompatibilität der Dachbahn Sarnafil AT-25 mit dem isoweld® System ist in den vorliegenden SFS Dokumenten nicht dokumentiert. Das isoweld® System ist laut Quellen grundsätzlich mit Dachbahnen auf Basis von PVC, FPO/TPO und EPDM einsetzbar [5] [8]. Für die spezifische Dachbahn Sarnafil AT-25 liegen keine Angaben vor.",
+    "confidence": "medium",
+    "sources": [
+      {
+        "citation": "2024 03 14 SFS EPD isoweld, p. 3",
+        "file": "EPDs/2024_03_14 SFS_EPD_isoweld.pdf",
+        "page": 3
+      },
+      {
+        "citation": "SFS Catalogo Coperture piane 2025 | IT, p. 11",
+        "file": "Catalogues/IT/catalogo fr_2025_10_27_low.pdf",
+        "page": 11
+      }
+    ],
+    "unsupported_numbers": [],
+    "retrieved": [
+      "2024 03 14 SFS EPD isoweld, p. 4",
+      "SFS Flachdach-Katalog 2025 | DE, p. 120",
+      "SFS Flachdach-Katalog 2025 | DE, p. 11",
+      "SFS Flachdach-Katalog 2025 | DE, p. 25",
+      "2024 03 14 SFS EPD isoweld, p. 3",
+      "SFS Flachdach-Katalog 2025 | DE, p. 10",
+      "SFS Flachdach-Katalog 2025 | DE, p. 121",
+      "SFS Catalogo Coperture piane 2025 | IT, p. 11"
+    ],
+    "model": "apertus-v1-5-70b-thinking",
+    "prompt_version": "ans-v4",
+    "timings_s": {
+      "rewrite": 0.593,
+      "retrieve": 0.998,
+      "generate": 7.093,
+      "total": 9.872
+    },
+    "id": "FS-025",
+    "started": "2026-12-05T14:40:02",
+    "response_time_s": 10.01
+  },
+  {
+    "question": "Welche Befestiger nehme ich für 120 mm Dämmung auf Bimsbeton?",
+    "language": "DE",
+    "type": "answer",
+    "route": null,
+    "answer": "Für Bimsbeton wird der Befestiger FB-S-T25-7,5 empfohlen [6]. Da Bimsbeton ein poröser Untergrund ist, wird Edelstahl aufgrund der Korrosionsbeständigkeit bevorzugt [2]. Für die konkrete Auswahl der Länge und Anzahl der Befestiger ist eine Windlastberechnung erforderlich, die Sie über das Formular auf Seite 244 anfordern können [2].\n\nQuellen: SFS Flachdach-Katalog 2025 | DE, p. 6; SFS Flachdach-Katalog 2025 | DE, p. 204\n\nKI Konfidenz: Hoch",
+    "body": "Für Bimsbeton wird der Befestiger FB-S-T25-7,5 empfohlen [6]. Da Bimsbeton ein poröser Untergrund ist, wird Edelstahl aufgrund der Korrosionsbeständigkeit bevorzugt [2]. Für die konkrete Auswahl der Länge und Anzahl der Befestiger ist eine Windlastberechnung erforderlich, die Sie über das Formular auf Seite 244 anfordern können [2].",
+    "confidence": "high",
+    "sources": [
+      {
+        "citation": "SFS Flachdach-Katalog 2025 | DE, p. 6",
+        "file": "Catalogues/DE/SFS_Flachdach_Katalog_2025_DE_WEB.pdf",
+        "page": 6
+      },
+      {
+        "citation": "SFS Flachdach-Katalog 2025 | DE, p. 204",
+        "file": "Catalogues/DE/SFS_Flachdach_Katalog_2025_DE_WEB.pdf",
+        "page": 204
+      }
+    ],
+    "unsupported_numbers": [],
+    "retrieved": [
+      "SFS Flachdach-Katalog 2025 | DE, p. 125",
+      "SFS Flachdach-Katalog 2025 | DE, p. 6",
+      "SFS Flachdach-Katalog 2025 | DE, p. 163",
+      "SFS Flachdach-Katalog 2025 | DE, p. 160",
+      "SFS Flachdach-Katalog 2025 | DE, p. 162",
+      "SFS Flachdach-Katalog 2025 | DE, p. 204",
+      "SFS Flachdach-Katalog 2025 | DE, p. 202",
+      "SFS Flachdach-Katalog 2025 | DE, p. 159"
+    ],
+    "model": "apertus-v1-5-70b-thinking",
+    "prompt_version": "ans-v4",
+    "timings_s": {
+      "rewrite": 0.704,
+      "retrieve": 1.316,
+      "generate": 24.966,
+      "total": 27.788
+    },
+    "id": "FS-026",
+    "started": "2026-12-05T14:40:12",
+    "response_time_s": 27.93
+  },
+  {
+    "question": "Can I use an EJOT tube washer with the BS-6,1?",
+    "language": "EN",
+    "type": "not_documented",
+    "route": null,
+    "answer": "The SFS documents do not mention EJOT tube washers or provide compatibility information for them with the BS-6,1 fastener. The listed compatible washers are SFS-specific (e.g., FI-P-6,8, MW-40-F, IRD-82x40, Sarnabar Tube SBT-20 + Sarnabar). This information is not documented in the provided sources.\n\nAI confidence: Medium",
+    "body": "The SFS documents do not mention EJOT tube washers or provide compatibility information for them with the BS-6,1 fastener. The listed compatible washers are SFS-specific (e.g., FI-P-6,8, MW-40-F, IRD-82x40, Sarnabar Tube SBT-20 + Sarnabar). This information is not documented in the provided sources.",
+    "confidence": "medium",
+    "sources": [],
+    "unsupported_numbers": [],
+    "retrieved": [
+      "K19-6029 Expertise Rev1, p. 5",
+      "Product Sheet BS-6,1 | EN | V3.01, p. 3",
+      "Product Sheet BS-6,1 | EN | V3.01, p. 4",
+      "K19-6029 Expertise Rev1, p. 4",
+      "Product Sheet BS-S-6,1 | EN | V3.01, p. 3",
+      "K16-6071 SFS-Flachdachbefestiger Gutachten Rev-1 unterschrieben, p. 5",
+      "K16-6071 SFS-Flachdachbefestiger Gutachten Rev-1 unterschrieben, p. 2",
+      "K16-6071 SFS-Flachdachbefestiger Gutachten Rev-1 unterschrieben, p. 3"
+    ],
+    "model": "apertus-v1-5-70b-thinking",
+    "prompt_version": "ans-v4",
+    "timings_s": {
+      "rewrite": 0.545,
+      "retrieve": 1.538,
+      "generate": 7.579,
+      "total": 10.38
+    },
+    "id": "FS-028",
+    "started": "2026-12-05T14:40:40",
+    "response_time_s": 10.58
+  },
+  {
+    "question": "Kann ich die BS-6,1 auch in Aluminium-Trapezblech setzen?",
+    "language": "DE",
+    "type": "not_documented",
+    "route": null,
+    "answer": "Die SFS-Dokumente nennen für den Befestiger BS-6,1 keine Aluminium-Trapezbleche als zulässigen Untergrund. Er wird für Stahl, Holz und Holzpaneele angegeben. Ob er für Aluminium-Trapezbleche geeignet ist, ist in den vorliegenden Quellen nicht dokumentiert.\n\nKI Konfidenz: Mittel",
+    "body": "Die SFS-Dokumente nennen für den Befestiger BS-6,1 keine Aluminium-Trapezbleche als zulässigen Untergrund. Er wird für Stahl, Holz und Holzpaneele angegeben. Ob er für Aluminium-Trapezbleche geeignet ist, ist in den vorliegenden Quellen nicht dokumentiert.",
+    "confidence": "medium",
+    "sources": [],
+    "unsupported_numbers": [],
+    "retrieved": [
+      "SFS Flachdach-Katalog 2025 | DE, p. 19",
+      "Product Sheet BS-6,1 | EN | V3.01, p. 4",
+      "SFS Catalogo Coperture piane 2025 | IT, p. 184",
+      "Product Sheet BS-S-6,1 | EN | V3.01, p. 3",
+      "Product Sheet BS-6,1 | EN | V3.01, p. 3",
+      "System and Product Overview FR fastening systems | EN | V4.01, p. 1",
+      "System and Product Overview FR fastening systems | EN | V4.01, p. 1",
+      "SFS Catalogo Coperture piane 2025 | IT, p. 153"
+    ],
+    "model": "apertus-v1-5-70b-thinking",
+    "prompt_version": "ans-v4",
+    "timings_s": {
+      "rewrite": 0.478,
+      "retrieve": 0.838,
+      "generate": 11.794,
+      "total": 13.649
+    },
+    "id": "FS-031",
+    "started": "2026-12-05T14:40:51",
+    "response_time_s": 13.71
+  },
+  {
+    "question": "Welche Schraube brauche ich?",
+    "language": "DE",
+    "type": "clarify",
+    "route": null,
+    "answer": "Die Frage ist ohne Angaben zum Untergrund (z. B. Stahlblech, Beton, Holz), zur Isolationsstärke, zum Membrantyp oder zu den Lastanforderungen zu ungenau. Die Quellen nennen drei Systeme (isotak, isoweld, isofast) mit unterschiedlichen Komponenten und Schraubenabmessungen (Durchmesser 4,8–8,0 mm, Längen 20–730 mm für isotak; 4,8–8,0 mm, Längen 40–730 mm für isoweld), aber keine Auswahltabelle für ein konkretes Projekt. Die ETA‑Dokumente empfehlen, die Hersteller‑Tabellen in Anhang 2 zu Rate zu ziehen und die Befestigung gemäß Hersteller‑Anweisungen auszuführen. Ohne weitere Projektinformationen kann keine spezifische Schraube empfohlen werden. Bitte geben Sie Untergrund, Isolationsstärke und Lastanforderungen an, damit eine passende Auswahl getroffen werden kann.\n\nKI Konfidenz: Mittel",
+    "body": "Die Frage ist ohne Angaben zum Untergrund (z. B. Stahlblech, Beton, Holz), zur Isolationsstärke, zum Membrantyp oder zu den Lastanforderungen zu ungenau. Die Quellen nennen drei Systeme (isotak, isoweld, isofast) mit unterschiedlichen Komponenten und Schraubenabmessungen (Durchmesser 4,8–8,0 mm, Längen 20–730 mm für isotak; 4,8–8,0 mm, Längen 40–730 mm für isoweld), aber keine Auswahltabelle für ein konkretes Projekt. Die ETA‑Dokumente empfehlen, die Hersteller‑Tabellen in Anhang 2 zu Rate zu ziehen und die Befestigung gemäß Hersteller‑Anweisungen auszuführen. Ohne weitere Projektinformationen kann keine spezifische Schraube empfohlen werden. Bitte geben Sie Untergrund, Isolationsstärke und Lastanforderungen an, damit eine passende Auswahl getroffen werden kann.",
+    "confidence": "medium",
+    "sources": [],
+    "unsupported_numbers": [],
+    "retrieved": [
+      "2024 03 14 SFS EPD isotak, p. 4",
+      "2024 03 14 SFS EPD isofast, p. 4",
+      "2024 03 14 SFS EPD isoweld, p. 4",
+      "ETA 23-0859-v2-2026-04-14, p. 2",
+      "ETA 23-0859-v1-2024-03-19, p. 2",
+      "2024 03 14 SFS EPD isotak, p. 3",
+      "2024 03 14 SFS EPD isoweld, p. 3",
+      "SFS Flachdach-Katalog 2025 | DE, p. 134"
+    ],
+    "model": "apertus-v1-5-70b-thinking",
+    "prompt_version": "ans-v4",
+    "timings_s": {
+      "rewrite": 16.979,
+      "retrieve": 0.951,
+      "generate": 12.767,
+      "total": 30.837
+    },
+    "id": "FS-033",
+    "started": "2026-12-05T14:41:05",
+    "response_time_s": 30.9
+  },
+  {
+    "question": "Welche Schraube nehme ich für 270 mm Dämmung auf Holz bei einer Sanierung?",
+    "language": "DE",
+    "type": "clarify",
+    "route": null,
+    "answer": "Die Frage nennt keinen konkreten Produktcode oder keine spezifische Schraubenbezeichnung. Keine der Quellen enthält eine Auswahl- oder Berechnungstabelle, die eine Schraube für genau 270 mm Gesamtabstand auf Holz bei einer Sanierung vorschlägt. Die Quellen listen Längen wie 25, 35, 45 und 55 mm auf, aber keine für 270 mm. Für eine konkrete Empfehlung wenden Sie sich bitte an den SFS technischen Support mit Angabe der genauen Aufbauhöhe und des Holzuntergrunds.\n\nKI Konfidenz: Mittel",
+    "body": "Die Frage nennt keinen konkreten Produktcode oder keine spezifische Schraubenbezeichnung. Keine der Quellen enthält eine Auswahl- oder Berechnungstabelle, die eine Schraube für genau 270 mm Gesamtabstand auf Holz bei einer Sanierung vorschlägt. Die Quellen listen Längen wie 25, 35, 45 und 55 mm auf, aber keine für 270 mm. Für eine konkrete Empfehlung wenden Sie sich bitte an den SFS technischen Support mit Angabe der genauen Aufbauhöhe und des Holzuntergrunds.",
+    "confidence": "medium",
+    "sources": [],
+    "unsupported_numbers": [],
+    "retrieved": [
+      "06 Chapter 06 FR Int 03.02.2017, p. 27",
+      "2024 03 14 SFS EPD isotak, p. 4",
+      "2024 03 14 SFS EPD isoweld, p. 4",
+      "06 Chapter 06 FR Int 03.02.2017, p. 14",
+      "06 Chapter 06 FR Int 03.02.2017, p. 16",
+      "2024 03 14 SFS EPD isofast, p. 4",
+      "06 Chapter 06 FR Int 03.02.2017, p. 15",
+      "06 Chapter 06 FR Int 03.02.2017, p. 25"
+    ],
+    "model": "apertus-v1-5-70b-thinking",
+    "prompt_version": "ans-v4",
+    "timings_s": {
+      "rewrite": 1.274,
+      "retrieve": 1.396,
+      "generate": 9.93,
+      "total": 12.981
+    },
+    "id": "FS-034",
+    "started": "2026-12-05T14:41:36",
+    "response_time_s": 13.03
+  },
+  {
+    "question": "Which stress plate should I use?",
+    "language": "EN",
+    "type": "clarify",
+    "route": null,
+    "answer": "The question does not specify the deck type (rigid or non-rigid), the fastener system, the membrane type, or the application. The SFS documents list several stress plates for different scenarios:\n- MW-40-R Ø 40 mm for non-rigid surfaces and waterproof membranes [2][3][4][5]\n- FI-P-6,8 Ø 80 mm for PVC, TPO/FPO, and EPDM membranes and insulation boards [2][3][4][5][7][8]\n- BSA-P-50 Ø 50 mm for waterproof membrane or insulation [6]\n- BSA-P-70x70 70x70 mm for insulation [6]\n- IRD-82×40 82×40 mm for non-rigid surfaces and waterproof membranes/insulation [7][8]\n- IF/IG-C-82×40 convex 82×40 mm for rigid surfaces and waterproof membranes/insulation [7][8]\n- ID-70×70 70×70 mm for non-rigid surfaces and insulation boards [7]\n- MW-40-LBS convex Ø 40 mm for rigid surfaces and waterproof membranes with LBS fasteners [7][8]\n\nPlease provide the deck type, fastener system, membrane type, and application to receive a specific recommendation.\n\nSources: Product Sheet BS-S-4,8 | EN | V3.01, p. 3; Product Sheet BS-6,1 | EN | V3.01, p. 3; Product Sheet BS-S-6,1 | EN | V3.01, p. 3; Product Sheet BS3-4,8 | EN | V3.01, p. 3; Draft Product Sheet FI-R-20, p. 2; Product Sheet LBS-S-8,0 | EN | V3.01, p. 3; Product Sheet LBS-8,0 | EN | V3.01, p. 3\n\nAI confidence: Medium",
+    "body": "The question does not specify the deck type (rigid or non-rigid), the fastener system, the membrane type, or the application. The SFS documents list several stress plates for different scenarios:\n- MW-40-R Ø 40 mm for non-rigid surfaces and waterproof membranes [2][3][4][5]\n- FI-P-6,8 Ø 80 mm for PVC, TPO/FPO, and EPDM membranes and insulation boards [2][3][4][5][7][8]\n- BSA-P-50 Ø 50 mm for waterproof membrane or insulation [6]\n- BSA-P-70x70 70x70 mm for insulation [6]\n- IRD-82×40 82×40 mm for non-rigid surfaces and waterproof membranes/insulation [7][8]\n- IF/IG-C-82×40 convex 82×40 mm for rigid surfaces and waterproof membranes/insulation [7][8]\n- ID-70×70 70×70 mm for non-rigid surfaces and insulation boards [7]\n- MW-40-LBS convex Ø 40 mm for rigid surfaces and waterproof membranes with LBS fasteners [7][8]\n\nPlease provide the deck type, fastener system, membrane type, and application to receive a specific recommendation.",
+    "confidence": "medium",
+    "sources": [
+      {
+        "citation": "Product Sheet BS-S-4,8 | EN | V3.01, p. 3",
+        "file": "Product Sheets/02 Fasteners/BS-S-4.8_Product Sheet_EN_V3.01.pdf",
+        "page": 3
+      },
+      {
+        "citation": "Product Sheet BS-6,1 | EN | V3.01, p. 3",
+        "file": "Product Sheets/02 Fasteners/BS-6.1_Product Sheet_EN_V3.01.pdf",
+        "page": 3
+      },
+      {
+        "citation": "Product Sheet BS-S-6,1 | EN | V3.01, p. 3",
+        "file": "Product Sheets/02 Fasteners/BS-S-6.1_Product Sheet_EN_V3.01.pdf",
+        "page": 3
+      },
+      {
+        "citation": "Product Sheet BS3-4,8 | EN | V3.01, p. 3",
+        "file": "Product Sheets/02 Fasteners/BS3-4.8_Product Sheet_EN_V3.01.pdf",
+        "page": 3
+      },
+      {
+        "citation": "Draft Product Sheet FI-R-20, p. 2",
+        "file": "FR Infos/2019/2019_006 Next Generation PA Sleeves/Draft_Product Sheet_FI-R-20.pdf",
+        "page": 2
+      },
+      {
+        "citation": "Product Sheet LBS-S-8,0 | EN | V3.01, p. 3",
+        "file": "Product Sheets/02 Fasteners/LBS-S-8.0_Product Sheet_EN_V3.01.pdf",
+        "page": 3
+      },
+      {
+        "citation": "Product Sheet LBS-8,0 | EN | V3.01, p. 3",
+        "file": "Product Sheets/02 Fasteners/LBS-8.0_Product Sheet_EN_V3.01.pdf",
+        "page": 3
+      }
+    ],
+    "unsupported_numbers": [],
+    "retrieved": [
+      "FR Info 001 2021 New ETA-08 0262 Flat Roof fasteners, Document body, paragraph 13",
+      "Product Sheet BS-S-4,8 | EN | V3.01, p. 3",
+      "Product Sheet BS-6,1 | EN | V3.01, p. 3",
+      "Product Sheet BS-S-6,1 | EN | V3.01, p. 3",
+      "Product Sheet BS3-4,8 | EN | V3.01, p. 3",
+      "Draft Product Sheet FI-R-20, p. 2",
+      "Product Sheet LBS-S-8,0 | EN | V3.01, p. 3",
+      "Product Sheet LBS-8,0 | EN | V3.01, p. 3"
+    ],
+    "model": "apertus-v1-5-70b-thinking",
+    "prompt_version": "ans-v4",
+    "timings_s": {
+      "rewrite": 2.001,
+      "retrieve": 1.032,
+      "generate": 32.471,
+      "total": 35.8
+    },
+    "id": "FS-035",
+    "started": "2026-12-05T14:41:49",
+    "response_time_s": 35.85
+  },
+  {
+    "question": "Welche Tülle passt auf die IR2-4,8?",
+    "language": "DE",
+    "type": "not_documented",
+    "route": null,
+    "answer": "Die SFS-Kataloge listen für die Befestiger IR2-4,8 und IR2-S-4,8 in den Kombinationstabellen (z. B. [1] S. 159, [4] S. 213) unter „Tülle“ lediglich ein „–“, d. h. es wird keine spezifische Tülle genannt. Welche Tülle passt, ist in den vorliegenden SFS‑Dokumenten nicht dokumentiert.\n\nQuellen: SFS Flachdach-Katalog 2025 | DE, p. 159; SFS Flachdach-Katalog 2025 | DE, p. 213\n\nKI Konfidenz: Mittel",
+    "body": "Die SFS-Kataloge listen für die Befestiger IR2-4,8 und IR2-S-4,8 in den Kombinationstabellen (z. B. [1] S. 159, [4] S. 213) unter „Tülle“ lediglich ein „–“, d. h. es wird keine spezifische Tülle genannt. Welche Tülle passt, ist in den vorliegenden SFS‑Dokumenten nicht dokumentiert.",
+    "confidence": "medium",
+    "sources": [
+      {
+        "citation": "SFS Flachdach-Katalog 2025 | DE, p. 159",
+        "file": "Catalogues/DE/SFS_Flachdach_Katalog_2025_DE_WEB.pdf",
+        "page": 159
+      },
+      {
+        "citation": "SFS Flachdach-Katalog 2025 | DE, p. 213",
+        "file": "Catalogues/DE/SFS_Flachdach_Katalog_2025_DE_WEB.pdf",
+        "page": 213
+      }
+    ],
+    "unsupported_numbers": [],
+    "retrieved": [
+      "SFS Flachdach-Katalog 2025 | DE, p. 159",
+      "SFS Flachdach-Katalog 2025 | DE, p. 27",
+      "SFS Flachdach-Katalog 2025 | DE, p. 159",
+      "SFS Flachdach-Katalog 2025 | DE, p. 213",
+      "Product Sheet IR2-4,8 | EN | V3.01, p. 3",
+      "SFS Flachdach-Katalog 2025 | DE, p. 73",
+      "SFS Flachdach-Katalog 2025 | DE, p. 73",
+      "Product Sheet IR2-S-4,8 | EN | V3.01, p. 3"
+    ],
+    "model": "apertus-v1-5-70b-thinking",
+    "prompt_version": "ans-v4",
+    "timings_s": {
+      "rewrite": 0.358,
+      "retrieve": 0.74,
+      "generate": 10.466,
+      "total": 11.635
+    },
+    "id": "FS-037",
+    "started": "2026-12-05T14:42:24",
+    "response_time_s": 11.69
+  },
+  {
+    "question": "The RP50n works with the ACS-N-6,1, right?",
+    "language": "EN",
+    "type": "not_documented",
+    "route": null,
+    "answer": "The SFS documents do not state that the RP50n works with the ACS-N-6,1. ACS-N-6,1 is listed in source [5] and [6] as compatible with ASTL50 and ASTL75 sleeves, not with RP50n. The compatibility of RP50n is described in source [1], [2] and [7] but does not include ACS-N-6,1. Therefore, this specific combination is not documented in the provided sources.\n\nSources: Product Sheet BS-S-6,1 | EN | V3.01, p. 3; Product Sheet BS-6,1 | EN | V3.01, p. 3; System and Product Overview FR fastening systems | EN | V4.01, p. 1; WD-15 dt-en 1025 Fastener ACS-N-6 1, p. 2; Product Sheet Sarnafast SBF-6,0 | EN | V3.01, p. 4\n\nAI confidence: Medium",
+    "body": "The SFS documents do not state that the RP50n works with the ACS-N-6,1. ACS-N-6,1 is listed in source [5] and [6] as compatible with ASTL50 and ASTL75 sleeves, not with RP50n. The compatibility of RP50n is described in source [1], [2] and [7] but does not include ACS-N-6,1. Therefore, this specific combination is not documented in the provided sources.",
+    "confidence": "medium",
+    "sources": [
+      {
+        "citation": "Product Sheet BS-S-6,1 | EN | V3.01, p. 3",
+        "file": "Product Sheets/02 Fasteners/BS-S-6.1_Product Sheet_EN_V3.01.pdf",
+        "page": 3
+      },
+      {
+        "citation": "Product Sheet BS-6,1 | EN | V3.01, p. 3",
+        "file": "Product Sheets/02 Fasteners/BS-6.1_Product Sheet_EN_V3.01.pdf",
+        "page": 3
+      },
+      {
+        "citation": "System and Product Overview FR fastening systems | EN | V4.01, p. 1",
+        "file": "Product Sheets/01 System & Product Overview/System and Product Overview_FR fastening systems_EN_V4.01.pdf",
+        "page": 1
+      },
+      {
+        "citation": "WD-15 dt-en 1025 Fastener ACS-N-6 1, p. 2",
+        "file": "Warranties/15 Years/Fasteners/WD-15_dt-en_1025_Fastener_ACS-N-6_1.pdf",
+        "page": 2
+      },
+      {
+        "citation": "Product Sheet Sarnafast SBF-6,0 | EN | V3.01, p. 4",
+        "file": "Product Sheets/06 Sika Private Label/Sarnafast SBF-6.0_Product Sheet_EN_V3.01.pdf",
+        "page": 4
+      }
+    ],
+    "unsupported_numbers": [],
+    "retrieved": [
+      "Product Sheet BS-S-6,1 | EN | V3.01, p. 3",
+      "Product Sheet BS-6,1 | EN | V3.01, p. 3",
+      "Product Sheet BS-4,8 | EN | V3.01, p. 3",
+      "ETA 23-0859-v2-2026-04-14, p. 5",
+      "System and Product Overview FR fastening systems | EN | V4.01, p. 1",
+      "WD-15 dt-en 1025 Fastener ACS-N-6 1, p. 2",
+      "Product Sheet Sarnafast SBF-6,0 | EN | V3.01, p. 4",
+      "WD-15 dt-en 1025 Fastener ACS-N-6 1, p. 1"
+    ],
+    "model": "apertus-v1-5-70b-thinking",
+    "prompt_version": "ans-v4",
+    "timings_s": {
+      "rewrite": 0.479,
+      "retrieve": 1.063,
+      "generate": 36.853,
+      "total": 38.627
+    },
+    "id": "FS-039",
+    "started": "2026-12-05T14:42:36",
+    "response_time_s": 38.68
+  },
+  {
+    "question": "Sarnafil TS77-15E has an isoweld pull-through design value of 1200 N, correct?",
+    "language": "EN",
+    "type": "not_documented",
+    "route": null,
+    "answer": "The SFS documents do not state a pull-through design value of 1200 N for Sarnafil TS77-15E. For this membrane, the calculated pull-through design values are approximately 953–955 N, and the limited pull-through design value is 800 N [1, 3].\n\nSources: isoweld Pull-through Values, Sheet 'Values', A96:N96; Update Regulations for pull-through values, Slide 4\n\nAI confidence: Medium",
+    "body": "The SFS documents do not state a pull-through design value of 1200 N for Sarnafil TS77-15E. For this membrane, the calculated pull-through design values are approximately 953–955 N, and the limited pull-through design value is 800 N [1, 3].",
+    "confidence": "medium",
+    "sources": [
+      {
+        "citation": "isoweld Pull-through Values, Sheet 'Values', A96:N96",
+        "file": "isoweld Pull-through Values/isoweld Pull-through Values.xlsx",
+        "page": null
+      },
+      {
+        "citation": "Update Regulations for pull-through values, Slide 4",
+        "file": "FR Infos/2016/2016_012_Regulations and update design values/Update_Regulations for pull-through values.pptx",
+        "page": null
+      }
+    ],
+    "unsupported_numbers": [],
+    "retrieved": [
+      "isoweld Pull-through Values, Sheet 'Values', A96:N96",
+      "FR-Info 2018 003 isoweld Small Scale Pull-through Tests, p. 1",
+      "Update Regulations for pull-through values, Slide 4",
+      "isoweld Pull-through Values, Sheet 'Values', A8:N8",
+      "2024 03 14 SFS EPD isoweld, p. 3"
+    ],
+    "model": "apertus-v1-5-70b-thinking",
+    "prompt_version": "ans-v4",
+    "timings_s": {
+      "rewrite": 0.586,
+      "retrieve": 0.772,
+      "generate": 8.121,
+      "total": 9.787
+    },
+    "id": "FS-040",
+    "started": "2026-12-05T14:43:15",
+    "response_time_s": 9.83
+  }
+]
