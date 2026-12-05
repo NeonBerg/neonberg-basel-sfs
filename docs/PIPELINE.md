@@ -1,6 +1,7 @@
 # NeonBerg SFS assistant: retrieval pipeline, setup and findings
 
-Status as of **4 Dec 2026, ~22:00 CET** (Hack Apertus Basel; submission Sat 5 Dec, 14:30).
+Status as of **5 Dec 2026, ~09:45 CET** (Hack Apertus Basel; submission Sat 5 Dec, 14:30).
+Presentation-ready overview of everything below, with final test results: [`PROJECT_SUMMARY.md`](PROJECT_SUMMARY.md).
 
 | Part | Status |
 |---|---|
@@ -15,7 +16,9 @@ Status as of **4 Dec 2026, ~22:00 CET** (Hack Apertus Basel; submission Sat 5 De
 | Cross-language retrieval eval on Sid's generated set (`eval_multilingual`) | Done 5 Dec; see §9 |
 | Retrieval evaluation (`eval_retrieval`, `diag_retrieval`) | Done |
 | Apertus answer step (`answer`), retrieval server (`server`), batch runner (`batch`), end-to-end eval (`eval_answers`) | Done, first version; see §8 |
-| Demo UI, technical report, prompt fixes from §8.4 | Next |
+| Freeze (`freeze-v5`) + final runs: official test set (5) and Sid's augmented test set (143), `eval_answers --set test|aug-test` | Done 5 Dec; see §10 |
+| Reasoning model (`apertus-v1-5-70b-thinking`) with REASONING/ANSWER format + fallback | Done 5 Dec; see §10 |
+| Demo UI, technical report, video, pitch deck | Next |
 
 ---
 
@@ -399,3 +402,21 @@ Sid's 382 questions are the steadier signal. Raw results: `artifacts/eval_answer
   variant (e.g. IR2-S-4,8x180: 1258202 in the catalogue): worth asking SFS which one is current.
 - Not yet run on Sid's held-out 143-question test split as a final check.
 - 70 image-only files are not indexed (captioning deferred; Apertus vision invented table numbers in a test).
+
+---
+
+## 10. Final test runs and reasoning (5 Dec)
+
+Full tables and discussion: [`PROJECT_SUMMARY.md`](PROJECT_SUMMARY.md) §9.3–9.4.
+
+- Frozen version (tag `freeze-v5`): official test 5/5 answer type (FS-010 wrong: DoP pp. 1–2 not indexed);
+  augmented test 119/143 answer type, gold page 74/98, p50 3.0 s. Clarifying questions 0/10, material numbers
+  21/31 (catalogue vs product-sheet numbers), 16–18 answers in the wrong language.
+- `apertus-v1-5-70b-thinking` reasons only when told to, and with our long prompt writes the reasoning as plain
+  text. With the REASONING/ANSWER output format (`answer.REASONING_FORMAT`, `split_reasoning`): 135/143 answer
+  type, 3 wrong-language answers, p50 8.7 s / p95 16.2 s (8 parallel). Facts unchanged (0.57).
+- Fallback: a reply > 8,000 characters (runaway reasoning hitting the 4,000-token limit), without an answer, or
+  with reasoning in the answer is answered again by the non-thinking 70B with the frozen prompt (4 of 147 replies).
+- Switch: `LLM_NAME=apertus-v1-5-70b-thinking` (or `APERTUS_MODEL` in `.env`). Eval: `eval_answers --set
+  dev|test|aug-test --workers N` (`--workers 1` to measure response time).
+

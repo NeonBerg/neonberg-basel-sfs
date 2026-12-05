@@ -1,0 +1,10 @@
+{
+ "_note": "Gold pages for the 5 official test questions (practice_set/SFS_test_set_5.jsonl), from their 'Source of truth'. Used only for the one final test run (python -m sfs_rag.eval_answers --set test), never for tuning. file = substring of the record file path; page = 1-based page (null for spreadsheets).",
+ "questions": [
+  {"id": "FS-007", "expect": "answer", "gold": [{"file": "Hardboard pre-drilling recommendations_Knauf_Aquapanel", "page": 2}]},
+  {"id": "FS-010", "expect": "answer", "gold": [{"file": "BS-6,1_Declaration of Performance", "page": 1}]},
+  {"id": "FS-019", "expect": "no_answer", "gold": [{"file": "BS-6.1_Product Sheet", "page": 2}]},
+  {"id": "FS-029", "expect": "no_answer", "gold": [{"file": "isoweld Pull-through Values.xlsx", "page": null}]},
+  {"id": "FS-038", "expect": "no_answer", "gold": [{"file": "BS-6.1_Product Sheet", "page": 2}]}
+ ]
+}

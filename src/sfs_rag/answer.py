@@ -99,6 +99,35 @@ Use an older document only for a point no current source covers, and say that it
 11. End with one line containing exactly one of: TYPE: answer | TYPE: not_documented | TYPE: out_of_scope | \
 TYPE: clarify"""
 
+REASONING_FORMAT = """
+
+Output format (follow it exactly):
+REASONING:
+<think step by step: which sources answer the question, which product variant or table row matches, whether \
+the question names the product precisely enough, whether a value is really stated or would have to be guessed. \
+At most 10 short lines.>
+ANSWER:
+<the final answer for the user, in {language} only, following rules 1-10, with [n] citations; no reasoning here>
+TYPE: answer | not_documented | out_of_scope | clarify (exactly one)"""
+
+MAX_REASONING_CHARS = 8000  # the format asks for <= 10 short lines (median reply ~1,000 chars); 4000 tokens ~ 15k chars
+_LEAK_RE = re.compile(r"step[- ]by[- ]step|^\s*\**\s*REASONING\b|\bThe question asks\b", re.I | re.M)
+_ANSWER_RE = re.compile(r"^\s*\**\s*(?:FINAL\s+)?ANSWER\s*(?:\([^)]*\))?\s*\**\s*:\s*\**", re.I | re.M)
+
+
+def split_reasoning(reply: str) -> tuple[str, str]:
+    """(reasoning, answer) of a REASONING/ANSWER reply. Without the ANSWER marker: the text after the last
+    TYPE tag if there is any (the model sometimes tags before answering), else the whole reply."""
+    m = list(_ANSWER_RE.finditer(reply))
+    if m:
+        reasoning = reply[:m[-1].start()]
+        return re.sub(r"^\s*\**\s*REASONING\s*\**\s*:\s*", "", reasoning, flags=re.I).strip(), reply[m[-1].end():]
+    t = list(_TYPE_RE.finditer(reply))
+    if t and reply[t[-1].end():].strip():
+        return reply[:t[-1].start()].strip(), reply[t[-1].end():]
+    return "", reply
+
+
 _TYPE_RE = re.compile(r"\bTYPE:\s*(answer|not_documented|out_of_scope|clarify)\b\.?", re.I)
 _CITE_RE = re.compile(r"\[(\d+(?:\s*,\s*\d+)*)\]")
 _NUM_RE = re.compile(r"(?<![\w.,])\d+(?:[.,]\d+)*(?![\w])")
@@ -298,11 +327,28 @@ class Assistant:
         timings["retrieve"] = round(time.time() - t, 3)
 
         t = time.time()
-        msgs = [{"role": "system", "content": SYSTEM.format(language=LANGS[lang])},
+        system = SYSTEM.format(language=LANGS[lang])
+        thinking = "thinking" in llm.MODEL
+        if thinking:  # the reasoning model only reasons when told to; the format keeps reasoning out of the answer
+            system += REASONING_FORMAT.format(language=LANGS[lang])
+        msgs = [{"role": "system", "content": system},
                 {"role": "user", "content": f"Question: {question}\n\nSources:\n\n{_context(hits)}"}]
-        reply = llm.chat(msgs, model=llm.MODEL, max_tokens=600)
+        # reasoning models spend most tokens on the (stripped) reasoning
+        reply = llm.chat(msgs, model=llm.MODEL, max_tokens=4000 if "thinking" in llm.MODEL else 600)
         timings["generate"] = round(time.time() - t, 3)
 
+        reasoning = ""
+        if thinking:
+            raw_len = len(reply)
+            reasoning, reply = split_reasoning(reply)
+            if (not _TYPE_RE.sub("", reply).strip() or raw_len > MAX_REASONING_CHARS
+                    or _LEAK_RE.search(reply)):
+                # reasoning ran out of tokens (a runaway reply can contain a stray "Answer:" line) or leaked into
+                # the answer: answer without reasoning (frozen prompt)
+                t = time.time()
+                msgs[0]["content"] = SYSTEM.format(language=LANGS[lang])
+                reply = llm.chat(msgs, model=llm.MODEL.replace("-thinking", ""), max_tokens=600)
+                timings["fallback"] = round(time.time() - t, 3)
         tags = _TYPE_RE.findall(reply)
         kind = tags[-1].lower() if tags else "answer"
         body = _TYPE_RE.sub("", reply).strip()
@@ -315,7 +361,10 @@ class Assistant:
             unsupported = {n for n in _numbers(body) if n not in allowed}
         conf = _confidence(kind, False, cited, unsupported)
         timings["total"] = round(time.time() - t0, 3)
-        return _finish(question, lang, kind, body, cited, unsupported, conf, timings, None, hits)
+        out = _finish(question, lang, kind, body, cited, unsupported, conf, timings, None, hits)
+        if thinking:
+            out["reasoning"] = reasoning
+        return out
 
 
 def main():
