@@ -1,191 +1,296 @@
-# Hack Apertus Basel — Challenge Partner: SFS
+# NeonBerg · SFS Product Knowledge Assistant
 
-**Team NeonBerg** · SFS Product Knowledge Assistant
+**Trusted, cited answers from SFS technical product documentation in German, English, French and Italian, built on Apertus v1.5.**
 
-A sovereign, multilingual assistant that answers SFS flat-roof fastening questions from the 819 SFS documents
-(DE / EN / FR / IT), cites document and page for every fact, and says clearly when something is not documented
-or out of scope. Answers come from **Apertus v1.5** (70B reasoning model for answers, 8B for query rewrites); retrieval
-uses open-weight models (Qwen3-Embedding-8B + BM25 + exact product-code lookup + Qwen3-Reranker-0.6B) on one GPU.
-No cloud service besides the Apertus gateway. Answers are deterministic: temperature 0, fixed seed, request cache.
+[Hack Apertus Basel](https://hackapertus.ch/) 2026 · Challenge partner: **SFS** · Team **NeonBerg**
 
-**Jump to:** [How to run it](#-how-to-run-it) · [Technical report](technical_report.md) ·
-[Pipeline, setup and findings](docs/PIPELINE.md) · [Project summary](docs/PROJECT_SUMMARY.md) ·
-[Web UI](ui/README.md) · [UI ↔ API contract](docs/UI_HANDOFF.md)
-
-```
-question ─▶ language + fixed routes (price, wind load)        login node / laptop (internet)
-         ─▶ query rewrite (Apertus)                           │
-         ─▶ hybrid retrieval + reranker ◀── HTTP ──▶ GPU node: sfs_rag.server (8B embedder, BM25, reranker)
-         ─▶ whole pages / tables as context
-         ─▶ answer (Apertus 70B) ─▶ number check against cited sources ─▶ rule-based confidence label
-         ─▶ answer + sources (document, page) + confidence + response time
-```
-
-## 🚀 How to run it
-
-Full instructions, cluster notes and measured results: [docs/PIPELINE.md](docs/PIPELINE.md) (§5 setup, §8 answer
-pipeline, §10 web app). Short version, as run on Cineca Leonardo (GPU nodes have no internet, so Apertus calls run
-on the login node and retrieval runs as an HTTP service in a GPU job):
-
-```bash
-# 1. Setup (login node). Python >= 3.12; installs torch, the pipeline requirements and downloads the models.
-bash scripts/setup_env.sh                      # see PIPELINE.md §5 for VENV_DIR / HF_HOME / TORCH_INDEX
-cp .env.example .env                           # then set LLM_API_KEY (see Environment below)
-bash scripts/fetch_corpus.sh                   # team's extracted corpora -> data/ (git-ignored)
-
-# 2. Index (GPU job): optional Docling table rebuild, then records + embeddings + retrieval eval
-sbatch jobs/tables_cineca.sbatch               # optional, needs .venv-docling (requirements-docling.txt)
-sbatch jobs/embed_cineca.sbatch
-
-# 3. Serve retrieval (GPU job, 4 h); writes its URL to artifacts/retrieval_server.json
-sbatch jobs/serve_cineca.sbatch
-
-# 4a. One question (login node)
-PYTHONPATH=src .venv/bin/python -m sfs_rag.answer "Bis zu welcher Länge gibt es die BS-6,1?"
-
-# 4b. A question file -> answers + sources + response times (.xlsx and .jsonl), e.g. SFS's final set
-PYTHONPATH=src .venv/bin/python -m sfs_rag.batch questions.xlsx --out artifacts/answers/final
-
-# 4c. Web app (login node): API + the built React UI on 127.0.0.1:8800
-PYTHONPATH=src .venv/bin/python -m sfs_rag.app
-#     on your laptop:  ssh -N -L 8800:localhost:8800 <user>@login05-ext.leonardo.cineca.it
-#     then open http://localhost:8800   (API docs: http://localhost:8800/api/docs)
-```
-
-On a single machine with both a GPU and internet, skip step 3: `sfs_rag.answer`, `sfs_rag.batch` and
-`sfs_rag.app` then use the retriever in-process. On Cineca, run `unset PYTHONPATH` first if `module load python`
-is active.
-
-**Web UI.** `ui/` is a React + Vite + TypeScript + Tailwind app (single questions, question-file batches with
-Excel/JSONL export, sources, confidence, stage timings). Its build in `ui/dist/` is committed because the cluster
-has no Node.js; `sfs_rag.app` serves it from the same origin as the API. Development: [ui/README.md](ui/README.md).
-
-**Evaluation.** `sfs_rag.eval_retrieval`, `sfs_rag.eval_multilingual` and `sfs_rag.eval_answers` (gold pages for
-the practice questions in `eval/dev_gold.json`); results and history in [docs/PIPELINE.md](docs/PIPELINE.md) §8–9
-and [docs/PROJECT_SUMMARY.md](docs/PROJECT_SUMMARY.md).
+[Technical report](technical_report.md) · [Pipeline and findings](docs/PIPELINE.md) · [Project summary](docs/PROJECT_SUMMARY.md) · [Web UI](ui/README.md) · [API contract](docs/UI_HANDOFF.md) · [Final answers](results/)
 
 ---
 
-Template repository for [Hack Apertus](https://hackapertus.ch/) submissions.
-Every project keeps the same layout, so organizers and judges find the same
-things in the same place.
+## Overview
 
-Submissions must use the v1.5 Apertus model family.
-The submission must comply with the [HackApertus T&C](https://hackapertus.ch/terms-and-conditions) and the [model and challenge requirements](https://hackapertus.notion.site/basel-challenges-model-requirements)
+SFS technicians answer product questions every day: material numbers, lengths, materials, pull-through values and
+which components fit together. The answers are spread across 819 documents in several languages, mostly inside
+tables, and older documents sometimes contradict newer ones.
 
-## 🎯 The Challenge
+The NeonBerg assistant answers these questions **only from the SFS documents**. For every answer it:
 
-SFS Product Knowledge Assistant -
-Trusted answers from technical product documentation
+- **cites the source** document and page in SFS's citation format, e.g. `Product Sheet BS-6,1 | EN | V3.01, p. 2`;
+- **checks every number** in the answer against the cited pages and reports any it cannot find;
+- **labels its confidence** (*Hoch / Mittel / Niedrig*) by fixed rules, not by asking the model;
+- **says so plainly** when something is *not documented*, *out of scope*, or when it needs to *ask back* for the
+  exact product;
+- **answers in the user's language**, even when the source is an English product sheet;
+- **returns the same answer every time** for the same question (temperature 0, fixed seed, request cache).
 
-## 🔧 Resources & Tools
+Answers are generated by **Apertus v1.5 70B** (reasoning variant) through the Swiss CSCS gateway. Retrieval runs on
+open-weight models on a single GPU. No cloud service or vector database is required.
 
-Check our resources & tools page for detailed information:
-[Resources & Tools](https://hackapertus.notion.site/basel-resources-tools)
+## Results
 
-| Models           | URL                                      |
-|------------------|------------------------------------------|
-| Apertus v1.5 8B  | [huggingface.co/swiss-ai/Apertus-v1.5-8B](https://huggingface.co/swiss-ai/Apertus-v1.5-8B)  |
-| Apertus v1.5 70B | [huggingface.co/swiss-ai/Apertus-v1.5-70B](https://huggingface.co/swiss-ai/Apertus-v1.5-70B) |
+| Evaluation | Result |
+|---|---|
+| Official SFS test set (5 questions, never used for tuning) | Answer type correct **5/5** |
+| Held-out generated questions (143, four languages) | Answer type correct **135/143** (119/143 without the reasoning model) |
+| Cross-language retrieval, held-out split | Correct source in top 5: **0.96** (DE 0.97 · EN 0.96 · FR 0.87 · IT 1.00) |
+| Answers in the wrong language (143 questions) | **3** (18 with the plain Apertus 70B) |
+| Response time, median | 3.0 s (Apertus 70B) · 8.7 s (Apertus 70B reasoning) |
+| SFS final question set (25 questions) | Submitted in [`results/`](results/) with sources, confidence and response time |
 
-## 📂 SFS Dataset
+Method, per-question verdicts and known failure cases are in the [technical report](technical_report.md) (§5–6).
 
-Download: **https://we.tl/t-kNrVE1Boqb4Vxx0g** (zip, 1.05 GB, 819 files; link valid until 10 Dec 2026)
+## Architecture
 
-- PDF, Word, Excel and PowerPoint documents in their original format; training videos are provided as transcripts (.txt/.srt).
-- Personal and commercial data are blacked out in the documents.
-- Read `DISCLAIMER_READ_FIRST.txt` in the zip before use: Hack Apertus use only, no other use without written approval of SFS Group Schweiz AG.
-- **Do not commit the documents, extracted text or embeddings to your repository.** Link to this download instead.
-
-### Practice set: training and test questions with golden answers
-
-15 real questions in DE, EN, FR and IT, each with a golden answer, must-have facts, must-not-say facts and the source document + page. They include "not in the documents", out-of-scope and clarifying-question cases.
-
-- `practice_set/SFS_training_set_10.xlsx` (+ `.jsonl`): 10 questions to build and tune your assistant
-- `practice_set/SFS_test_set_5.xlsx` (+ `.jsonl`): 5 questions to test it; do not tune on them
-- `practice_set/SFS_extra_training_set_10.xlsx` (+ `.jsonl`): 10 more real questions with answers reviewed as correct by SFS experts (no must-have facts or page references)
-
-### Final assessment
-
-SFS keeps a separate final question set that is not shared. At the end of the hackathon, when your bot is ready, you receive the final questions without answers. Run them through your bot and hand the answers (with sources and response time) back to the SFS mentor, who scores them for the final presentation.
-
-## The structure
-
-Keep the files and directories as shown below — don't rename or move them.
-
-| Path | What it is |
-| --- | --- |
-| `README.md` | The submission requirements |
-| `technical_report.md` | The deeper write-up: architecture, evaluation, limitations |
-| `challenge_description.md` | Complete Challenge description incl. deliverables 
-| `LICENSE` | Apache-2.0 |
-| `src/` | Your code: `src/sfs_rag/` (retrieval, answer pipeline, batch runner, web API, evaluation) |
-
-Added by NeonBerg:
-
-| Path | What it is |
-| --- | --- |
-| `ui/` | Web UI (React + Vite); `ui/dist/` is the committed build served by `sfs_rag.app` |
-| `docs/` | `PIPELINE.md` (setup, results), `PROJECT_SUMMARY.md`, `UI_HANDOFF.md` (API contract), data workflow review |
-| `jobs/` | Slurm jobs for Cineca Leonardo (tables, embeddings, retrieval server, evaluation) and NHR@FAU Alex |
-| `scripts/` | Environment setup, dataset download, corpus fetch |
-| `eval/` | Gold source pages for the practice questions |
-| `requirements-pipeline.txt`, `requirements-docling.txt` | Pinned Python dependencies |
-
-## Environment
-
-- Include instructions for running the project in your technical report.
-- Use the following environment variables:
 ```
-LLM_NAME — name and version of the model
-LLM_BASE_URL — endpoint base URL
-LLM_API_KEY — your API key
+ question
+    │
+    ├─ 1. Language detection (DE / EN / FR / IT) and rule routes
+    │      price → "not documented" · building wind-load design → "out of scope"
+    ├─ 2. Query rewrite with Apertus v1.5 8B → English query, German query, product terms
+    ├─ 3. Hybrid retrieval over 14,997 index records                         ┐
+    │      · dense search: Qwen3-Embedding-8B (4,096-d, exact cosine)        │  GPU host
+    │      · BM25 with a product-code-aware tokenizer                        │  (no internet
+    │      · exact lookup by material number or product code                 │   required)
+    │      · rank fusion → Qwen3-Reranker-0.6B                               ┘
+    ├─ 4. Context: whole source pages and whole tables, not isolated chunks
+    ├─ 5. Answer with Apertus v1.5 70B reasoning: [n] citations + answer-type tag
+    │      (plain 70B fallback if the reasoning runs away)
+    └─ 6. Post-processing in code: [n] → SFS citation, number check, confidence label
+    │
+ answer + sources + confidence + response time
 ```
 
-NeonBerg: the pipeline reads these from the environment or `.env` (copy `.env.example`); they take precedence over
-the older `APERTUS_*` names. Defaults: `LLM_NAME=apertus-v1-5-70b-thinking`,
-`LLM_BASE_URL=https://gateway.keera.ch/api/v1`. `APERTUS_MODEL_FAST` (default `apertus-v1-5-8b`) is used for light
-tasks. Never commit `.env`.
+| Module (`src/sfs_rag/`) | Responsibility |
+|---|---|
+| `build_records` | Merges the team's corpora, rebuilt tables and material lists into index records with citations, normalised product codes, language and a `superseded` flag |
+| `tables` | Rebuilds 947 PDF tables with Docling (TableFormer) from the PDF text layer; pdfplumber fallback |
+| `embed` | Embeds all records with Qwen3-Embedding-8B into a NumPy matrix |
+| `retrieve`, `rerank`, `server` | Hybrid search and reranking, exposed as `POST /search` for GPU nodes without internet |
+| `rewrite`, `answer`, `llm` | Language detection, rule routes, query rewrite, context building, Apertus answer, number check, confidence |
+| `batch` | Question file (`.xlsx` / `.jsonl` / `.txt`) → answers, sources, confidence, type and response time |
+| `app` | FastAPI backend (`/api/ask`, `/api/health`, `/api/examples`) serving the React UI in `ui/dist/` |
+| `eval_retrieval`, `eval_answers`, `eval_multilingual` | Retrieval, end-to-end and cross-language evaluation |
 
-## 📦 Submission Requirements & Deliverables
+### Deployment targets
 
-The submission must:
-1. follow the template repo and include all prerequisite files and definitions
-2. run end-to-end when judges try to run it
-
-### Git repo (URL)
-- Create your repo from this template (**Use this template**).
-- Keep the layout as it is: don't rename or move its files.
-- Set the repo to PUBLIC (Settings --> Collaborators --> Manage Visibility)
-- Submit the URL of YOUR Git repo.
-
-### Technical Report (pdf)
-- Update [technical_report.md](technical_report.md) in this repository with all the details for your submission.
-- Upload a pdf of your technical report to the root of the repo, named as `TeamName_Report.pdf`.
-- Format: pdf, max. 6 pages w/o references
-- Submit the pdf of the technical report.
-
-### Demo video (URL)
-- Max. 2 min demo video of your prototype
-- Add the link to the **Demo** field at the top of [technical_report.md](technical_report.md)
-- Submit the URL of the video.
-
-### Pitch deck (pdf)
-- Max. 10 slides
+| Target | Status |
+|---|---|
+| **(a) On-premise** | Supported as built: open-source code and open-weight models on one GPU server plus one application host |
+| **(c) Sovereign Swiss cloud** | Supported as built: the only runtime dependency is the Apertus API on the Swiss CSCS / Keera gateway; documents, index and embeddings stay on the operator's infrastructure |
+| **(b) Air-gapped** | One substitution: point `LLM_BASE_URL` at a self-hosted Apertus v1.5 (e.g. vLLM). Retrieval, index, API and UI already run offline. Not tested during the hackathon |
 
 ## Getting started
 
-1. Click **Use this template** to create your own repository.
+### Prerequisites
+
+- Python **3.12** (required by the pinned NumPy version)
+- One NVIDIA GPU with **≥ 24 GB** memory for the 8B embedder (developed on an A100 64 GB)
+- An API key for the Apertus v1.5 gateway
+- The SFS dataset (see [Data](#data)), only needed to rebuild the corpora from source
+- Node.js 20+ only if you want to rebuild the web UI; the production build is committed in `ui/dist/`
+
+### 1. Install
+
+```bash
+git clone https://github.com/NeonBerg/neonberg-basel-sfs.git
+cd neonberg-basel-sfs
+bash scripts/setup_env.sh        # creates .venv, installs pinned dependencies, downloads the retrieval models
+```
+
+`setup_env.sh` accepts `PYTHON`, `VENV_DIR`, `HF_HOME` and `TORCH_INDEX` (CUDA build) as environment variables.
+It creates `.env` from [`.env.example`](.env.example) if none exists.
+
+### 2. Configure
+
+Set the model endpoint in `.env` (never commit this file):
+
+```bash
+LLM_NAME=apertus-v1-5-70b-thinking          # answer model
+LLM_BASE_URL=https://gateway.keera.ch/api/v1
+LLM_API_KEY=<your key>
+```
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `LLM_NAME` | `apertus-v1-5-70b-thinking` | Answer model. `apertus-v1-5-70b` restores the frozen baseline (`freeze-v5`) |
+| `LLM_BASE_URL` | `https://gateway.keera.ch/api/v1` | OpenAI-compatible Apertus endpoint |
+| `LLM_API_KEY` | — | Gateway API key |
+| `APERTUS_MODEL_FAST` | `apertus-v1-5-8b` | Model for query rewriting |
+| `SFS_EMBED_MODEL` | `Qwen/Qwen3-Embedding-8B` | Dense retrieval model |
+| `SFS_RERANK_MODEL` | `Qwen/Qwen3-Reranker-0.6B` | Reranker |
+
+The `LLM_*` names required by Hack Apertus take precedence over the older `APERTUS_*` names.
+
+### 3. Build the index
+
+```bash
+bash scripts/fetch_corpus.sh                       # team corpora at pinned commits → data/ (git-ignored)
+PYTHONPATH=src .venv/bin/python -m sfs_rag.build_records
+PYTHONPATH=src .venv/bin/python -m sfs_rag.embed
+PYTHONPATH=src .venv/bin/python -m sfs_rag.eval_retrieval   # optional: retrieval metrics
+```
+
+Optional: rebuild PDF tables with Docling first (`requirements-docling.txt`, separate `.venv-docling`), see
+[`jobs/tables_cineca.sbatch`](jobs/tables_cineca.sbatch).
+
+### 4. Ask questions
+
+```bash
+# One question
+PYTHONPATH=src .venv/bin/python -m sfs_rag.answer "Bis zu welcher Länge gibt es die BS-6,1?"
+
+# A question file → answers, sources, confidence and response times (.xlsx and .jsonl)
+PYTHONPATH=src .venv/bin/python -m sfs_rag.batch questions.xlsx --out artifacts/answers/final
+
+# Web application on http://127.0.0.1:8800 (API docs at /api/docs)
+PYTHONPATH=src .venv/bin/python -m sfs_rag.app
+```
+
+On a single machine with a GPU and internet access, retrieval runs in-process. Results are written to
+`artifacts/` (git-ignored).
+
+### Running on an HPC cluster (Cineca Leonardo)
+
+GPU nodes on Leonardo have no internet, so retrieval runs as an HTTP service in a GPU job and the Apertus calls
+run on the login node. Slurm jobs are in [`jobs/`](jobs/):
+
+```bash
+sbatch -A <ACCOUNT> jobs/tables_cineca.sbatch    # optional: Docling table rebuild
+sbatch -A <ACCOUNT> jobs/embed_cineca.sbatch     # records + embeddings + retrieval evaluation
+sbatch -A <ACCOUNT> jobs/serve_cineca.sbatch     # retrieval server; writes its URL to artifacts/retrieval_server.json
+PYTHONPATH=src .venv/bin/python -m sfs_rag.app   # on the login node
+ssh -N -L 8800:localhost:8800 <user>@login05-ext.leonardo.cineca.it   # then open http://localhost:8800
+```
+
+Python 3.12 setup with `uv`, Hugging Face download settings and queue notes: [docs/PIPELINE.md §5](docs/PIPELINE.md).
+
+## Web interface
+
+A React + Vite + TypeScript UI ([`ui/`](ui/)) served by the FastAPI backend from the same origin:
+
+- **Single questions** with the answer, source citations, confidence, language, response time and the list of
+  searched pages
+- **Batch mode:** paste questions or upload `.xlsx`, `.jsonl` or `.txt`; questions are answered one at a time and
+  exported to Excel or JSONL in the same format as `sfs_rag.batch`
+- Fully self-contained build: no CDN, fonts bundled, relative asset paths
+
+To develop the UI: `cd ui && npm ci && npm run dev` (or `npm run dev:mock` without a backend). See
+[ui/README.md](ui/README.md).
+
+## Evaluation
+
+```bash
+PYTHONPATH=src .venv/bin/python -m sfs_rag.eval_answers --set dev        # 20 development questions
+PYTHONPATH=src .venv/bin/python -m sfs_rag.eval_answers --set test       # 5 official test questions
+PYTHONPATH=src .venv/bin/python -m sfs_rag.eval_answers --set aug-test   # 143 held-out generated questions
+PYTHONPATH=src .venv/bin/python -m sfs_rag.eval_multilingual             # cross-language retrieval
+```
+
+Gold source pages for the practice questions are in [`eval/`](eval/). The frozen evaluation version is tagged
+`freeze-v5`; the submission is `main`.
+
+## Data
+
+**SFS dataset** — 819 files (PDF, Word, Excel, PowerPoint and video transcripts): product sheets, catalogues,
+declarations of performance, technical bulletins, warranties, approvals and certificates.
+
+- Download: <https://we.tl/t-kNrVE1Boqb4Vxx0g> (zip, 1.05 GB; link valid until 10 Dec 2026), or
+  `bash scripts/download_dataset.sh`
+- Read `DISCLAIMER_READ_FIRST.txt` in the archive first: **for Hack Apertus use only**; any other use requires
+  written approval from SFS Group Schweiz AG. Personal and commercial data are redacted.
+- Source documents, extracted text, embeddings and answer caches are **not** part of `main`; `data/` and
+  `artifacts/` are git-ignored.
+
+**Team corpora** (built from the dataset, fetched by `scripts/fetch_corpus.sh` at pinned commits):
+
+| Corpus | Branch | Contents | Role |
+|---|---|---|---|
+| `sfs-corpus` | `feat/sfs-corpus-pipeline` | 19,192 chunks; 374 product variants, 51 materials, 119 pull-through tests | Index base |
+| `verified-corpus` | `feature/data-retrieval` | 23,876 chunks including 840 OCR chunks of scanned pages | OCR supplement, ranked lower |
+
+**Practice set** ([`practice_set/`](practice_set/)) — real SFS questions in DE, EN, FR and IT with golden
+answers, must-have and must-not-say facts and source pages, including *not documented*, *out of scope* and
+*clarifying question* cases:
+
+| File | Questions | Use |
+|---|---|---|
+| `SFS_training_set_10` (`.xlsx` / `.jsonl`) | 10 | Development and tuning |
+| `SFS_extra_training_set_10` (`.xlsx` / `.jsonl`) | 10 | Development; answers reviewed by SFS experts |
+| `SFS_test_set_5` (`.xlsx` / `.jsonl`) | 5 | Testing only; never used for tuning |
+
+A further 441 training and 143 test questions, generated from the structured product data in four languages,
+are on the `feat/sfs-corpus-pipeline` branch.
+
+**Final assessment.** SFS kept a separate, unpublished question set. Our answers to its 25 questions, with
+sources, confidence and response time, are in [`results/SFS_finalanswersNeonBerg.xlsx`](results/SFS_finalanswersNeonBerg.xlsx).
+
+## Limitations
+
+- The contents pages of the declarations of performance and 70 image-only files are not indexed.
+- The 2025 catalogues and the V3.01 product sheets give different material numbers for the same variant; the
+  assistant sometimes quotes the catalogue number. SFS needs to confirm which is current.
+- Answers sometimes omit the packing unit or a second material number.
+- Multi-step questions and the decision to ask back about an unnamed membrane remain unstable.
+- Response time depends on the shared gateway (p95 about 16 s with the reasoning model on a first call).
+- This is an experimental prototype. **Answers must be verified by a qualified person before any engineering or
+  safety-relevant use.**
+
+Full discussion: [technical report §5](technical_report.md).
+
+## Repository structure
+
+| Path | Contents |
+|---|---|
+| [`README.md`](README.md) | This document |
+| [`technical_report.md`](technical_report.md) | Architecture, use of Apertus, data, evaluation, limitations, reproducibility |
+| [`challenge_description.md`](challenge_description.md) | Full SFS challenge description and deliverables |
+| [`src/sfs_rag/`](src/sfs_rag/) | Retrieval, answer pipeline, batch runner, web API and evaluation |
+| [`ui/`](ui/) | React web interface; `ui/dist/` is the committed production build |
+| [`docs/`](docs/) | Pipeline guide and findings, project summary, UI/API contract, data workflow review |
+| [`jobs/`](jobs/) | Slurm jobs for Cineca Leonardo and NHR@FAU Alex |
+| [`scripts/`](scripts/) | Environment setup, dataset download, corpus fetch |
+| [`eval/`](eval/) | Gold source pages for the practice questions |
+| [`practice_set/`](practice_set/) | SFS training and test questions with golden answers |
+| [`results/`](results/) | Answers to the SFS final question set |
+| `requirements-pipeline.txt`, `requirements-docling.txt` | Pinned Python dependencies |
+| [`LICENSE`](LICENSE) | Apache License 2.0 |
+
+## Hack Apertus submission
+
+| Deliverable | Location |
+|---|---|
+| Public Git repository | <https://github.com/NeonBerg/neonberg-basel-sfs> |
+| Technical report | [`technical_report.md`](technical_report.md) (PDF: `NeonBerg_Report.pdf`) |
+| Demo video (≤ 2 min) | Linked in the **Demo** field of [`technical_report.md`](technical_report.md) |
+| Pitch deck (≤ 10 slides) | `NeonBerg_SFS_Pitch_Deck.pdf` |
+
+The project uses the Apertus v1.5 model family as required, and complies with the
+[Hack Apertus terms and conditions](https://hackapertus.ch/terms-and-conditions) and the
+[model and challenge requirements](https://hackapertus.notion.site/basel-challenges-model-requirements).
+Resources: [Hack Apertus resources and tools](https://hackapertus.notion.site/basel-resources-tools).
+
+## Team
+
+| Member | Focus |
+|---|---|
+| Nitish | Retrieval and answer pipeline, deployment, evaluation |
+| Kushal Deb | Document processing, OCR corpus, web interface |
+| Sidhartha Sankar Hazarika | Corpus extraction, structured product data, generated question set |
+
+## Acknowledgements
+
+- [SFS Group](https://www.sfs.com/) for the challenge, the dataset and expert feedback
+- [Swiss AI Initiative](https://huggingface.co/swiss-ai) for Apertus v1.5, served through the CSCS / Keera gateway
+- [Cineca](https://www.cineca.it/) (Leonardo) and NHR@FAU (Alex) for GPU compute
+- Open-source components: [Qwen3 Embedding and Reranker](https://huggingface.co/Qwen),
+  [Docling](https://github.com/docling-project/docling), [bm25s](https://github.com/xhluca/bm25s),
+  [Lingua](https://github.com/pemistahl/lingua-py), FastAPI, React and Vite
 
 ## License
 
-All Hack Apertus projects are open-sourced. Please check our Terms & Conditions for specific licensing details (6. What you build is open source): https://hackapertus.ch/terms-and-conditions
+Source code is released under the [Apache License 2.0](LICENSE). The technical report is released under
+CC BY 4.0, in line with the Hack Apertus terms ("What you build is open source"). The SFS documents and any
+content derived from them are **not** covered by these licences and remain subject to SFS's terms of use.
 
-## Support
-
-### FAQ
-💡 https://hackapertus.ch/faq
-
-### Contact
-
-💬 In case you have questions, join the conversation on Discord. Alternatively, send an email to “hello@hackapertus.ch”.
+Questions about Hack Apertus: <https://hackapertus.ch/faq> · Discord · hello@hackapertus.ch
